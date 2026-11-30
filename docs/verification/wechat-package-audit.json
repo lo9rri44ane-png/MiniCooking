@@ -1,7 +1,7 @@
 {
-  "project": "build/wechatgame-1.0.1",
+  "project": "build/wechatgame-dev",
   "externalResourceServer": false,
-  "nativeHashesVerified": 530,
+  "nativeHashesVerified": 605,
   "subpackages": [
     {
       "name": "resources",

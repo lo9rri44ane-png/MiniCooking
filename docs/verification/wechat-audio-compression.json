@@ -27,6 +27,15 @@
     "rmsChangeDb": -1.3448176041730616e-07
   },
   {
+    "uuid": "1ba0a480-a51c-47b2-aeda-70cb6226a1b2",
+    "bytesBefore": 7100,
+    "bytesAfter": 7100,
+    "sampleRate": 22050,
+    "channels": 1,
+    "durationErrorSeconds": 0.0,
+    "rmsChangeDb": 0.0
+  },
+  {
     "uuid": "1f100b49-4cfb-42e1-b9c9-1149c5dec04f",
     "bytesBefore": 2552662,
     "bytesAfter": 1276352,

@@ -18,7 +18,15 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
  let restaurantIndex=0,pageIndex=0;
  const go=(id:string)=>{void ui.go(id).catch(e=>ui.notify(String(e)));};
  const tryEnter=(level:Level)=>{try{if(store.error)throw Error(store.error);if(!store.canPlay(level.id))throw Error('请先完成前一关，再挑战这一关');if(bank.error)throw Error(bank.error);if(bank.snapshot().value<1)throw Error('体力不足，请等待恢复等待自然恢复');enter(level);}catch(e){ui.notify(String(e));}};
- const firstOpen=()=>CAMPAIGN_LEVELS.find(l=>store.canPlay(l.id)&&!store.cleared(l.id));
+ ui.register('demo-select',()=>{
+  const n=root('DemoSelect');pageArt(n);pageHeading(n,'选择玩法',460);
+  action(n,'餐厅闯关',0,200,420,84,()=>go('restaurants'));
+  action(n,'装盘收纳',0,60,420,84,()=>go('demo2-select'));
+  const harvest=action(n,'仓鼠囤粮',0,-80,420,84,()=>go('harvest'));
+  const badge=rect(harvest,'HotBadge',115,28,75,33,'#BB442D',16);
+  label(badge,'热玩',0,0,69,30,20,'#FFFAEB').isBold=true;
+  action(n,'返回首页',0,-360,280,62,()=>go('home'),'#827B68');return {node:n};
+ });
  const gm=(n:Node)=>{if(!gmAccess.enabled)return;return choicePanel(n,'餐厅进度 GM','开放只改变关卡访问，不伪造通关。\n清档会删除本游戏进度，须再次确认。',[
   {title:'开放全部餐厅与关卡（GM）',run:()=>{try{store.setDebugAll(true);go('kitchen-select');}catch(e){ui.notify(String(e));}}},
   {title:'清档 · 重置存档',run:()=>choicePanel(n,'确认清档？','将清除通关成绩、全部引导与GM标记，\n体力重置为10，回到第一家餐厅第1关。\n保留音乐音效设置及其他存档；此操作不可撤销。',[
@@ -52,8 +60,7 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
   const n=root('KitchenHome');pageArt(n,'home');energyWidget(n,bank);
  const actor=uiNode(n,'HomeHamster',0,-70,310,310),player=animationPlayer(actor,310,310);let dead=false,index=0;
  const keys=['idle_empty','idle_small','idle_full','work_down','win'];const play=()=>{if(!dead)void playKitchenClip(player,'hamster/'+keys[index++%keys.length],true);};play();const timer=setInterval(play,4000);
- action(n,'选择餐厅',0,-325,400,80,()=>go('restaurants'));const pending=firstOpen();action(n,pending?'继续 · 第'+globalLevelNumber(pending.id,RESTAURANTS)+'关':'继续 · 已全部通关',0,-420,400,80,()=>pending?tryEnter(pending):go('restaurants'));
- action(n,'Demo2 · 装盘试玩',0,-605,430,55,()=>go('demo2-select'));
- action(n,'设置',-145,-515,260,60,()=>go('settings'),'#827B68');action(n,'框架检查',145,-515,260,60,()=>go('diagnostics'),'#827B68');return {node:n,dispose:()=>{dead=true;clearInterval(timer);player.stop();}};
+ action(n,'选择玩法',0,-325,400,80,()=>go('demo-select'));
+ action(n,'设置',0,-435,260,60,()=>go('settings'),'#827B68');return {node:n,dispose:()=>{dead=true;clearInterval(timer);player.stop();}};
  }};
 }

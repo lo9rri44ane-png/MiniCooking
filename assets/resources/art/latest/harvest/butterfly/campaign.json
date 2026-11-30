@@ -1,0 +1,81 @@
+[
+  {
+    "name": "嫩芽",
+    "rows": [
+      ".........",
+      "..B...B..",
+      ".BBB.BBB.",
+      "..RBRBR..",
+      "...RYR...",
+      "....Y....",
+      "....Y....",
+      "...YYY..."
+    ],
+    "capacity": 20
+  },
+  {
+    "name": "爱心果园",
+    "rows": [
+      ".........",
+      ".RR...RR.",
+      "RYYR.RYYR",
+      "RYBBRBBYR",
+      "RBBBRBBBR",
+      ".RBBRBBR.",
+      "..RYRYR..",
+      "...RRR...",
+      "....R...."
+    ],
+    "capacity": 26
+  },
+  {
+    "name": "郁金香",
+    "rows": [
+      "R...R...R",
+      "RR.RRR.RR",
+      "RBRBRBRBR",
+      "RBBBRBBBR",
+      ".RYRYRYR.",
+      "..RRRRR..",
+      "....Y....",
+      ".B..Y..B.",
+      "..BBYBB..",
+      "...BYB..."
+    ],
+    "capacity": 32
+  },
+  {
+    "name": "小鱼",
+    "rows": [
+      ".............",
+      "......BB.....",
+      "...BBBRRBB..Y",
+      "..BRRYYYRRBYY",
+      ".BRBYYYYRRRYY",
+      "BRRYYYYYRRBY.",
+      ".BRRYYYRRB.YY",
+      "..BBRRRBB...Y",
+      "....BBB......"
+    ],
+    "capacity": 40
+  },
+  {
+    "name": "蝴蝶花田",
+    "rows": [
+      "..B.......B..",
+      "...B..Y..B...",
+      "BB..B.Y.B..BB",
+      "BRBB.YYY.BBRB",
+      "BRYRBBYBBRYRB",
+      "BRYYRBYBRYYRB",
+      ".BRRRBYBRRRB.",
+      "..BBBBYBBBB..",
+      ".BRRRBYBRRRB.",
+      "BRYYRBYBRYYRB",
+      "BRYRBBYBBRYRB",
+      ".BRBB.Y.BBRB.",
+      "..BB..Y..BB.."
+    ],
+    "capacity": 48
+  }
+]
