@@ -1,0 +1,6 @@
+import {sharp} from './art-contours.mjs';
+import {mkdir,readFile,writeFile} from 'node:fs/promises';import {createHash} from 'node:crypto';
+await mkdir('art/bubble/exports',{recursive:true});const source='art/bubble/source/burst-clean.png',meta=await sharp(source).metadata(),audit=[];
+for(let i=0;i<24;i++){const image=sharp(source).extract({left:i%6*256,top:Math.floor(i/6)*256,width:256,height:256});const {data,info}=await image.clone().ensureAlpha().raw().toBuffer({resolveWithObject:true});let active=0,edge=0;for(let y=0;y<256;y++)for(let x=0;x<256;x++){const a=data[(y*256+x)*4+3];if(a>24){active++;if(x<3||y<3||x>252||y>252)edge++;}}audit.push({frame:i+1,sha256:createHash('sha256').update(data).digest('hex'),activePixels:active,borderPixels:edge});}
+for(const [name,color]of [['dark','#30251f'],['light','#fff6df']])await sharp(source).flatten({background:color}).png().toFile('art/bubble/exports/check-'+name+'.png');
+await writeFile('art/bubble/manifest.json',JSON.stringify({source,width:meta.width,height:meta.height,grid:[6,4],frames:24,playbackFPS:48,uniqueFrames:new Set(audit.map(f=>f.sha256)).size,assets:{burst:'assets/resources/art/latest/bubble/burst.png',launcher:'assets/resources/art/latest/bubble/launcher.png'},reuse:'harvest/pantry foods,tube,jars and hamster sequences',audit},null,2));console.log(audit.map(a=>[a.frame,a.borderPixels]));

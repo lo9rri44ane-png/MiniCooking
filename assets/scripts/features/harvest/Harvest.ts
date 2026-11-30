@@ -18,6 +18,14 @@ export class Harvest {
     readonly jars: {color:number;size:number;fill:number}[];
     private lanes?: {color:number;size:number}[][];
     preview(slot:number){return this.lanes?.[slot][0]?.color;}
+    /** Reserve one newly spawned ingredient; used only by the bubble mode. */
+    reserveSupply(color:number){
+        if(!this.lanes)throw Error('动态供给需要独立瓶队列');
+        const slot=this.jars.findIndex(j=>j.color===color);
+        if(slot<0)throw Error('该颜色没有剩余容器');
+        const lane=this.lanes[slot],tail=lane[lane.length-1];
+        if(tail)tail.size++;else this.jars[slot].size++;
+    }
     constructor(level?: {plants:{color:string;x:number;y:number}[];queue:{color:string;size:number}[];lanes?:{color:string;size:number}[][]}) {
         const index=(key:string)=>'YRBGOW'.indexOf(key);
         this.plants=level ? level.plants.map(p=>({x:p.x-308,y:398-p.y,color:index(p.color),picked:false})) : makeField();

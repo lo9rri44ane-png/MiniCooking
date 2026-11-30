@@ -14,13 +14,13 @@ export function stencil(parent:Node,name:string,frame:import('cc').SpriteFrame,x
     const sprite=n.getComponent(Sprite)!;sprite.sizeMode=Sprite.SizeMode.CUSTOM;sprite.trim=false;sprite.spriteFrame=frame;
     mask.alphaThreshold=.45;return n;
 }
-export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:number)=>void,jarMask?:import('cc').SpriteFrame,onSeal?:()=>void){
-    const modern=!!jarMask, xs=modern?[-230,-3,228]:positions, centerY=modern?-372:rackY;
-    const waitingY=-652;
+export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:number)=>void,jarMask?:import('cc').SpriteFrame,onSeal?:()=>void,layout?:{centerY:number;waitingY:number;scale:number}){
+    const modern=!!jarMask, xs=modern?[-230,-3,228]:positions, centerY=layout?.centerY??(modern?-372:rackY);
+    const waitingY=layout?.waitingY??-652,scale=layout?.scale??1;
     const waitingLayer=modern?uiNode(page,'WaitingJarWindow',0,0,720,1280):page;
     if(modern)waitingLayer.addComponent(Mask);
     const slots=xs.map((x,i)=>{
-        const n=uiNode(page,'Jar-'+i,x,centerY,217,250);
+        const n=uiNode(page,'Jar-'+i,x,centerY,217,250);n.setScale(scale,scale,1);
         pic(n,modern?'jar-back':'open-glass',0,0,modern?217:170,modern?250:200);
         const cavity=jarMask?stencil(n,'JarSilhouetteMask',jarMask,0,0,217,250):n;
         const inside=uiNode(cavity,'InsideGlass',0,modern?-30:-20,132,115);
@@ -55,6 +55,7 @@ export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:nu
             pic(preview,'jar-back',0,0,217,250);
             pic(preview,'jar-front',0,0,217,250);
         }
+        preview.setScale(scale,scale,1);
         const previewIcon=pic(preview,'corn',modern?41:0,modern?32:0,modern?36:42,modern?36:42,'NextCrop-'+i);
         const alpha=n.addComponent(UIOpacity);
         return {n,pile,settled,badge,count,cork,preview,previewIcon,alpha,queue:[] as {drop:Drop;next?:number}[],busy:false};
@@ -84,18 +85,18 @@ export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:nu
             paint(i,{color:d.color,size:d.capacity,fill:d.capacity},d.after.color<0?undefined:d.after.color);
             const number=v.count.node;
             tween(number).by(.055,{position:new Vec3(-5,0,0)}).by(.08,{position:new Vec3(10,0,0)}).by(.055,{position:new Vec3(-5,0,0)})
-                .call(()=>{number.active=false;flash(xs[i],centerY-32);}).start();
+                .call(()=>{number.active=false;flash(xs[i],centerY-32*scale);}).start();
             const swap=()=>{
                 v.cork.active=false;number.active=true;v.alpha.opacity=255;
                 v.preview.setPosition(xs[i],modern?waitingY:-583);
-                paint(i,d.after,next);v.busy=false;drain(i);
+                paint(i,layout?game.jars[i]:d.after,layout?game.preview(i):next);v.busy=false;drain(i);
             };
             tween(v.n).delay(.33).call(()=>{
                 v.cork.active=true;v.cork.setPosition(0,modern?156:128);
                 tween(v.cork).to(.18,{position:new Vec3(0,modern?102:82,0)},{easing:'quadIn'}).to(.08,{position:new Vec3(0,modern?106:85,0)}).start();
             }).delay(.24).call(()=>onSeal?.()).to(.055,{angle:-5}).to(.08,{angle:4}).to(.07,{angle:0})
             .call(()=>{
-                flash(xs[i],centerY+54);
+                flash(xs[i],centerY+54*scale);
                 const promote=modern&&d.after.color>=0;
                 tween(v.alpha).to(.16,{opacity:0}).call(()=>{if(!promote)swap();}).start();
                 if(promote)tween(v.preview).to(.29,{position:new Vec3(xs[i],centerY,0)},{easing:'sineInOut'}).call(swap).start();
@@ -103,7 +104,7 @@ export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:nu
             return;
         }
     }
-    return {ready:(i:number)=>!slots[i].busy,arrive(slot:number,drop:Drop,next?:number){slots[slot].queue.push({drop,next});drain(slot);},
+    return {refresh(){slots.forEach((v,i)=>{if(!v.busy&&!v.queue.length)paint(i,game.jars[i],game.preview(i));});},ready:(i:number)=>!slots[i].busy,arrive(slot:number,drop:Drop,next?:number){slots[slot].queue.push({drop,next});drain(slot);},
         get busy(){return slots.some(v=>v.busy||v.queue.length>0);},
         dispose(){for(const v of slots){v.queue.length=0;for(const t of [v.n,v.count.node,v.cork,v.alpha,v.preview])Tween.stopAllByTarget(t);}}};
 }

@@ -1,4 +1,4 @@
-> 新玩法试玩：[Demo2 装盘出餐](docs/DEMO2.md)。当前 Creator 预览首页 →「Demo2 · 装盘试玩」，无需打包。
+> 试玩入口：Creator预览首页 →「选择玩法」。包含餐厅闯关、[Demo2装盘收纳](docs/DEMO2.md)、仓鼠囤粮及[Demo4泡泡囤粮](docs/bubble/IMPLEMENTATION.md)；本地迭代不代表微信包已更新。
 
 # 小小厨房下班啦！
 

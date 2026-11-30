@@ -1,0 +1,334 @@
+{
+  "errors": [],
+  "levels": [
+    {
+      "level": 1,
+      "won": true,
+      "remaining": 0,
+      "labels": [
+        "下一个",
+        "第1关 · 泡泡囤粮",
+        "拖动瞄准 · 松开发射 · 同色3个消除",
+        "返回",
+        "收集完成啦！",
+        "",
+        "下一关",
+        "再玩一次",
+        "选关",
+        "返回首页"
+      ],
+      "shots": [
+        {
+          "x": -156,
+          "color": 0,
+          "expectedClear": 7,
+          "before": 160,
+          "after": 154
+        },
+        {
+          "x": -144,
+          "color": 1,
+          "expectedClear": 4,
+          "before": 154,
+          "after": 151
+        },
+        {
+          "x": -120,
+          "color": 2,
+          "expectedClear": 18,
+          "before": 151,
+          "after": 134
+        },
+        {
+          "x": 176,
+          "color": 1,
+          "expectedClear": 36,
+          "before": 134,
+          "after": 99
+        },
+        {
+          "x": 280,
+          "color": 0,
+          "expectedClear": 28,
+          "before": 99,
+          "after": 72
+        },
+        {
+          "x": 88,
+          "color": 2,
+          "expectedClear": 17,
+          "before": 72,
+          "after": 56
+        },
+        {
+          "x": -36,
+          "color": 1,
+          "expectedClear": 48,
+          "before": 56,
+          "after": 9
+        },
+        {
+          "x": -120,
+          "color": 0,
+          "expectedClear": 10,
+          "before": 9,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "level": 2,
+      "won": true,
+      "remaining": 0,
+      "labels": [
+        "下一个",
+        "第2关 · 泡泡囤粮",
+        "拖动瞄准 · 松开发射 · 同色3个消除",
+        "返回",
+        "收集完成啦！",
+        "",
+        "下一关",
+        "再玩一次",
+        "选关",
+        "返回首页"
+      ],
+      "shots": [
+        {
+          "x": -268,
+          "color": 0,
+          "expectedClear": 4,
+          "before": 170,
+          "after": 167
+        },
+        {
+          "x": -216,
+          "color": 1,
+          "expectedClear": 10,
+          "before": 167,
+          "after": 158
+        },
+        {
+          "x": -136,
+          "color": 1,
+          "expectedClear": 25,
+          "before": 158,
+          "after": 134
+        },
+        {
+          "x": 72,
+          "color": 2,
+          "expectedClear": 4,
+          "before": 134,
+          "after": 131
+        },
+        {
+          "x": 164,
+          "color": 1,
+          "expectedClear": 4,
+          "before": 131,
+          "after": 128
+        },
+        {
+          "x": -172,
+          "color": 0,
+          "expectedClear": 26,
+          "before": 128,
+          "after": 103
+        },
+        {
+          "x": -120,
+          "color": 0,
+          "expectedClear": 13,
+          "before": 103,
+          "after": 91
+        },
+        {
+          "x": 208,
+          "color": 1,
+          "expectedClear": 19,
+          "before": 91,
+          "after": 73
+        },
+        {
+          "x": -144,
+          "color": 1,
+          "expectedClear": 0,
+          "before": 73,
+          "after": 74
+        },
+        {
+          "x": 208,
+          "color": 0,
+          "expectedClear": 7,
+          "before": 74,
+          "after": 68
+        },
+        {
+          "x": 240,
+          "color": 1,
+          "expectedClear": 0,
+          "before": 68,
+          "after": 69
+        },
+        {
+          "x": -152,
+          "color": 2,
+          "expectedClear": 20,
+          "before": 69,
+          "after": 50
+        },
+        {
+          "x": 176,
+          "color": 2,
+          "expectedClear": 15,
+          "before": 50,
+          "after": 36
+        },
+        {
+          "x": 132,
+          "color": 2,
+          "expectedClear": 10,
+          "before": 36,
+          "after": 27
+        },
+        {
+          "x": 280,
+          "color": 1,
+          "expectedClear": 19,
+          "before": 27,
+          "after": 9
+        },
+        {
+          "x": -120,
+          "color": 1,
+          "expectedClear": 10,
+          "before": 9,
+          "after": 0
+        }
+      ]
+    },
+    {
+      "level": 3,
+      "won": true,
+      "remaining": 0,
+      "labels": [
+        "下一个",
+        "第3关 · 泡泡囤粮",
+        "拖动瞄准 · 松开发射 · 同色3个消除",
+        "返回",
+        "收集完成啦！",
+        "",
+        "再玩一次",
+        "选关",
+        "返回首页"
+      ],
+      "shots": [
+        {
+          "x": -220,
+          "color": 0,
+          "expectedClear": 8,
+          "before": 180,
+          "after": 181
+        },
+        {
+          "x": -280,
+          "color": 1,
+          "expectedClear": 0,
+          "before": 181,
+          "after": 182
+        },
+        {
+          "x": -232,
+          "color": 1,
+          "expectedClear": 0,
+          "before": 182,
+          "after": 183
+        },
+        {
+          "x": -280,
+          "color": 1,
+          "expectedClear": 3,
+          "before": 183,
+          "after": 181
+        },
+        {
+          "x": -260,
+          "color": 2,
+          "expectedClear": 11,
+          "before": 181,
+          "after": 171
+        },
+        {
+          "x": -204,
+          "color": 2,
+          "expectedClear": 0,
+          "before": 171,
+          "after": 172
+        },
+        {
+          "x": -268,
+          "color": 2,
+          "expectedClear": 0,
+          "before": 172,
+          "after": 173
+        },
+        {
+          "x": -188,
+          "color": 0,
+          "expectedClear": 8,
+          "before": 173,
+          "after": 166
+        },
+        {
+          "x": 164,
+          "color": 2,
+          "expectedClear": 4,
+          "before": 166,
+          "after": 163
+        },
+        {
+          "x": 228,
+          "color": 2,
+          "expectedClear": 21,
+          "before": 163,
+          "after": 143
+        },
+        {
+          "x": 228,
+          "color": 0,
+          "expectedClear": 20,
+          "before": 143,
+          "after": 124
+        },
+        {
+          "x": 280,
+          "color": 2,
+          "expectedClear": 40,
+          "before": 124,
+          "after": 85
+        },
+        {
+          "x": 88,
+          "color": 1,
+          "expectedClear": 17,
+          "before": 85,
+          "after": 69
+        },
+        {
+          "x": -36,
+          "color": 0,
+          "expectedClear": 61,
+          "before": 69,
+          "after": 9
+        },
+        {
+          "x": -120,
+          "color": 2,
+          "expectedClear": 10,
+          "before": 9,
+          "after": 0
+        }
+      ]
+    }
+  ]
+}

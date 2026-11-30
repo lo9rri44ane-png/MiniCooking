@@ -7,6 +7,7 @@
 | 会话、道具与体力扣除 | Session.ts、Energy.ts |
 | 关卡与版本成绩 | CampaignData.ts、CampaignPresentation.ts、CampaignStore.ts |
 | 场景演出/订单/客人 | KitchenPages.ts、KitchenActors.ts、CustomerLifecycle.ts |
+| Demo4泡泡龙 | features/bubble/BubbleRules.ts、BubblePage.ts；复用harvest/HarvestTransport.ts、HarvestJars.ts |
 | 本地存档统一读取 | framework/core/SaveStore.ts 的 readStoredValue |
 | 原生模板路径 | framework/cocos/PrefabPaths.ts |
 | 2D场景 | assets/scene/main.scene |

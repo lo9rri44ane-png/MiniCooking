@@ -1,0 +1,187 @@
+{
+  "source": "art/bubble/source/burst-clean.png",
+  "width": 1536,
+  "height": 1024,
+  "grid": [
+    6,
+    4
+  ],
+  "frames": 24,
+  "playbackFPS": 48,
+  "uniqueFrames": 24,
+  "assets": {
+    "burst": "assets/resources/art/latest/bubble/burst.png",
+    "launcher": "assets/resources/art/latest/bubble/launcher.png",
+    "background": "assets/resources/art/latest/bubble/background.png",
+    "aimDot": "assets/resources/art/latest/bubble/aim-dot.png"
+  },
+  "reuse": "harvest/pantry foods,tube,jars and hamster sequences",
+  "audit": [
+    {
+      "frame": 1,
+      "sha256": "66609fb6980bc5f0218189de712fc047cae34bfb027595abce69843271235b06",
+      "activePixels": 7103,
+      "borderPixels": 0
+    },
+    {
+      "frame": 2,
+      "sha256": "521dd1f2f340330ee36a02e75ace6ac18909cb5ffeab3bf40adf13ad76bb8b23",
+      "activePixels": 8755,
+      "borderPixels": 0
+    },
+    {
+      "frame": 3,
+      "sha256": "c038f4406f77cc302b254584a427c5804b7a4ae8f6dad0aa44f4dfab75be9102",
+      "activePixels": 10421,
+      "borderPixels": 0
+    },
+    {
+      "frame": 4,
+      "sha256": "b873ebf0b53023f92ca90b3f4c40abfc79c24cde62b824c73c4f5062ec7c5c84",
+      "activePixels": 10942,
+      "borderPixels": 0
+    },
+    {
+      "frame": 5,
+      "sha256": "5a3a24d1f65628ce254166dd0696f12667d18cebfc13e69f3872ad2f32dda49b",
+      "activePixels": 9979,
+      "borderPixels": 0
+    },
+    {
+      "frame": 6,
+      "sha256": "07a53830cd60daf71c0aba3d6dcb0e77bbf34b53d97795d7d6c5f6b13417e163",
+      "activePixels": 7868,
+      "borderPixels": 0
+    },
+    {
+      "frame": 7,
+      "sha256": "63850b7ddab9bb25afd834546f7b4c4e9d7a0aae7d40318f705b02ce34e755b9",
+      "activePixels": 8388,
+      "borderPixels": 0
+    },
+    {
+      "frame": 8,
+      "sha256": "bb6ac5437bc45b555e08891aed08790ad618992441c0995e222bbd9324fd2310",
+      "activePixels": 8803,
+      "borderPixels": 0
+    },
+    {
+      "frame": 9,
+      "sha256": "c8ad19578d8d089b3ce64ad45e41b8246a2cb6df8b0259f1e9916385e94cb023",
+      "activePixels": 7256,
+      "borderPixels": 0
+    },
+    {
+      "frame": 10,
+      "sha256": "dbcb8b7537fe9c8f2bda21ed011c21c6dd25b6f81c4da64ac8d22fa42c7d9f29",
+      "activePixels": 6267,
+      "borderPixels": 0
+    },
+    {
+      "frame": 11,
+      "sha256": "60ddf737a09bb51d18a24ccf21f3ac12882400a145b825e63cb0881441eaa607",
+      "activePixels": 5030,
+      "borderPixels": 0
+    },
+    {
+      "frame": 12,
+      "sha256": "6851a6c66353d62b200d179b6f6b76acb42ac60f43b062d7c95e8bb3baafb2f1",
+      "activePixels": 3770,
+      "borderPixels": 0
+    },
+    {
+      "frame": 13,
+      "sha256": "b1a9c80e70e1bfe1a7d1f2bb79c4adae41bd09674ae26bd7dce8defec07bedc8",
+      "activePixels": 3299,
+      "borderPixels": 0
+    },
+    {
+      "frame": 14,
+      "sha256": "90a241e97699e5dcc9cc1ff551e0375be97c0b8e9d93e04127e195d596bed631",
+      "activePixels": 3272,
+      "borderPixels": 0
+    },
+    {
+      "frame": 15,
+      "sha256": "c255e7195ed401182b3605659e0661076fa9e7351927170062d79b961c53ea00",
+      "activePixels": 2593,
+      "borderPixels": 0
+    },
+    {
+      "frame": 16,
+      "sha256": "a3c793e3455b32bb18831b0134a42ba403017526fa1805bd95669bf645fd1c4e",
+      "activePixels": 2032,
+      "borderPixels": 0
+    },
+    {
+      "frame": 17,
+      "sha256": "e2aa0808d49844452dc6f29872bc6539749db0824e88c0a2b91ffb2002e9a63e",
+      "activePixels": 1423,
+      "borderPixels": 0
+    },
+    {
+      "frame": 18,
+      "sha256": "bbd5e9ac2cf04531430f4d590040a9b723fb83e4521de474bff790c6c53436f6",
+      "activePixels": 880,
+      "borderPixels": 0
+    },
+    {
+      "frame": 19,
+      "sha256": "5ba97784a20d206fc6d156b70cd2191c88ae69b99cc5f86268283cf3eccd16c1",
+      "activePixels": 838,
+      "borderPixels": 0
+    },
+    {
+      "frame": 20,
+      "sha256": "1f3913c851d3aa41e078fca246aba2ef86af34aae2d13833b43981bef79b8132",
+      "activePixels": 498,
+      "borderPixels": 0
+    },
+    {
+      "frame": 21,
+      "sha256": "6a4cef05e018aabed9f06582a355b6f17319056f7fe9b8854fa8bdd348b0d361",
+      "activePixels": 66,
+      "borderPixels": 0
+    },
+    {
+      "frame": 22,
+      "sha256": "87221747b37cd632a23c35de1b3f8e3e7afe85c0321df40f7c78276d182afc84",
+      "activePixels": 0,
+      "borderPixels": 0
+    },
+    {
+      "frame": 23,
+      "sha256": "60b98c583e13dce9071a69b995aa0a5683ef5564d38fa96a7914533f2af5a724",
+      "activePixels": 0,
+      "borderPixels": 0
+    },
+    {
+      "frame": 24,
+      "sha256": "885d0697c32649eef6125dd73fee71adb009b6e838a7db6505c0902d8fb0b909",
+      "activePixels": 0,
+      "borderPixels": 0
+    }
+  ],
+  "integrity": {
+    "burst": {
+      "path": "assets/resources/art/latest/bubble/burst.png",
+      "sha256": "52861c5f920b0b313ec221e41bffdeca033c2301e1dc73215ba30d9d06cd5562",
+      "uuid": "cd2471b5-9d0c-4037-a39a-5b19ab26508b"
+    },
+    "launcher": {
+      "path": "assets/resources/art/latest/bubble/launcher.png",
+      "sha256": "5d3300432c605439043d3173286122c2915595f3236349b12cd6b51ea44711e1",
+      "uuid": "785b0208-4dbd-4e2a-8bf1-b7381d81ebfa"
+    },
+    "background": {
+      "path": "assets/resources/art/latest/bubble/background.png",
+      "sha256": "194ab2887ddbb81831bff859fcb9908bb15ec51240a1f676a8d443603bf4ecdc",
+      "uuid": "7ef9f6c4-1bc3-46c2-bd5d-1c4acdc02053"
+    },
+    "aimDot": {
+      "path": "assets/resources/art/latest/bubble/aim-dot.png",
+      "sha256": "0678c86ae0ffebf51252c58d5743234585ea635511da2b9da9052631b1505ee7",
+      "uuid": "2aeb8527-7740-4cd8-8bf7-683b88101c79"
+    }
+  }
+}

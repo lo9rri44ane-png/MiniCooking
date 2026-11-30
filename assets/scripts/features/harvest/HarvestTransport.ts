@@ -51,13 +51,18 @@ export function beltPosition(distance:number){
 export class Transport {
     readonly pieces:Payload[]=[];
     readonly game:Harvest;readonly capacity:number;
-    constructor(game:Harvest,capacity:number){this.game=game;this.capacity=capacity;}
-    get speedMultiplier(){return this.game.collected===this.game.plants.length?2:1;}
-    collect(id:number){
+    private complete?:()=>boolean;
+    constructor(game:Harvest,capacity:number,complete?:()=>boolean){this.game=game;this.capacity=capacity;this.complete=complete;}
+    get harvestComplete(){return this.complete?this.complete():this.game.collected===this.game.plants.length;}
+    get speedMultiplier(){return this.harvestComplete?2:1;}
+    collect(id:number,entryX?:number){
         const g=this.game,p=g.plants[id];if(g.status!=='playing'||p.picked)return;
         p.picked=true;g.collected++;
         const seed=(id*37%101)/101;
-        const item={id,color:p.color,x:halfRun-seed*18,y:39,distance:seed*18,lift:39+radius,vy:10+seed*43,age:0,angle:id*137%360,size:17+seed*6,entry:.18+seed*.11};
+        const custom=entryX!==undefined;
+        const x=custom?Math.max(-halfRun,Math.min(halfRun,entryX)):halfRun-seed*18;
+        const distance=custom?straight+arc+x+halfRun:seed*18;
+        const item={id,color:p.color,x,y:39,distance,lift:custom?20:39+radius,vy:10+seed*43,age:0,angle:id*137%360,size:17+seed*6,entry:custom?0:.18+seed*.11};
         this.pieces.push(item);
         if(this.pieces.length>=this.capacity)g.status='lost';
         return item;
@@ -83,6 +88,6 @@ export class Transport {
                 const d=this.game.fillOne(slot);this.pieces.splice(i,1);onDrop(p,slot,d);continue;
             }i++;
         }
-        if(this.game.status==='playing'&&this.game.collected===this.game.plants.length&&!this.pieces.length)this.game.status='won';
+        if(this.game.status==='playing'&&this.harvestComplete&&!this.pieces.length)this.game.status='won';
     }
 }

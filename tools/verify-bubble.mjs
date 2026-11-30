@@ -1,0 +1,20 @@
+import {chromium} from 'playwright';
+import {mkdir} from 'node:fs/promises';
+import assert from 'node:assert/strict';
+import {BubbleBoard,makeBubbleLevel} from '../assets/scripts/features/bubble/BubbleRules.ts';
+const out='docs/verification/bubble';await mkdir(out,{recursive:true});
+const b=await chromium.launch({channel:'msedge',headless:true,args:['--use-gl=angle','--use-angle=swiftshader','--enable-webgl']});
+const p=await b.newPage({viewport:{width:500,height:880}});p.on('pageerror',e=>console.log('ERROR',e.message));
+await p.goto('http://127.0.0.1:7456',{waitUntil:'domcontentloaded'});
+const click=async text=>{for(let i=0;i<450;i++){const ok=await p.evaluate(async text=>{if(!window.System)return false;const c=await System.import('cc');const btn=c.director.getScene()?.getComponentsInChildren(c.Button).find(b=>b.node.activeInHierarchy&&b.node.getComponentInChildren(c.Label)?.string===text);if(!btn)return false;btn.node.emit(c.Button.EventType.CLICK);return true},text);if(ok)return;await p.waitForTimeout(200);}throw Error('missing '+text)};await click('选择玩法');await click('泡泡囤粮');await click('第1关');await p.waitForTimeout(2500);await p.screenshot({path:out+'/initial.png'});
+console.log(await p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Label).filter(l=>l.node.activeInHierarchy).map(l=>l.string)}));const point=async(x,y)=>p.evaluate(async({x,y})=>{const c=await System.import('cc'),s=c.director.getScene(),n=s.getComponentsInChildren(c.UITransform).find(t=>t.node.name==='BubblePlay'),cam=s.getComponentInChildren(c.Canvas).cameraComponent,v=cam.worldToScreen(n.convertToWorldSpaceAR(new c.Vec3(x,y))),cv=document.querySelector('#GameCanvas'),r=cv.getBoundingClientRect();return{x:r.x+v.x*r.width/cv.width,y:r.y+(cv.height-v.y)*r.height/cv.height}},{x,y});
+const model=new BubbleBoard(makeBubbleLevel(0));let chosen;
+for(let x=-280;x<=280;x+=4){const m=new BubbleBoard(makeBubbleLevel(0)),r=m.shoot({x:0,y:-254},{x,y:700},0);if(r.removed.length&&(!chosen||r.removed.length>chosen.r.removed.length)){const robust=[-5,5].every(dx=>new BubbleBoard(makeBubbleLevel(0)).shoot({x:0,y:-254},{x:x+dx,y:700},0).removed.length>0);if(robust)chosen={x,r};}}
+console.log('chosen',chosen.x,chosen.r.removed.length);await p.evaluate(async()=>{const c=await System.import('cc'),s=c.director.getScene(),n=s.getComponentsInChildren(c.UITransform).find(t=>t.node.name==='ShooterInput').node;n.on(c.Node.EventType.TOUCH_END,e=>{const q=e.getUILocation(),page=n.parent,t=page.getComponent(c.UITransform).convertToNodeSpaceAR(new c.Vec3(q.x,q.y));console.log('actual-target',t.x,t.y)})});p.on('console',m=>{if(m.text().includes('actual-target'))console.log(m.text())});assert.ok(chosen);const a=await point(0,-250),z=await point(chosen.x,-254+700);await p.mouse.move(a.x,a.y);await p.mouse.down();await p.mouse.move(z.x,z.y,{steps:8});await p.screenshot({path:out+'/aim.png'});await p.mouse.up();await p.waitForTimeout(950);await p.screenshot({path:out+'/fall.png'});await p.waitForTimeout(3500);await p.screenshot({path:out+'/collected.png'});
+const state=await p.evaluate(async()=>{const c=await System.import('cc'),s=c.director.getScene(),nodes=s.getComponentsInChildren(c.UITransform).map(t=>t.node),bubbles=nodes.filter(n=>n.name.startsWith('Bubble-')),layers=bubbles.every(n=>n.getChildByName('Food').getSiblingIndex()<n.getChildByName('BubbleFront').getSiblingIndex());return{bubbles:bubbles.length,layers,foodInGlass:nodes.filter(n=>n.name==='InsideGlass').some(n=>n.children.some(c=>c.active))}});console.log(state);assert.ok(state.layers);assert.ok(state.bubbles<makeBubbleLevel(0).length);assert.ok(state.foodInGlass);await p.evaluate(async()=>{const c=await System.import('cc'),s=c.director.getScene();s.getComponentsInChildren(c.Button).find(b=>b.node.name==='Pause').node.emit(c.Button.EventType.CLICK)});await p.waitForTimeout(200);await p.screenshot({path:out+'/pause.png'});await click('继续开工');await p.waitForTimeout(100);await p.screenshot({path:out+'/resumed.png'});await b.close();
+
+
+
+
+
+

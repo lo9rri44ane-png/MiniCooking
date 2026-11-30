@@ -25,6 +25,7 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
   const harvest=action(n,'仓鼠囤粮',0,-80,420,84,()=>go('harvest'));
   const badge=rect(harvest,'HotBadge',115,28,75,33,'#BB442D',16);
   label(badge,'热玩',0,0,69,30,20,'#FFFAEB').isBold=true;
+  action(n,'泡泡囤粮',0,-220,420,84,()=>go('bubble-select'));
   action(n,'返回首页',0,-360,280,62,()=>go('home'),'#827B68');return {node:n};
  });
  const gm=(n:Node)=>{if(!gmAccess.enabled)return;return choicePanel(n,'餐厅进度 GM','开放只改变关卡访问，不伪造通关。\n清档会删除本游戏进度，须再次确认。',[

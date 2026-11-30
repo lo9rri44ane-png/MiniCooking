@@ -1,4 +1,5 @@
 import {registerHarvest} from '../features/harvest/HarvestPage';
+import {registerBubble} from '../features/bubble/BubblePage';
 import {registerDemo2Pages} from '../features/demo2/Demo2Pages';
 import {registerSettingsScreens} from './SettingsScreens';
 import {gmAccess} from '../features/kitchen/GMAccess';
@@ -22,10 +23,12 @@ export function registerPages(ui: UIService, events: EventBus<AppEvents>, platfo
     const heading=(node:Node,value:string,y:number)=>{breakfastImage(node,'PageHeading','v9/ui/banner',0,y,560,110);const title=text(node,value,0,y,480,70,34);title.isBold=true;title.color=new Color().fromHEX('#704421');};
     const fail = (error: unknown) => ui.popup('操作未完成', String(error));
     registerHarvest(ui);
+    registerBubble(ui);
     registerDemo2Pages(ui);
     const kitchen = registerKitchenPages(ui, platform);
     ui.register('home', kitchen.home);
     registerSettingsScreens(ui,getSettings,saveSettings);
     ui.register('diagnostics', () => { const node = page('DiagnosticsPage'); heading(node,'框架检查',420); let count = 0; const status = text(node, '事件计数：0', 0, 270, 620); const off = events.on('settings', () => { count++; status.string = '收到设置事件：' + count; }); text(node, '页面路由 / 存档 / 事件 / 资源生命周期\n已接入框架；设备效果仍需预览确认', 0, 155, 610, 110, 23); if(gmAccess.enabled){button(node, '发送设置事件', 0, 15, 540, () => { gmAccess.require();events.emit('settings', getSettings()); ui.notify('事件已发送'); }, fail); button(node, '测试未接入广告', 0, -90, 540, async () => { gmAccess.require();const result = await platform.showRewardedAd(); ui.popup('平台接口结果', result.message || result.status); }, fail); }else text(node,'GM已关闭，当前为只读检查',0,-40,600,60,22);button(node, '返回', 0, -250, 540, () => ui.go('home'), fail); return { node, dispose: off }; });
 }
+
 
