@@ -16,6 +16,9 @@ export function stencil(parent:Node,name:string,frame:import('cc').SpriteFrame,x
 }
 export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:number)=>void,jarMask?:import('cc').SpriteFrame,onSeal?:()=>void){
     const modern=!!jarMask, xs=modern?[-230,-3,228]:positions, centerY=modern?-372:rackY;
+    const waitingY=-652;
+    const waitingLayer=modern?uiNode(page,'WaitingJarWindow',0,0,720,1280):page;
+    if(modern)waitingLayer.addComponent(Mask);
     const slots=xs.map((x,i)=>{
         const n=uiNode(page,'Jar-'+i,x,centerY,217,250);
         pic(n,modern?'jar-back':'open-glass',0,0,modern?217:170,modern?250:200);
@@ -43,20 +46,25 @@ export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:nu
         pic(n,modern?'jar-front':'glass-wall',0,0,modern?217:170,modern?250:200);
         if(!modern)pic(n,'neck-tag',0,53,84,53);
         const badge=pic(n,'corn',modern?41:-5,modern?32:51,modern?36:30,modern?36:30);
-        const cork=pic(n,'cork',0,85,88,34);
+        const cork=pic(n,'cork',0,85,modern?154:88,modern?60:34);
         const count=label(n,'',0,modern?-44:-12,154,84,modern?63:48,'#FFF7DD');count.isBold=true;
         const stroke=count.node.getComponent(LabelOutline)||count.node.addComponent(LabelOutline);
         stroke.width=3;stroke.color=new Color(97,65,39);
-        const preview=pic(page,'corn',x,modern?-511:-583,42,42,'NextCrop-'+i);
+        const preview=uiNode(waitingLayer,'WaitingJar-'+i,x,modern?waitingY:-583,217,250);
+        if(modern){
+            pic(preview,'jar-back',0,0,217,250);
+            pic(preview,'jar-front',0,0,217,250);
+        }
+        const previewIcon=pic(preview,'corn',modern?41:0,modern?32:0,modern?36:42,modern?36:42,'NextCrop-'+i);
         const alpha=n.addComponent(UIOpacity);
-        return {n,pile,settled,badge,count,cork,preview,alpha,queue:[] as {drop:Drop;next?:number}[],busy:false};
+        return {n,pile,settled,badge,count,cork,preview,previewIcon,alpha,queue:[] as {drop:Drop;next?:number}[],busy:false};
     });
     const frames=CROPS.map((_,i)=>{
         const icon=pic(page,CROPS[i],0,0,1,1);const f=icon.getComponent(Sprite)!.spriteFrame!;icon.destroy();return f;
     });
     function paint(i:number,j:{color:number;size:number;fill:number},next?:number){
         const v=slots[i];v.n.active=j.color>=0;v.preview.active=next!==undefined;
-        if(next!==undefined)v.preview.getComponent(Sprite)!.spriteFrame=frames[next];
+        if(next!==undefined)v.previewIcon.getComponent(Sprite)!.spriteFrame=frames[next];
         if(j.color<0)return;
         v.badge.getComponent(Sprite)!.spriteFrame=frames[j.color];
         const occupied=Math.ceil(v.pile.length*j.fill/j.size);
@@ -77,16 +85,25 @@ export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:nu
             const number=v.count.node;
             tween(number).by(.055,{position:new Vec3(-5,0,0)}).by(.08,{position:new Vec3(10,0,0)}).by(.055,{position:new Vec3(-5,0,0)})
                 .call(()=>{number.active=false;flash(xs[i],centerY-32);}).start();
+            const swap=()=>{
+                v.cork.active=false;number.active=true;v.alpha.opacity=255;
+                v.preview.setPosition(xs[i],modern?waitingY:-583);
+                paint(i,d.after,next);v.busy=false;drain(i);
+            };
             tween(v.n).delay(.33).call(()=>{
                 v.cork.active=true;v.cork.setPosition(0,modern?156:128);
                 tween(v.cork).to(.18,{position:new Vec3(0,modern?102:82,0)},{easing:'quadIn'}).to(.08,{position:new Vec3(0,modern?106:85,0)}).start();
             }).delay(.24).call(()=>onSeal?.()).to(.055,{angle:-5}).to(.08,{angle:4}).to(.07,{angle:0})
-            .call(()=>{flash(xs[i],centerY+54);tween(v.alpha).to(.16,{opacity:0}).start();}).delay(.18)
-            .call(()=>{v.cork.active=false;number.active=true;v.alpha.opacity=255;paint(i,d.after,next);v.busy=false;drain(i);}).start();
+            .call(()=>{
+                flash(xs[i],centerY+54);
+                const promote=modern&&d.after.color>=0;
+                tween(v.alpha).to(.16,{opacity:0}).call(()=>{if(!promote)swap();}).start();
+                if(promote)tween(v.preview).to(.29,{position:new Vec3(xs[i],centerY,0)},{easing:'sineInOut'}).call(swap).start();
+            }).start();
             return;
         }
     }
     return {ready:(i:number)=>!slots[i].busy,arrive(slot:number,drop:Drop,next?:number){slots[slot].queue.push({drop,next});drain(slot);},
         get busy(){return slots.some(v=>v.busy||v.queue.length>0);},
-        dispose(){for(const v of slots){v.queue.length=0;for(const t of [v.n,v.count.node,v.cork,v.alpha])Tween.stopAllByTarget(t);}}};
+        dispose(){for(const v of slots){v.queue.length=0;for(const t of [v.n,v.count.node,v.cork,v.alpha,v.preview])Tween.stopAllByTarget(t);}}};
 }
