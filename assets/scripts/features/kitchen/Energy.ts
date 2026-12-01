@@ -14,8 +14,10 @@ export class EnergyBank {
    this.refresh();if(this.data.attempt){const d=this.copy();if(!d.attempt!.charged)this.charge(d);d.attempt=null;this.commit(d);}
   }catch(e){this.error=String(e);}
  }
+ private listeners=new Set<()=>void>();
+ subscribe(listener:()=>void):()=>void{this.listeners.add(listener);return ()=>this.listeners.delete(listener);}
  private copy():EnergyData{return {...this.data,attempt:this.data.attempt?{...this.data.attempt}:null};}
- private commit(d:EnergyData):void{if(this.error)throw Error(this.error);this.storage.setItem(KEY,JSON.stringify(d));this.data=d;}
+ private commit(d:EnergyData):void{if(this.error)throw Error(this.error);this.storage.setItem(KEY,JSON.stringify(d));this.data=d;for(const listener of this.listeners)listener();}
  private refresh():void{if(this.error||this.data.value>=ENERGY_CAP)return;const now=this.clock(),elapsed=Math.max(0,now-this.data.anchor),count=Math.floor(elapsed/RECOVERY_MS);if(!count)return;const d=this.copy();d.value=Math.min(ENERGY_CAP,d.value+count);d.anchor=d.value===ENERGY_CAP?now:d.anchor+count*RECOVERY_MS;this.commit(d);}
  private charge(d:EnergyData):void{if(d.value===ENERGY_CAP)d.anchor=this.clock();d.value=Math.max(0,d.value-1);if(d.attempt)d.attempt.charged=true;}
  snapshot():{value:number;remainingMs:number}{this.refresh();return {value:this.data.value,remainingMs:this.data.value>=ENERGY_CAP?0:Math.max(0,RECOVERY_MS-Math.max(0,this.clock()-this.data.anchor))};}

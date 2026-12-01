@@ -1,6 +1,8 @@
+import {registerCollectionRound,settleCollectionRound} from '../kitchen/SharedEnergy';
+import {levelSelection} from '../kitchen/LevelSelection';
 import{Node,Graphics,Label,Color,Button,UITransform,UIOpacity,Vec3,tween,Tween,sys,isValid}from'cc';
 import{UIService,uiNode}from'../../framework/cocos/UIService';import type{PageView}from'../../framework/cocos/UIService';
-import{root,rect,label,action,pageArt,choicePanel,clear,palette}from'../kitchen/KitchenUI';import{markFormalControls}from'../kitchen/BattleUI';
+import{root,rect,label,action,pageArt,pageHeading,choicePanel,clear,palette}from'../kitchen/KitchenUI';import{markFormalControls}from'../kitchen/BattleUI';
 import{breakfastImage,breakfastSurface}from'../kitchen/BreakfastArt';import{animationPlayer,playKitchenClip}from'../kitchen/KitchenAnimationLibrary';import{序列帧播放器}from'../../framework/cocos/序列帧播放器';import{KitchenSound}from'../kitchen/KitchenSound';
 import{Demo2Art}from'./Demo2Art';import{Demo2BoardView,poly}from'./Demo2BoardView';import{COLORS,FOOD_KEYS,footprintBounds,gridPoint,boardMetrics}from'./Presentation';
 import{LEVELS}from'./Levels';import{Session}from'./Session';import{applyAction}from'./Rules';import{Demo2Store}from'./Demo2Store';import type{Action,Level,Order,State,Color as PlateColor}from'./Types';
@@ -8,11 +10,13 @@ import {Demo2Customers,Demo2Countdown} from './Demo2Flow';
 const CUSTOMER_SPECIES=['dog','rabbit','bear'];
 export function registerDemo2Pages(ui:UIService):void{
  let selected=LEVELS[0],extremeTab=false;const store=new Demo2Store(sys.localStorage),go=(id:string)=>{void ui.go(id).catch(e=>ui.popup('Demo2尚未打开',String(e)));};
- ui.register('demo2-select',()=>{const n=root('Demo2SelectPage');pageArt(n);markFormalControls(n);label(n,'Demo2 · 装盘出餐',0,530,620,75,38,'#704421').isBold=true;label(n,'独立试玩 · 每关5分钟 · 不消耗体力',0,480,650,40,21);let completed:number[]=[];try{completed=store.load().cleared;}catch(e){ui.notify(String(e));}
-  action(n,'常规练习',-155,421,290,62,()=>{extremeTab=false;go('demo2-select');});action(n,'极限借盒',155,421,290,62,()=>{extremeTab=true;go('demo2-select');});
-  LEVELS.filter(level=>extremeTab?level.id>=12:level.id<12).forEach((level,i)=>{action(n,(level.id>=12?`第${level.id}关 · ${level.name}\n${level.width}×${level.height} · ${level.orders.length}单`:`第${level.id}关 · ${level.width}×${level.height} · ${level.orders.length}单`)+(completed.includes(level.id)?' · 已完成':''),(i%2?160:-160),310-Math.floor(i/2)*112,300,76,()=>{selected=level;go('demo2');});});
-  label(n,'长按取出食物；直接拖彩色餐盒\n每客最多两盒需求；盒内可组合多份食物\n先借盒收纳腾位，再取出重组出餐',0,-413,650,100,21);action(n,'返回 Demo1',0,-550,370,66,()=>go('home'),'#827B68');return{node:n};});
- ui.register('demo2',async()=>{const art=new Demo2Art();await art.load();try{return createDemo2Play(ui,selected,art,store,()=>go('demo2'),()=>go('demo2-select'),()=>{const next=LEVELS.find(l=>l.id===selected.id+1);if(next){selected=next;extremeTab=next.id>=12;go('demo2');}else go('demo2-select');});}catch(e){art.dispose();throw e;}});
+ ui.register('demo2-select',()=>{
+  let cleared:number[]=[];try{cleared=store.load().cleared;}catch(e){ui.notify(String(e));}
+  const levels=LEVELS.filter(l=>extremeTab?l.id>=12:l.id<12),current=levels.find(l=>!cleared.includes(l.id));
+  return levelSelection('Demo2SelectPage','packing',levels.map(l=>({number:l.id,cleared:cleared.includes(l.id),current:l===current,
+   run:()=>{selected=l;go('demo2');}})),()=>go('demo-select'),{tab:{title:extremeTab?'极限借盒':'常规练习',run:()=>{extremeTab=!extremeTab;go('demo2-select');}}});
+ });
+ registerCollectionRound(ui,'demo2','demo2-select',async()=>{const art=new Demo2Art();await art.load();try{return createDemo2Play(ui,selected,art,store,()=>go('demo2'),()=>go('demo2-select'),()=>{const next=LEVELS.find(l=>l.id===selected.id+1);if(next){selected=next;extremeTab=next.id>=12;go('demo2');}else go('demo2-select');});}catch(e){art.dispose();throw e;}});
 }
 function createDemo2Play(ui:UIService,level:Level,art:Demo2Art,store:Demo2Store,retry:()=>void,select:()=>void,next:()=>void):PageView{
  const n=root('Demo2PlayPage');markFormalControls(n);breakfastImage(n,'Demo2BattleBackdrop','v9/backgrounds/battle',0,0,720,1280).setSiblingIndex(1);
@@ -58,11 +62,11 @@ function createDemo2Play(ui:UIService,level:Level,art:Demo2Art,store:Demo2Store,
  function perform(a:Action):void{if(dead||paused||ended||session.state.won||checkTime())return;syncReady();const before=session.state,result=applyAction(level,before,a);if(result.state===before){sound.play('blocked');feedback.string='无法到达：请检查通路、落点形状和订单';return;}session.move(a);board.render(session.state);renderOrders();
   if(result.events.includes('delivered')){sound.play('order_done');animateDelivery(before,a.entityId,false);syncReady();feedback.string='出餐成功！';const id=session.state.delivered.find(id=>!before.delivered.includes(id))!,i=queue.slotFor(id);inFlight[i]++;void (async()=>{if(!await wait(.52))return;const icon=orderLayer.getChildByName('Demo2OrderCard-'+i)?.getChildByName('Demo2OrderIcon-'+id);if(icon){const check=breakfastImage(icon,'Demo2OrderCheck','ui/order_check',0,0,48,48);check.setScale(.6,.6,1);if(!await wait(.2,t=>{const q=.6+.4*Math.sin(t*Math.PI/2);check.setScale(q,q,1);}))return;check.setScale(1,1,1);}inFlight[i]--;await leave(i);})();}
   else{sound.pickup();feedback.string='移动完成；长按食物可重新装盘';}
-  if(session.state.won){clock.setRunning(false,now());board.setEnabled(false);}
+  if(session.state.won){settleCollectionRound(n,true);clock.setRunning(false,now());board.setEnabled(false);}
 
  }
  function finishWin():void{if(dead||ended)return;ended=true;sound.play('win');try{store.win(level.id);}catch(e){ui.notify('通关有效，存档失败：'+String(e));}void playKitchenClip(chefPlayer,'hamster/win',false);modal=choicePanel(n,'下班啦！','完成全部 '+level.orders.length+' 份订单',[{title:level.id===LEVELS.length?'返回关卡':'下一关',run:next},{title:'重玩本关',run:retry},{title:'关卡列表',run:select}],false,{formal:true});}
- function checkTime():boolean{if(ended)return true;const remaining=clock.remaining(now()),seconds=Math.ceil(remaining);unlimited.string='剩余 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');unlimited.color=new Color().fromHEX(seconds<=60?'#D54F43':'#845B39');if(remaining>0||session.state.won)return false;ended=true;board.setEnabled(false);actors.forEach(p=>p.stop());tweens.forEach(t=>t.stop());sound.play('blocked');modal=choicePanel(n,'时间到啦！','再整理一下思路，重新开工吧。',[{title:'重试本关',run:retry},{title:'关卡列表',run:select}],false,{formal:true});return true;}
+ function checkTime():boolean{if(ended)return true;const remaining=clock.remaining(now()),seconds=Math.ceil(remaining);unlimited.string='剩余 '+Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');unlimited.color=new Color().fromHEX(seconds<=60?'#D54F43':'#845B39');if(remaining>0||session.state.won)return false;ended=true;settleCollectionRound(n,false);board.setEnabled(false);actors.forEach(p=>p.stop());tweens.forEach(t=>t.stop());sound.play('blocked');modal=choicePanel(n,'时间到啦！','再整理一下思路，重新开工吧。',[{title:'重试本关',run:retry},{title:'关卡列表',run:select}],false,{formal:true});return true;}
  const clockTimer=setInterval(()=>{if(!dead&&!paused)checkTime();},100);sound.play('start');
  return{node:n,dispose:()=>{if(dead)return;dead=true;pendingWaits.forEach(stop=>stop());pendingWaits.clear();clearInterval(clockTimer);board.dispose();timers.forEach(clearTimeout);timers.clear();tweens.forEach(t=>t.stop());tweens.clear();actors.forEach(p=>p.stop());sound.dispose();art.dispose();}};
 }

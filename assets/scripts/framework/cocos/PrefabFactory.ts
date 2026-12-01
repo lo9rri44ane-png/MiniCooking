@@ -7,10 +7,11 @@ import type {AssetLease} from '../core/AssetCache';
 export const PREFAB_IDS=['Demo2SelectPage','Demo2PlayPage','Demo2Board','Demo2Block','Demo2Food','Demo2Exit','Demo2OrderIcon','Demo2Washer','MechanismTile','CustomerActor','OrderBubble','CartoonSmoke','SunlightOverlay','Board','HUD','Effects','TutorialOverlay','EnergyWidget','HomePage','RestaurantsPage','LevelSelectPage','KitchenPage','SettingsPage','RulesPage','DiagnosticsPage','PrimaryButton','FrameworkButton','CustomerOrderCard','IngredientTile','RequiredDevice','DeviceTile','BoardCell','Wall','Station','BagSlot','AdBagSlot','Chef','ChefBody','RestaurantCard','LevelCard','GuideDock','GuideFocus','GuideTarget','RecipeCard','IngredientChip','Container','Panel','TextLabel','Toast','Popup','ChoicePanel','WinResult','FailResult','PausePanel','RecipePanel'] as const;
 export type PrefabId=typeof PREFAB_IDS[number];
 const templates=new Map<string,Prefab>(),claimed=new WeakSet<Node>(),owners=new WeakMap<Node,PrefabId>();let leases:AssetLease<Prefab>[]=[];
-export async function loadUIPrefabs(assets:CocosAssets,onProgress?:(done:number,total:number)=>void):Promise<void>{
+export async function loadUIPrefabs(assets:CocosAssets,onProgress?:(done:number,total:number)=>void,phase:'all'|'shared'|'demo2'='all'):Promise<void>{
  const acquired:AssetLease<Prefab>[]=[];
- try{for(const id of PREFAB_IDS){const lease=await assets.retain(prefabAssetPath(id),Prefab);acquired.push(lease);templates.set(id,lease.asset);onProgress?.(acquired.length,PREFAB_IDS.length);}leases=acquired;}
- catch(error){acquired.forEach(l=>l.release());templates.clear();throw error;}
+ const ids=PREFAB_IDS.filter(id=>!templates.has(id)&&(phase==='all'||id.startsWith('Demo2')===(phase==='demo2')));
+ try{for(const id of ids){const lease=await assets.retain(prefabAssetPath(id),Prefab);acquired.push(lease);templates.set(id,lease.asset);onProgress?.(acquired.length,ids.length);}leases.push(...acquired);}
+ catch(error){acquired.forEach(l=>l.release());for(const id of ids)templates.delete(id);throw error;}
 }
 export function releaseUIPrefabs():void{templates.clear();leases.forEach(l=>l.release());leases=[];}
 export function prefabRole(name:string):PrefabId{

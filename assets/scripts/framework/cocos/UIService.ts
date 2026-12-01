@@ -11,6 +11,7 @@ let feedback:(()=>void)|null=null;export function setUIFeedback(value:(()=>void)
 let theme:UITheme|null=null;export function setUITheme(value:UITheme|null):void{theme=value;}
 export interface PageView {
     node: Node;
+    activate?: () => boolean | void;
     dispose?: () => void;
 }
 export function uiNode(parent: Node, name: string, x: number, y: number, width: number, height: number): Node { const node = prefabNode(name,parent); const surface=node.getComponent(PrefabSurface);if(surface)surface.runtimeBound=true; node.layer = Layers.Enum.UI_2D; if(node.parent!==parent)parent.addChild(node); if(!node.getComponent(PrefabSlot)?.preserveLayout){node.setPosition(x, y); (node.getComponent(UITransform)||node.addComponent(UITransform)).setContentSize(width, height);} return node; }
@@ -23,6 +24,7 @@ catch (e) {
     onError(e);
 } }); return node; }
 function stretch(node: Node): void { const w = node.addComponent(Widget); w.isAlignLeft = w.isAlignRight = w.isAlignTop = w.isAlignBottom = true; w.left = w.right = w.top = w.bottom = 0; w.alignMode = Widget.AlignMode.ON_WINDOW_RESIZE; w.updateAlignment(); }
+const navigationDeclined = Symbol();
 export class UIService {
     readonly pages: Node;
     readonly overlays: Node;
@@ -33,17 +35,18 @@ export class UIService {
         fn(); };
     private fitPage(node: Node): void { const size = this.safe.getComponent(UITransform)!.contentSize, content = node.getComponent(UITransform)!.contentSize, scale = fitWithin(content.width, content.height, size.width, size.height); node.setScale(scale, scale, 1); }
     private track(node: Node, layout: () => void): void { this.layouts.set(node, layout); node.once(Node.EventType.NODE_DESTROYED, () => this.layouts.delete(node)); layout(); }
+    beforePage?: (id:string)=>Promise<void>;
     private factories = new Map<string, () => PageView | Promise<PageView>>();
     private router: AsyncRouter<PageView>;
     private toast: Node | null = null;
     private timer: ReturnType<typeof setTimeout> | null = null;
     private closed = false;
     constructor(root: Node, width: number, height: number) { this.safe = uiNode(root, 'SafeArea', 0, 0, width, height); stretch(this.safe); this.safe.addComponent(SafeArea); this.pages = uiNode(this.safe, 'Pages', 0, 0, width, height); stretch(this.pages); this.overlays = uiNode(this.safe, 'Overlays', 0, 0, width, height); stretch(this.overlays); this.router = new AsyncRouter(async (id) => { const make = this.factories.get(id); if (!make)
-        throw Error('页面未注册：' + id); return make(); }, view => { this.pages.addChild(view.node); this.fitPage(view.node); }, view => { view.dispose?.(); if (isValid(view.node))
+        throw Error('页面未注册：' + id); if(this.beforePage)await this.beforePage(id); return make(); }, view => { if(view.activate?.()===false)throw navigationDeclined; this.pages.addChild(view.node); this.fitPage(view.node); }, view => { view.dispose?.(); if (isValid(view.node))
         view.node.destroy(); }); this.safe.on(Node.EventType.SIZE_CHANGED, this.resize, this); }
     register(id: string, make: () => PageView | Promise<PageView>): void { if (this.factories.has(id))
         throw Error('页面重复注册：' + id); this.factories.set(id, make); }
-    go(id: string): Promise<boolean> { return this.router.go(id).then(changed=>{if(changed&&!this.closed)pageFeedback?.(id);return changed;}); }
+    go(id: string): Promise<boolean> { return this.router.go(id).then(changed=>{if(changed&&!this.closed)pageFeedback?.(id);return changed;},error=>{if(error===navigationDeclined)return false;throw error;}); }
     notify(message: string): void { if (this.closed)
         return; if (this.timer)
         clearTimeout(this.timer); if (this.toast && isValid(this.toast))

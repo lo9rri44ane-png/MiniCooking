@@ -1,3 +1,4 @@
+import {sharedEnergy} from './SharedEnergy';
 import {SwipeDirectionCue} from './SwipeDirectionCue';
 import {CustomerCounterView} from './CustomerCounterView';
 import {CustomerDepartureCount} from './CustomerDepartureCount';
@@ -39,10 +40,10 @@ import type {State,Direction,Level,ActionEvent,Cell} from './Rules';
 type SceneOrigin={node:Node;parent:Node|null;index:number;active:boolean;position:Vec3;scale:Vec3};
 const sceneOrigins=new WeakMap<Node,SceneOrigin>();
 
-export function registerKitchenPages(ui:UIService,platform:PlatformAdapter):{home:()=>PageView}{
- let selected=CAMPAIGN_LEVELS[0];const progress=new CampaignStore(sys.localStorage,RESTAURANTS),bank=new EnergyBank(sys.localStorage);
+export function registerKitchenPages(ui:UIService,platform:PlatformAdapter,openSettings:(page:Node)=>void):{home:()=>Promise<PageView>}{
+ let selected=CAMPAIGN_LEVELS[0];const progress=new CampaignStore(sys.localStorage,RESTAURANTS),bank=sharedEnergy;
  const go=(id:string)=>{void ui.go(id).catch(e=>ui.notify(String(e)));};
- const nav=registerCampaignNavigation(ui,progress,bank,level=>{selected=level;go('kitchen');});
+ const nav=registerCampaignNavigation(ui,progress,bank,level=>{selected=level;go('kitchen');},openSettings);
  ui.register('kitchen',()=>makeGame(selected,()=>go('kitchen'),()=>{
   const following=CAMPAIGN_LEVELS.find(l=>l.id===selected.id+1);
   if(following&&following.restaurantId===selected.restaurantId&&progress.canPlay(following.id)){selected=following;go('kitchen');}else nav.restaurants();

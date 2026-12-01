@@ -1,3 +1,5 @@
+import {registerCollectionRound,settleCollectionRound} from '../kitchen/SharedEnergy';
+import {levelSelection} from '../kitchen/LevelSelection';
 import {KitchenSound} from '../kitchen/KitchenSound';
 import {pixelField,Transport} from './HarvestTransport';
 import {makeRack,mouthX,rackY,stencil} from './HarvestJars';
@@ -11,6 +13,21 @@ import {contactAt, CROPS, Harvest} from './Harvest';
 const directory='art/latest/harvest/butterfly/';
 const grains=Array.from(CROPS);
 const pantry='art/latest/harvest/pantry/';
+export function harvestKeys(belt:boolean,selected:number){
+        const keys=['garden','soil-tile','cloth-pocket','cloth-front','open-glass','glass-wall','cork','neck-tag',...CROPS.slice(0,3).map(c=>'ripe-'+c),...grains,'paw','dust','soil','leaves','impact','glint'];
+        const newArt=['scene','plaque','board-mask','tube-mask','tube-front','jar-back','jar-mask','jar-front','base-'+selected];
+        newArt.push('whole-grains');
+        if(belt)keys.push(...newArt);
+    return {keys,newArt};
+}
+export function harvestPaths(count:number){
+ const paths=new Set<string>();
+ for(const belt of [true,false])for(let i=0;i<(belt?count:1);i++){
+  const {keys,newArt}=harvestKeys(belt,i);
+  for(const k of keys)paths.add((belt&&(newArt.includes(k)||grains.some(c=>c===k))?pantry:k==='garden'?'art/latest/harvest/':directory)+k);
+ }
+ return [...paths];
+}
 function loadFrame(key:string,pantryAsset=false):Promise<SpriteFrame>{
     return new Promise((resolve,reject)=>resources.load((pantryAsset?pantry:key==='garden'?'art/latest/harvest/':directory)+key+'/spriteFrame',SpriteFrame,(e,f)=>e?reject(e):resolve(f)));
 }
@@ -28,20 +45,11 @@ export function registerHarvest(ui:UIService){
     let selected=0,belt=true;
     ui.register('harvest',async()=>{
         const patterns=(await loadLevel(belt)).json as Pattern[];
-        const page=root('HarvestSelect');pageArt(page);pageHeading(page,'选择粮田');
-        action(page,belt?'切换布袋版':'切换传送带版',0,417,290,61,()=>{belt=!belt;void ui.go('harvest');});
-        patterns.forEach((pattern,i)=>{
-            const level=belt?pixelField(pattern):prepareField(pattern),y=279-Math.floor(i/2)*155,x=i%2?162:-162;
-            action(page,'第'+(i+1)+'关 · '+pattern.name,x,y,311,76,()=>{selected=i;void ui.go('harvest-play');});
-            label(page,level.plants.length+' 份 · 单瓶上限 '+pattern.capacity,x,y-55,305,40,20);
-        });
-        action(page,'返回首页',0,-476,260,60,()=>void ui.go('home'));return {node:page};
+        return levelSelection('HarvestSelect','harvest',patterns.map((_,i)=>({number:i+1,current:i===selected,
+         run:()=>{selected=i;void ui.go('harvest-play');}})),()=>void ui.go('demo-select'),{tab:{title:belt?'传送带':'布袋',run:()=>{belt=!belt;selected=0;void ui.go('harvest');}}});
     });
-    ui.register('harvest-play',async()=>{
-        const keys=['garden','soil-tile','cloth-pocket','cloth-front','open-glass','glass-wall','cork','neck-tag',...CROPS.slice(0,3).map(c=>'ripe-'+c),...grains,'paw','dust','soil','leaves','impact','glint'];
-        const newArt=['scene','plaque','board-mask','tube-mask','tube-front','jar-back','jar-mask','jar-front','base-'+selected];
-        newArt.push('whole-grains');
-        if(belt)keys.push(...newArt);
+    registerCollectionRound(ui,'harvest-play','harvest',async()=>{
+        const {keys,newArt}=harvestKeys(belt,selected);
         const [frames,data]=await Promise.all([Promise.all(keys.map(k=>loadFrame(k,belt&&(newArt.includes(k)||grains.some(c=>c===k))))),loadLevel(belt)]);
         const bagY=belt?-144:-278;
         const pattern=(data.json as Pattern[])[selected];
@@ -220,7 +228,7 @@ export function registerHarvest(ui:UIService){
             }
             plants.forEach((v,i)=>{if(v.n.active){const p=game.plants[i],dist=Math.hypot(p.x-x,p.y-y);if(!belt||dist<75||v.n.angle!==v.tilt)v.n.angle=v.tilt+(belt?0:Math.sin(time*2+i*.2)*2)+Math.max(0,58-dist)*(p.x>x?-.28:.28);}});
             shake=Math.max(0,shake-dt*9);board.setPosition(shake*2.8*Math.sin(time*105), (belt?yc:0)+shake*1.8*Math.cos(time*87));
-            if(!shown&&time>finish&&!inFlight&&!rack.busy){shown=true;sound.play(game.status==='won'?'win':'lose');choicePanel(page,game.status==='won'?'粮仓装满啦！':(belt?'输送槽满啦':'粮袋装满啦'),game.status==='won'?level.name+'已收完。':'先收当前粮罐需要的颜色。',[
+            if(!shown&&time>finish&&!inFlight&&!rack.busy){shown=true;settleCollectionRound(page,game.status==='won');sound.play(game.status==='won'?'win':'lose');choicePanel(page,game.status==='won'?'粮仓装满啦！':(belt?'输送槽满啦':'粮袋装满啦'),game.status==='won'?level.name+'已收完。':'先收当前粮罐需要的颜色。',[
                 {title:'再玩本关',run:()=>void ui.go('harvest-play')},{title:'选择粮田',run:()=>void ui.go('harvest')}],false);}
         }
         player.schedule(tick,0);
