@@ -1,11 +1,13 @@
-import {BlockInputEvents, Color, Graphics, isValid, Node, Sprite} from 'cc';
+import {BlockInputEvents, Color, Graphics, UITransform, isValid, Node, Sprite} from 'cc';
 import {uiNode} from '../framework/cocos/UIService';
 import {artwork, hit, selectFrames} from '../features/kitchen/LevelSelection';
+import {DEBUG,PREVIEW} from 'cc/env';
+import {gmButton,label} from '../features/kitchen/KitchenUI';
 import {gmAccess} from '../features/kitchen/GMAccess';
 import type {UserSettings} from './UserSettings';
 
 export async function showSettings(page: Node, getSettings: () => UserSettings, saveSettings: (settings: UserSettings) => void): Promise<void> {
-    const skin = await selectFrames(['settings-sheet','settings-on','settings-off','music_icon','sound_icon']);
+    const skin = await selectFrames(['settings-sheet','close','music-row','sound-row','settings-on','settings-off']);
     if (!isValid(page,true) || page.getChildByName('SettingsModal')) return;
     const overlay = uiNode(page,'SettingsModal',0,0,720,1280);
     overlay.addComponent(BlockInputEvents);
@@ -13,18 +15,24 @@ export async function showSettings(page: Node, getSettings: () => UserSettings, 
     shade.fillColor = new Color(12,22,55,162);
     shade.rect(-360,-640,720,1280);
     shade.fill();
-    const scale = 1.21;
-    const sheet = artwork(overlay,'SettingsCard',skin.get('settings-sheet')!,0,0,463*scale,350*scale);
-    hit(uiNode(sheet,'SettingsClose',184*scale,130*scale,74,76),()=>overlay.destroy());
-    for (const [i,key] of (['music','sound','gm'] as const).entries()) {
-        const row = uiNode(sheet,key==='music'?'MusicToggle':key==='sound'?'SoundToggle':'GMToggle',0,(50-i*80)*scale,398*scale,66*scale);
-        if (key!=='gm') artwork(row,'AudioIcon',skin.get(key+'_icon')!,-149*scale,0,59,58);
-        const enabled = () => key==='gm'?gmAccess.enabled:getSettings()[key];
+    const scale=.88;
+    const sheet=artwork(overlay,'SettingsCard',skin.get('settings-sheet')!,0,0,643*scale,396*scale);
+    hit(artwork(sheet,'SettingsClose',skin.get('close')!,241*scale,132*scale,88*scale,81*scale),()=>overlay.destroy());
+    const wxEnv=(globalThis as {wx?:{getAccountInfoSync?:()=>{miniProgram?:{envVersion?:string}}}}).wx;
+    if(PREVIEW||(wxEnv?wxEnv.getAccountInfoSync?.().miniProgram?.envVersion==='develop':DEBUG)){
+        const value=()=>gmAccess.enabled?'GM 已开启':'GM 已关闭';
+        const caption=gmButton(overlay,'GMToggle',value(),-198*scale-52,()=>{
+            gmAccess.set(!gmAccess.enabled);caption.string=value();
+        });
+    }
+    for (const [i,key] of (['music','sound'] as const).entries()) {
+        const row=uiNode(sheet,key==='music'?'MusicToggle':'SoundToggle',0,(18-i*119)*scale,552*scale,99*scale);
+        artwork(row,'AudioRow',skin.get(key+'-row')!,0,0,558*scale,109*scale);
+        const enabled=()=>getSettings()[key];
         const frame = () => skin.get(enabled()?'settings-on':'settings-off')!;
-        const knob = artwork(row,'SwitchState',frame(),136*scale,0,85*scale,43*scale).getComponent(Sprite)!;
+        const knob = artwork(row,'SwitchState',frame(),185*scale,0,128*scale,64*scale).getComponent(Sprite)!;
         hit(row,()=>{
-            if (key==='gm') gmAccess.set(!gmAccess.enabled);
-            else saveSettings({...getSettings(),[key]:!enabled()});
+            saveSettings({...getSettings(),[key]:!enabled()});
             knob.spriteFrame=frame();
         });
     }

@@ -12,7 +12,7 @@ import {RESTAURANTS,CAMPAIGN_LEVELS} from './CampaignData';
 import type {Level} from './Rules';
 import {EnergyBank} from './Energy';
 import {resetKitchenSave} from './GameSaveReset';
-import {palette,rect,label,action,root,energyWidget,choicePanel,pageArt,pageHeading} from './KitchenUI';
+import {gmPanel,gmButton,palette,rect,label,action,root,energyWidget,choicePanel,pageArt,pageHeading} from './KitchenUI';
 export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank:EnergyBank,enter:(level:Level)=>void,openSettings:(page:Node)=>void):{home:()=>Promise<PageView>;levelsFor:(level:Level)=>void;restaurants:()=>void}{
  let restaurantIndex=0,pageIndex=0;
  const go=(id:string)=>{void ui.go(id).catch(e=>ui.notify(String(e)));};
@@ -20,9 +20,9 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
  let bookOffset=0;
  const collection=()=>gameBannerMenu(go,bookOffset,y=>{bookOffset=y;},openSettings);
  ui.register('demo-select',collection);
- const gm=(n:Node)=>{if(!gmAccess.enabled)return;return choicePanel(n,'餐厅进度 GM','开放只改变关卡访问，不伪造通关。\n清档会删除本游戏进度，须再次确认。',[
+ const gm=(n:Node)=>{if(!gmAccess.enabled)return;return gmPanel(n,'餐厅进度 GM','开放只改变关卡访问，不伪造通关。\n清档会删除本游戏进度，须再次确认。',[
   {title:'开放全部餐厅与关卡（GM）',run:()=>{try{store.setDebugAll(true);go('kitchen-select');}catch(e){ui.notify(String(e));}}},
-  {title:'清档 · 重置存档',run:()=>choicePanel(n,'确认清档？','将清除通关成绩、全部引导与GM标记，\n体力重置为10，回到第一家餐厅第1关。\n保留音乐音效设置及其他存档；此操作不可撤销。',[
+  {title:'清档 · 重置存档',run:()=>gmPanel(n,'确认清档？','将清除通关成绩、全部引导与GM标记，\n体力重置为10，回到第一家餐厅第1关。\n保留音乐音效设置及其他存档；此操作不可撤销。',[
    {title:'确认清档 · 重新开始',run:()=>{try{gmAccess.require();resetKitchenSave(store,bank);gmAccess.set(false);restaurantIndex=0;pageIndex=0;go('kitchen-select');}catch(e){ui.notify(String(e));}}},
    {title:'取消 · 保留存档',run:()=>{}}
   ])}
@@ -33,11 +33,11 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
   const nextId=r.levelIds.find(id=>store.canPlay(id)&&!store.cleared(id));
   return levelSelection('CampaignSelect','restaurant',levels.map(l=>({
    number:globalLevelNumber(l.id,RESTAURANTS),locked:!store.canPlay(l.id),cleared:store.cleared(l.id),perfect:hasPerfectClear(store.result(l.id,campaignResultRevision(l)),l.optimal??0),current:l.id===nextId,run:()=>tryEnter(l)
-  })),()=>go('demo-select'),{page:pageIndex,pages:Math.ceil(r.levelIds.length/10),changePage:i=>{pageIndex=i;go('kitchen-select');},
+  })),()=>go('demo-select'),{trophyHint:()=>ui.notify('最优通关获得'),page:pageIndex,pages:Math.ceil(r.levelIds.length/10),changePage:i=>{pageIndex=i;go('kitchen-select');},
    tab:{title:r.name,run:()=>{const next=(restaurantIndex+1)%RESTAURANTS.length;
     if(!store.restaurantUnlocked(RESTAURANTS[next].id)){ui.notify('通关当前餐厅后解锁'+RESTAURANTS[next].name);return;}
     restaurantIndex=next;const i=RESTAURANTS[next].levelIds.findIndex(id=>!store.cleared(id));pageIndex=i<0?7:Math.floor(i/10);go('kitchen-select');}},
-   extra:n=>{if(gmAccess.enabled)action(n,'GM',282,-537,84,55,()=>gm(n));}
+   extra:n=>{if(gmAccess.enabled)gmButton(n,'ProgressGM','进度 GM',-600,()=>gm(n));}
   });
  };
  ui.register('kitchen-select',select);ui.register('restaurants',select);

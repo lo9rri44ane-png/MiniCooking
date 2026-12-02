@@ -24,7 +24,9 @@ export class EnergyBank {
  begin():string{if(this.error)throw Error(this.error);this.refresh();if(this.data.attempt)throw Error('上一局尚未结束');if(this.data.value<1)throw Error('体力不足，请等待体力恢复');const d=this.copy(),id=String(this.clock())+'-'+Math.random().toString(36).slice(2);d.attempt={id,charged:false};this.commit(d);return id;}
  fail(id:string):void{this.refresh();if(this.data.attempt?.id!==id||this.data.attempt.charged)return;const d=this.copy();this.charge(d);this.commit(d);}
  end(id:string,reason:'won'|'quit'|'gm'):void{this.refresh();if(this.data.attempt?.id!==id)return;const d=this.copy();if(reason==='quit'&&!d.attempt!.charged)this.charge(d);d.attempt=null;this.commit(d);}
- addGM(amount:number):void{gmAccess.require();if(!Number.isInteger(amount)||amount<1)throw Error('增加体力必须是正整数');this.refresh();const d=this.copy();d.value=Math.min(ENERGY_CAP,d.value+amount);if(d.value===ENERGY_CAP)d.anchor=this.clock();this.commit(d);}
+ addGM(amount:number):void{gmAccess.require();if(!Number.isInteger(amount)||amount<1)throw Error('增加体力必须是正整数');this.credit(amount);}
+ rewardChestnuts():void{this.credit(5);}
+ private credit(amount:number):void{this.refresh();const d=this.copy();d.value=Math.min(ENERGY_CAP,d.value+amount);if(d.value===ENERGY_CAP)d.anchor=this.clock();this.commit(d);}
  prepareReset():KitchenResetOperation{const data:EnergyData={version:1,value:ENERGY_CAP,anchor:this.clock(),attempt:null};return {key:KEY,read:()=>readStoredValue(this.storage,KEY),write:value=>{if(value===null)this.storage.removeItem(KEY);else this.storage.setItem(KEY,value);},fresh:JSON.stringify(data),accept:()=>{this.data=data;this.error='';}};}
 }
 

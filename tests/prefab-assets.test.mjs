@@ -8,7 +8,7 @@ test('active native UI and actor prefabs have imported identities and valid inte
  }
 });
 test('pages and user-facing cards/results contain authored visual children',async()=>{
- for(const id of ['HomePage','RestaurantsPage','LevelSelectPage','KitchenPage','SettingsPage','DiagnosticsPage','CustomerOrderCard','RecipePanel','RecipeCard','Chef','PrimaryButton','WinResult','FailResult','PausePanel']){const data=JSON.parse(await readFile(new URL('../assets/resources/'+prefabAssetPath(id)+'.prefab',import.meta.url),'utf8'));assert.ok(data.filter(o=>o.__type__==='cc.Node').length>1,id+' is an empty shell');}
+ for(const id of ['HomePage','RestaurantsPage','LevelSelectPage','KitchenPage','DiagnosticsPage','CustomerOrderCard','RecipeCard','Chef','PrimaryButton','WinResult','FailResult','PausePanel']){const data=JSON.parse(await readFile(new URL('../assets/resources/'+prefabAssetPath(id)+'.prefab',import.meta.url),'utf8'));assert.ok(data.filter(o=>o.__type__==='cc.Node').length>1,id+' is an empty shell');}
 });
 
 test('actor templates serialize editable default frame sequences and common images',async()=>{for(const id of ['ChefBody','CustomerActor','CartoonSmoke']){const d=JSON.parse(await readFile(new URL('../assets/resources/'+prefabAssetPath(id)+'.prefab',import.meta.url),'utf8'));assert.ok(d.some(x=>Array.isArray(x.defaultFrames)&&x.defaultFrames.length===(id==='CartoonSmoke'?4:12)),id+' default clip missing');assert.ok(d.some(x=>x.__type__==='cc.Sprite'),id+' preview missing');}for(const id of ['IngredientTile','DeviceTile','OrderBubble','SunlightOverlay']){const d=JSON.parse(await readFile(new URL('../assets/resources/'+prefabAssetPath(id)+'.prefab',import.meta.url),'utf8'));assert.ok(d.some(x=>x.__type__==='cc.Sprite'),id+' skin preview missing');}});

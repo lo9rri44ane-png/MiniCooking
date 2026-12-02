@@ -3,7 +3,7 @@ import {gmAccess} from './GMAccess';
 import {breakfastImage,breakfastSurface,hasBreakfastArt,breakfastAspect} from './BreakfastArt';
 import {PrefabSlot} from '../../framework/cocos/PrefabSlot';
 import {prefabNode} from '../../framework/cocos/PrefabFactory';
-import {Node,UITransform,Graphics,Color,Label,Button,Layers,BlockInputEvents,Sprite,SpriteFrame,LabelOutline} from 'cc';
+import {Node,UITransform,Graphics,Color,Label,Button,Layers,BlockInputEvents,Sprite,SpriteFrame,resources,isValid,LabelOutline} from 'cc';
 import {uiNode,playUIFeedback} from '../../framework/cocos/UIService';
 import {EnergyBank} from './Energy';
 import {setTextStyle,setButtonTextStyle} from '../../framework/cocos/TextStyles';
@@ -20,6 +20,48 @@ export function pageHeading(parent:Node,value:string,y=510):void{breakfastImage(
 export function root(name:string):Node{const n=prefabNode(name);n.layer=Layers.Enum.UI_2D;(n.getComponent(UITransform)||n.addComponent(UITransform)).setContentSize(720,1280);rect(n,'Background',0,0,720,1280,palette.bg,0).setSiblingIndex(0);return n;}
 export function clear(n:Node):void{for(const c of [...n.children]){n.removeChild(c);c.destroy();}}
 interface Choice {title:string;run:()=>void;}
+function gmSurface(parent:Node,name:string,key:'primary'|'sheet',y:number,w:number,h:number):Node{
+ const n=uiNode(parent,'DeveloperSurface',0,y,w,h);n.name=name;
+ const face=new Node('ButtonArtwork');face.layer=n.layer;n.addChild(face);face.addComponent(UITransform).setContentSize(w,h);
+ const sprite=face.addComponent(Sprite);
+ const path='art/latest/round-hud/'+key+'/spriteFrame';
+ const apply=(frame:SpriteFrame)=>{
+  if(!isValid(n,true))return;
+  sprite.spriteFrame=frame;sprite.sizeMode=Sprite.SizeMode.CUSTOM;
+  const inset=key==='sheet'?40:16;
+  frame.insetLeft=frame.insetRight=frame.insetTop=frame.insetBottom=inset;
+  sprite.type=Sprite.Type.SLICED;face.getComponent(UITransform)!.setContentSize(w,h);
+ };
+ const cached=resources.get(path,SpriteFrame);
+ if(cached)apply(cached);else resources.load(path,SpriteFrame,(err,frame)=>{if(!err)apply(frame);});
+ return n;
+}
+export function gmButton(parent:Node,name:string,title:string,y:number,run:()=>void,w=226){
+ const node=gmSurface(parent,name,'primary',y,w,68);
+ const caption=label(node,title,0,1,w-24,59,30,'#FFFFFF');
+ caption.isBold=true;caption.enableWrapText=false;
+ const edge=caption.getComponent(LabelOutline)||caption.addComponent(LabelOutline);
+ edge.width=1.5;edge.color=color('#14264E');
+ node.addComponent(Button);node.on(Button.EventType.CLICK,()=>{playUIFeedback();run();});
+ return caption;
+}
+export function gmPanel(parent:Node,title:string,body:string,options:Choice[]):Node {
+ gmAccess.require();
+ const previous=parent.getChildByName('RestaurantDialog');
+ const n=uiNode(parent,'DeveloperPanel',0,0,720,1280);n.addComponent(BlockInputEvents);
+ const shade=n.getComponent(Graphics)||n.addComponent(Graphics);
+ shade.fillColor=new Color(15,23,48,178);shade.rect(-360,-640,720,1280);shade.fill();
+ if(previous&&isValid(previous,true)){previous.active=false;n.once(Node.EventType.NODE_DESTROYED,()=>{if(isValid(previous,true))previous.active=true;});}
+ const panelHeight=240+84*(options.length+1);
+ const panel=gmSurface(n,'DeveloperHeading','sheet',0,598,panelHeight);
+ const head=uiNode(panel,'DeveloperCaption',0,panelHeight/2-86,565,145);
+ label(head,title,0,45,550,58,36,'#55331E').isBold=true;
+ label(head,body,0,-27,544,76,23,'#55331E');
+ for(const [i,o] of [...options,{title:'关闭',run:()=>{}}].entries()){
+  gmButton(n,'Action-'+o.title,o.title,panelHeight/2-212-i*84,()=>{gmAccess.require();n.destroy();o.run();},480);
+ }
+ return n;
+}
 export function choicePanel(parent:Node,title:string,body:string,options:Choice[],close=true,visual?:{energyValue?:string;formal?:boolean}):Node{
  const panel=rect(parent,'ChoicePanel',0,0,720,1280,'#000000',0),g=panel.getComponent(Graphics)!;g.clear();g.fillColor=new Color(35,25,15,165);g.rect(-360,-640,720,1280);g.fill();panel.getComponent(BlockInputEvents)||panel.addComponent(BlockInputEvents);
  const formal=inBattleUI(parent)||!!visual?.formal;if(formal)markFormalControls(panel);const energy=formal&&title==='体力恢复',energyWide=energy&&options.length===1,dense=formal&&!energy&&options.length>=4;
@@ -34,18 +76,16 @@ export function choicePanel(parent:Node,title:string,body:string,options:Choice[
  return panel;
 }
 
-export function energyWidget(parent:Node,bank:EnergyBank,x=0,y=600,width=240,frame?:SpriteFrame):void{
+let openEnergy:((parent:Node,bank:EnergyBank)=>void)|undefined;
+export function setEnergyDialog(open:(parent:Node,bank:EnergyBank)=>void){openEnergy=open;}
+export function energyWidget(parent:Node,bank:EnergyBank,x=0,y=600,width=240,frame?:SpriteFrame,nut?:SpriteFrame):void{
  const height=frame?width*frame.originalSize.height/frame.originalSize.width:Math.min(54,width/4.22),button=action(parent,'',x,y,width,height,()=>{
-  let detail='',energyValue='--/10';try{const state=bank.snapshot();energyValue=bank.error?'--/10':state.value+'/10';const seconds=Math.ceil(state.remainingMs/1000);detail=bank.error?'体力存档异常，原存档已保留。':state.value===10?'体力已满，可以继续开工。':`体力 ${state.value}/10 · 下次恢复 ${Math.floor(seconds/60)}:${String(seconds%60).padStart(2,'0')}`;}catch{detail='体力存档读取失败，请重试。';}
-  choicePanel(parent,'体力恢复',detail+'\n每10分钟恢复1点；失败或退出扣1点。',[{title:'知道了',run:()=>{}},
-   ...(gmAccess.enabled?[{title:'体力 +1 · GM',run:()=>{try{bank.addGM(1);}catch(e){console.warn(String(e));}update();}},
-   {title:'体力 +5 · GM',run:()=>{try{bank.addGM(5);}catch(e){console.warn(String(e));}update();}},
-   {title:'体力补满 · GM',run:()=>{try{bank.addGM(10);}catch(e){console.warn(String(e));}update();}}]:[])
-  ],true,{energyValue,formal:true});
+  openEnergy?.(parent,bank);
  },'#A27852',frame?'ChestnutEnergy':'EnergyWidget');
  const collection=!!frame;if(frame){
  const art=uiNode(button,'ChestnutPlate',0,0,width,height);art.setSiblingIndex(0);const face=art.addComponent(Sprite);face.spriteFrame=frame;face.sizeMode=Sprite.SizeMode.CUSTOM;art.getComponent(UITransform)!.setContentSize(width,height);button.getComponent(Graphics)!.enabled=false;
- }else if(hasBreakfastArt('v9/ui/energy'))breakfastSurface(button,'v9/ui/energy');const title=button.getComponentInChildren(Label)!;title.node.setPosition(collection?width*.16:width*.06,0);title.node.getComponent(UITransform)!.setContentSize(collection?width*.61:width*.54,height-6);title.fontSize=width<220?20:24;title.lineHeight=28;title.isBold=true;title.color=color(collection?'#FFFFFF':'#754321');
+ if(nut){const k=Math.min(34/nut.originalSize.width,34/nut.originalSize.height);const icon=uiNode(button,'EnergyChestnut',-width*.28,0,nut.originalSize.width*k,nut.originalSize.height*k);const sprite=icon.addComponent(Sprite);sprite.spriteFrame=nut;sprite.sizeMode=Sprite.SizeMode.CUSTOM;icon.getComponent(UITransform)!.setContentSize(nut.originalSize.width*k,nut.originalSize.height*k);}
+ }else if(hasBreakfastArt('v9/ui/energy'))breakfastSurface(button,'v9/ui/energy');const title=button.getComponentInChildren(Label)!;title.node.setPosition(collection?width*.16:width*.06,0);title.node.getComponent(UITransform)!.setContentSize(collection?width*.61:width*.54,height-6);title.fontSize=width<220?20:24;title.lineHeight=28;title.isBold=true;title.color=color(collection?'#56351F':'#754321');
  function update():void{try{const value=bank.snapshot();title.string=bank.error?'存档异常':`${value.value}/10`;}catch{title.string='保存失败';}}
  update();const unsubscribe=bank.subscribe(update);const timer=setInterval(update,1000);parent.once(Node.EventType.NODE_DESTROYED,()=>{unsubscribe();clearInterval(timer);});
 }

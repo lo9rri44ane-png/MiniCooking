@@ -23,35 +23,71 @@ try{
  }
  const offset=()=>p.evaluate(async()=>{const c=await System.import('cc'),sv=c.director.getScene().getComponentInChildren(c.ScrollView);return Math.round(sv.getScrollOffset().y);});
  await find('BannerViewport');assert.equal(await offset(),0);
+ const layerState=()=>p.evaluate(async()=>{
+  const c=await System.import('cc'),nodes=c.director.getScene().getComponentsInChildren(c.UITransform).map(t=>t.node);
+  const node=name=>nodes.find(n=>n.name===name&&n.activeInHierarchy);
+  const print=node('DriftingPrint'),list=node('BannerViewport');
+  return {x:print.position.x,y:print.position.y,listY:list.position.y,tag:node('HotTag').parent.name,
+   banners:nodes.filter(n=>n.name.startsWith('Banner-')&&n.activeInHierarchy).length};
+ });
+ const first=await layerState();await p.waitForTimeout(500);const moved=await layerState();
+ assert.equal(first.banners,4);assert.equal(first.tag,'Banner-harvest');assert.equal(first.listY,moved.listY);
+ assert.ok(moved.x<first.x&&moved.y>first.y);
  const energyPoint=await find('ChestnutEnergy');
  const energyText=()=>p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Label).find(l=>l.node.parent.name==='ChestnutEnergy').string;});
  assert.equal(await energyText(),'10/10');
  await p.screenshot({path:out+'/book-top.png'});
- const [x,y]=await find('Banner-packing');await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x,y-175,{steps:12});await p.mouse.up();await p.waitForTimeout(400);
- const bottom=await offset();assert.ok(bottom>50);await p.screenshot({path:out+'/book-bottom.png'});
+ const buttonGrays=name=>p.evaluate(async name=>{
+  const c=await System.import('cc'),n=c.director.getScene().getComponentsInChildren(c.Button).find(b=>b.node.name===name&&b.node.activeInHierarchy).node;
+  return n.getComponentsInChildren(c.Sprite).filter(s=>s.enabledInHierarchy&&s.spriteFrame).map(s=>s.grayscale);
+ },name);
+ const [hx,hy]=await find('Banner-harvest');await p.mouse.move(hx,hy);await p.mouse.down();
+ await p.waitForTimeout(100);
+ assert.deepEqual(await buttonGrays('Banner-harvest'),[true,true]);
+ await p.screenshot({path:out+'/banner-pressed.png'});
+ await p.mouse.move(hx,hy-175,{steps:8});
+ assert.deepEqual(await buttonGrays('Banner-harvest'),[false,false]);
+ await p.mouse.up();await find('BannerViewport');
+ const bottom=await offset();assert.equal(bottom,0);
  await p.mouse.click(...await find('Banner-jigsaw'));await find('JigsawSelect');assert.deepEqual(await find('ChestnutEnergy'),energyPoint);await p.screenshot({path:out+'/jigsaw-select.png'});
  await p.mouse.click(...await find('Level-1'));await find('BoardInput');assert.ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('kitchen-energy-v1')).attempt));await p.mouse.click(...await find('back'));await find('JigsawSelect');
  await p.mouse.click(...await find('SelectBack'));await find('BannerViewport');assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('kitchen-energy-v1')).value),9);assert.equal(await energyText(),'9/10');assert.ok(Math.abs(await offset()-bottom)<2);
- const [tx,ty]=await find('ScrollThumb');await p.mouse.move(tx,ty);await p.mouse.down();await p.mouse.move(tx,ty-200,{steps:8});await p.mouse.up();assert.equal(await offset(),0);
  await p.mouse.click(...await find('OpenSettings'));await find('SettingsModal');
  const toggleValue=name=>p.evaluate(async name=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Sprite).find(s=>s.node.name==='SwitchState'&&s.node.parent.name===name).spriteFrame.uuid;},name);
- for(const name of ['MusicToggle','SoundToggle','GMToggle']){
+ for(const name of ['MusicToggle','SoundToggle']){
   const initial=await toggleValue(name);await p.mouse.click(...await find(name));await p.waitForTimeout(90);assert.notEqual(await toggleValue(name),initial);await p.mouse.click(...await find(name));assert.equal(await toggleValue(name),initial);
  }
- await p.screenshot({path:out+'/settings-modal.png'});await p.mouse.click(...await find('SettingsClose'));await find('BannerViewport');
- for(const [key,name] of [['restaurant','CampaignSelect'],['packing','Demo2SelectPage'],['harvest','HarvestSelect'],['bubble','BubbleSelect']]){
-  await p.mouse.click(...await find('Banner-'+key));await find(name);assert.deepEqual(await find('ChestnutEnergy'),energyPoint);assert.equal(await energyText(),'9/10');await find('Level-1');await p.screenshot({path:out+'/'+key+'-levels.png'});
+ await p.screenshot({path:out+'/settings-modal.png'});
+ const closePoint=await find('SettingsClose');await p.mouse.move(...closePoint);await p.mouse.down();await p.waitForTimeout(80);
+ assert.deepEqual(await buttonGrays('SettingsClose'),[true]);
+ assert.ok(await p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Sprite).some(s=>s.node.name==='SettingsCard'&&!s.grayscale);}));
+ await p.mouse.up();await find('BannerViewport');
+ for(const [key,name] of [['restaurant','CampaignSelect'],['packing','Demo2SelectPage'],['harvest','HarvestSelect']]){
+  await p.mouse.click(...await find(key==='harvest'?'HotTag':'Banner-'+key));await find(name);assert.deepEqual(await find('ChestnutEnergy'),energyPoint);assert.equal(await energyText(),'9/10');await find('Level-1');await p.screenshot({path:out+'/'+key+'-levels.png'});
   if(key==='restaurant'){
    const badges=await p.evaluate(async()=>{
     const c=await System.import('cc'),scene=c.director.getScene();
     return scene.getComponentsInChildren(c.Sprite).filter(s=>s.node.name==='PerfectTrophy'&&s.node.activeInHierarchy)
-     .map(s=>[s.node.parent.name,s.grayscale,!!s.node.parent.getChildByName('Status')]);
+     .map(s=>[s.node.parent.parent.name,s.grayscale,!!s.node.parent.parent.getChildByName('Status')]);
    });
    assert.equal(badges.length,10);
    assert.deepEqual(badges.slice(0,3),[['Level-1',false,true],['Level-2',true,true],['Level-3',true,false]]);
+   await p.mouse.click(...await find('TrophyTarget'));await find('FeedbackNotice');await find('CampaignSelect');
+   assert.ok(await p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Label).some(l=>l.string==='最优通关获得'&&l.node.activeInHierarchy);}));
+   await p.waitForTimeout(160);await p.screenshot({path:out+'/trophy-feedback.png'});
+   const toastSizes=await p.evaluate(async()=>{
+    const c=await System.import('cc'),scene=c.director.getScene(),ui=scene.getComponentInChildren('MinigameApplication').ui;
+    return ['最优通关获得','这是一条较长的提示，用来检查超过单行后的排版与固定字号。'.repeat(3)].map(message=>{
+     ui.notify(message);const n=ui.toast,l=n.getComponentInChildren(c.Label),t=n.getComponent(c.UITransform);
+     return {size:l.fontSize,width:t.width,height:t.height,wrap:l.enableWrapText};
+    });
+   });
+   assert.equal(toastSizes[0].size,29);assert.equal(toastSizes[1].size,29);
+   assert.ok(toastSizes[1].wrap&&toastSizes[1].height>toastSizes[0].height);
+   assert.ok(toastSizes[0].width>=718&&toastSizes[0].width<=750);
    await p.mouse.click(...await find('NextPage'));await find('Level-11');await p.mouse.click(...await find('PreviousPage'));await find('Level-1');}
   if(key==='packing'){await p.mouse.click(...await find('LevelSection'));await find('Level-12');await p.mouse.click(...await find('LevelSection'));await find('Level-1');}
   await p.mouse.click(...await find('SelectBack'));await find('BannerViewport');
  }
- console.log('Five-banner menu: drag, tap, return, restored offset, draggable rail passed');
+ console.log('Four entries, diagonal print motion, stationary list, independent hot tag, return and settings verified');
 }finally{await browser.close();}

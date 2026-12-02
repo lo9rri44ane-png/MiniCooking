@@ -1428,16 +1428,14 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
     "stageNumber": 11,
     "chapter": "背包与设备",
     "introductions": [
-      "bag-pressure",
-      "ad-slot"
+      "bag-pressure"
     ],
     "optimal": 14,
     "solution": [
@@ -1610,8 +1608,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 9,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -1776,8 +1773,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -1953,8 +1949,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 13,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -2141,8 +2136,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 13,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -2318,8 +2312,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -2501,8 +2494,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 14,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -2687,8 +2679,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -2868,8 +2859,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -3065,8 +3055,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -3265,8 +3254,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -3474,8 +3462,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -3681,8 +3668,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -3892,8 +3878,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -4097,8 +4082,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 11,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -4300,8 +4284,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -4510,8 +4493,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 14,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -4708,8 +4690,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -4925,8 +4906,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -5142,8 +5122,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -5367,8 +5346,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -5592,8 +5570,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -5823,8 +5800,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -6049,8 +6025,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -6263,8 +6238,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -6479,8 +6453,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -6690,8 +6663,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -6913,8 +6885,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7144,8 +7115,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7373,8 +7343,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7468,8 +7437,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 10,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7562,8 +7530,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 10,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7654,8 +7621,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7748,8 +7714,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 11,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -7842,8 +7807,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -8051,8 +8015,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -8278,8 +8241,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 24,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -8501,8 +8463,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -8723,8 +8684,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 23,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -8954,8 +8914,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -9185,8 +9144,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 29,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -9436,8 +9394,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -9681,8 +9638,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -9922,8 +9878,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 34,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -10176,8 +10131,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 22,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -10430,8 +10384,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 38,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -10692,8 +10645,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -10934,8 +10886,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 28,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -11195,8 +11146,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 22,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -11445,8 +11395,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 20,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -11686,8 +11635,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 25,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -11940,8 +11888,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 25,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -12185,8 +12132,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 20,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -12433,8 +12379,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -12691,8 +12636,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 23,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -12934,8 +12878,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 31,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -13185,8 +13128,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -13432,8 +13374,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 32,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -13688,8 +13629,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -13937,8 +13877,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 24,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -14203,8 +14142,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 29,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -14469,8 +14407,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 28,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -14736,8 +14673,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -15000,8 +14936,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -15249,8 +15184,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -15506,8 +15440,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 27,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -15777,8 +15710,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -16038,8 +15970,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 35,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -16317,8 +16248,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -16582,8 +16512,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 22,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "breakfast",
     "restaurantName": "暖心早餐店",
@@ -16690,8 +16619,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 11,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -16799,8 +16727,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -16906,8 +16833,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 13,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17014,8 +16940,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 11,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17120,8 +17045,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 10,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17282,8 +17206,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 14,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17453,8 +17376,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17624,8 +17546,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 14,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17792,8 +17713,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 13,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -17958,8 +17878,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -18168,8 +18087,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -18382,8 +18300,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 28,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -18606,8 +18523,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 14,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -18815,8 +18731,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -19031,8 +18946,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -19239,8 +19153,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 20,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -19464,8 +19377,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 25,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -19677,8 +19589,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 13,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -19878,8 +19789,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -20086,8 +19996,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -20334,8 +20243,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 24,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -20595,8 +20503,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 28,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -20859,8 +20766,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 25,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -21117,8 +21023,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 20,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -21366,8 +21271,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 27,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -21636,8 +21540,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 29,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -21901,8 +21804,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -22164,8 +22066,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 29,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -22430,8 +22331,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 22,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -22695,8 +22595,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 27,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -22933,8 +22832,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 22,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -23168,8 +23066,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -23396,8 +23293,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -23626,8 +23522,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 24,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -23859,8 +23754,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -24087,8 +23981,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -24317,8 +24210,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -24550,8 +24442,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -24777,8 +24668,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -24996,8 +24886,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25121,8 +25010,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 9,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25218,8 +25106,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 10,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25314,8 +25201,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 8,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25407,8 +25293,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 9,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25502,8 +25387,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 9,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25676,8 +25560,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 12,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -25872,8 +25755,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -26056,8 +25938,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 16,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -26247,8 +26128,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 17,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -26446,8 +26326,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 15,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -26673,8 +26552,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 23,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -26915,8 +26793,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -27161,8 +27038,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 23,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -27396,8 +27272,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 33,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -27649,8 +27524,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 22,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -27905,8 +27779,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -28149,8 +28022,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 28,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -28406,8 +28278,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -28656,8 +28527,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 21,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -28900,8 +28770,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 24,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -29158,8 +29027,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 32,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -29432,8 +29300,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 28,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -29679,8 +29546,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 27,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -29933,8 +29799,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -30194,8 +30059,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 20,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -30434,8 +30298,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 20,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -30685,8 +30548,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -30942,8 +30804,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 24,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -31189,8 +31050,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 18,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -31443,8 +31303,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 19,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -31725,8 +31584,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 30,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -32009,8 +31867,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 25,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -32291,8 +32148,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 36,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -32595,8 +32451,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 32,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -32876,8 +32731,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 33,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -33166,8 +33020,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 37,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -33467,8 +33320,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 25,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -33755,8 +33607,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 32,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -34048,8 +33899,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 29,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",
@@ -34349,8 +34199,7 @@ export const CAMPAIGN_LEVELS:Level[]=[
     "budget": 26,
     "availableProps": [
       "undo",
-      "overtime",
-      "ad-slot"
+      "overtime"
     ],
     "restaurantId": "street",
     "restaurantName": "街角简餐店",

@@ -1,11 +1,12 @@
+import {installButtonPressFeedback} from './ButtonPressFeedback';
 import {PrefabSlot} from './PrefabSlot';
 import {PrefabSurface} from './PrefabSurface';
 import {prefabNode} from './PrefabFactory';
-import { fitWithin, toastLayout } from '../core/UILayout';
-import { Node, UITransform, Graphics, Color, Label, Button, Layers, BlockInputEvents, Widget, SafeArea, isValid, Sprite } from 'cc';
+import { fitWithin } from '../core/UILayout';
+import { Node, UITransform, Graphics, Color, Label, Button, Layers, BlockInputEvents, Widget, SafeArea, isValid, Sprite, SpriteFrame, resources, tween, UIOpacity, Vec3 } from 'cc';
 import { AsyncRouter } from '../core/AsyncRouter';
 import {setTextStyle,setButtonTextStyle} from './TextStyles';
-export type UITheme=(node:Node,role:'button'|'panel'|'toast')=>void;
+export type UITheme=(node:Node,role:'button'|'panel')=>void;
 let pageFeedback:((id:string)=>void)|null=null;export function setUIPageFeedback(value:((id:string)=>void)|null):void{pageFeedback=value;}
 let feedback:(()=>void)|null=null;export function setUIFeedback(value:(()=>void)|null):void{feedback=value;}export function playUIFeedback():void{feedback?.();}
 let theme:UITheme|null=null;export function setUITheme(value:UITheme|null):void{theme=value;}
@@ -39,26 +40,53 @@ export class UIService {
     private factories = new Map<string, () => PageView | Promise<PageView>>();
     private router: AsyncRouter<PageView>;
     private toast: Node | null = null;
-    private timer: ReturnType<typeof setTimeout> | null = null;
     private closed = false;
-    constructor(root: Node, width: number, height: number) { this.safe = uiNode(root, 'SafeArea', 0, 0, width, height); stretch(this.safe); this.safe.addComponent(SafeArea); this.pages = uiNode(this.safe, 'Pages', 0, 0, width, height); stretch(this.pages); this.overlays = uiNode(this.safe, 'Overlays', 0, 0, width, height); stretch(this.overlays); this.router = new AsyncRouter(async (id) => { const make = this.factories.get(id); if (!make)
+    private removePressFeedback:()=>void;
+    constructor(root: Node, width: number, height: number) { this.safe = uiNode(root, 'SafeArea', 0, 0, width, height); stretch(this.safe); this.removePressFeedback=installButtonPressFeedback(this.safe); this.safe.addComponent(SafeArea); this.pages = uiNode(this.safe, 'Pages', 0, 0, width, height); stretch(this.pages); this.overlays = uiNode(this.safe, 'Overlays', 0, 0, width, height); stretch(this.overlays); this.router = new AsyncRouter(async (id) => { const make = this.factories.get(id); if (!make)
         throw Error('页面未注册：' + id); if(this.beforePage)await this.beforePage(id); return make(); }, view => { if(view.activate?.()===false)throw navigationDeclined; this.pages.addChild(view.node); this.fitPage(view.node); }, view => { view.dispose?.(); if (isValid(view.node))
         view.node.destroy(); }); this.safe.on(Node.EventType.SIZE_CHANGED, this.resize, this); }
     register(id: string, make: () => PageView | Promise<PageView>): void { if (this.factories.has(id))
         throw Error('页面重复注册：' + id); this.factories.set(id, make); }
     go(id: string): Promise<boolean> { return this.router.go(id).then(changed=>{if(changed&&!this.closed)pageFeedback?.(id);return changed;},error=>{if(error===navigationDeclined)return false;throw error;}); }
-    notify(message: string): void { if (this.closed)
-        return; if (this.timer)
-        clearTimeout(this.timer); if (this.toast && isValid(this.toast))
-        this.toast.destroy(); const toast = uiNode(this.overlays, 'Toast', 0, 0, 610, 100); box(toast, '#FFF0D0');theme?.(toast,'toast'); text(toast, message, 0, 0, 570, 85, 21); this.toast = toast; this.track(toast, () => { if (!isValid(toast))
-        return; const size = this.safe.getComponent(UITransform)!.contentSize, layout = toastLayout(size.width, size.height); toast.setPosition(0, layout.y); toast.setScale(layout.scale, layout.scale, 1); }); this.timer = setTimeout(() => { if (isValid(toast))
-        toast.destroy(); if (this.toast === toast)
-        this.toast = null; }, 2600); }
+    notify(message:string,chestnutChange?:string):void {
+        if(this.closed)return;
+        if(this.toast&&isValid(this.toast,true))this.toast.destroy();
+        const size=this.safe.getComponent(UITransform)!.contentSize;
+        const scale=Math.min(size.width/720,size.height/1280);
+        const w=Math.min(750,size.width/scale),wide=message.length>16,h=62;
+        const toast=uiNode(this.overlays,'FeedbackNotice',0,0,w,h);
+        this.toast=toast;
+        const image=(node:Node,key:string)=>{
+            const sprite=node.getComponent(Sprite)||node.addComponent(Sprite);
+            sprite.sizeMode=Sprite.SizeMode.CUSTOM;
+            const path='art/latest/'+(['nut','reward-icon'].includes(key)?'ui/shared/':'round-hud/')+key+'/spriteFrame';
+            const frame=resources.get(path,SpriteFrame);
+            if(frame)sprite.spriteFrame=frame;
+            else resources.load(path,SpriteFrame,(error,loaded)=>{if(!error&&isValid(node,true))sprite.spriteFrame=loaded;});
+        };
+        image(toast,'notice');
+        const caption=(value:string,x:number,width:number)=>{
+            const lbl=text(toast,value,x,0,width,h-4,29);
+            lbl.overflow=Label.Overflow.RESIZE_HEIGHT;lbl.enableWrapText=true;lbl.isBold=true;lbl.color=new Color(83,48,24);
+            lbl.updateRenderData(true);
+            const height=Math.max(h,lbl.node.getComponent(UITransform)!.height+16);
+            toast.getComponent(UITransform)!.setContentSize(w,height);
+        };
+        if(chestnutChange){
+            caption(message,-46,167);image(uiNode(toast,'Chestnut',37,0,42,42),'nut');caption(chestnutChange,83,64);
+        }else caption(message,0,w-32);
+        toast.setScale(scale,scale,1);toast.setPosition(0,145*scale);
+        const opacity=toast.addComponent(UIOpacity);opacity.opacity=0;
+        const hold=wide?1.6:.65;
+        tween(opacity).to(.15,{opacity:255}).delay(hold).to(.48,{opacity:0}).start();
+        tween(toast).delay(hold-.1).by(.75,{position:new Vec3(0,52*scale,0)}).call(()=>{
+            if(this.toast===toast)this.toast=null;toast.destroy();
+        }).start();
+    }
     popup(title: string, message: string): void { if (this.closed)
         return; const size = this.safe.getComponent(UITransform)!.contentSize; const overlay = uiNode(this.overlays, 'Popup', 0, 0, size.width, size.height); stretch(overlay); if(!overlay.getComponent(BlockInputEvents))overlay.addComponent(BlockInputEvents); const card = uiNode(overlay, 'Dialog', 0, 0, 560, 720); box(card, '#FFF0D0');theme?.(card,'panel'); text(card, title, 0, 230, 450, 70, 32); text(card, message, 0, 10, 460, 300, 22); button(card, '关闭', 0, -190, 420, () => overlay.destroy(), e => this.notify(String(e))); this.track(overlay, () => { if (!isValid(card))
         return; const available = this.safe.getComponent(UITransform)!.contentSize, scale = fitWithin(560, 720, available.width, available.height, 24); card.setScale(scale, scale, 1); }); }
     dispose(): void { if (this.closed)
-        return; this.closed = true; if (this.timer)
-        clearTimeout(this.timer); this.safe.off(Node.EventType.SIZE_CHANGED, this.resize, this); this.layouts.clear(); this.router.dispose(); this.factories.clear(); if (isValid(this.safe))
+        return; this.closed = true; this.removePressFeedback(); this.safe.off(Node.EventType.SIZE_CHANGED, this.resize, this); this.layouts.clear(); this.router.dispose(); this.factories.clear(); if (isValid(this.safe))
         this.safe.destroy(); }
 }
