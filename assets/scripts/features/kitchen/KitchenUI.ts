@@ -28,8 +28,6 @@ function gmSurface(parent:Node,name:string,key:'primary'|'sheet',y:number,w:numb
  const apply=(frame:SpriteFrame)=>{
   if(!isValid(n,true))return;
   sprite.spriteFrame=frame;sprite.sizeMode=Sprite.SizeMode.CUSTOM;
-  const inset=key==='sheet'?40:16;
-  frame.insetLeft=frame.insetRight=frame.insetTop=frame.insetBottom=inset;
   sprite.type=Sprite.Type.SLICED;face.getComponent(UITransform)!.setContentSize(w,h);
  };
  const cached=resources.get(path,SpriteFrame);

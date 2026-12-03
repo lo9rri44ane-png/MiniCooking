@@ -1,9 +1,10 @@
 # 项目技能
 
-项目本地技能由45个精简为11个。只按任务匹配，不机械运行整套流程。
+新对话从项目交接 skill 开始，其他技能按当前任务选用。
 
 | 任务 | skill |
 |---|---|
+| 接手工程、查已确认决定与定稿 | minicooking-context |
 | Creator组件、场景、预制体、资源、发布 | cocos-creator |
 | 功能实现与修复 | gds-quick-dev |
 | Bug根因与陌生代码调查 | gds-investigate |

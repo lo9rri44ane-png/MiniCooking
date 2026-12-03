@@ -1,3 +1,4 @@
+import {hamsterHome} from './HamsterHome';
 import {levelSelection} from './LevelSelection';
 import {gameBannerMenu} from './GameBannerMenu';
 import {globalLevelNumber,hasPerfectClear,campaignResultRevision} from './CampaignPresentation';
@@ -41,5 +42,5 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
   });
  };
  ui.register('kitchen-select',select);ui.register('restaurants',select);
- return {restaurants:()=>go('kitchen-select'),home:collection,levelsFor:(level)=>{restaurantIndex=Math.max(0,RESTAURANTS.findIndex(r=>r.id===level.restaurantId));pageIndex=Math.floor(((level.stageNumber||1)-1)/10);go('kitchen-select');}};
+ return {restaurants:()=>go('kitchen-select'),home:()=>hamsterHome(()=>go('demo-select'),openSettings,message=>ui.notify(message)),levelsFor:(level)=>{restaurantIndex=Math.max(0,RESTAURANTS.findIndex(r=>r.id===level.restaurantId));pageIndex=Math.floor(((level.stageNumber||1)-1)/10);go('kitchen-select');}};
 }

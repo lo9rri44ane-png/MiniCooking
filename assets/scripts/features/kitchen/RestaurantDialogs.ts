@@ -20,11 +20,6 @@ export function roundDialog(page:Node,kind:Kind,actions:Actions){
  const shade=overlay.addComponent(Graphics);shade.fillColor=new Color(17,26,52,155);shade.rect(-360,-640,720,1280);shade.fill();
  const pause=kind==='pause',w=pause?572:608,h=pause?202:460;
  const panel=roundImage(overlay,'sheet',0,0,w,h,'DialogSurface');
- {
-  const plate=panel.getComponent(Sprite)!;
-  const frame=plate.spriteFrame!;frame.insetLeft=frame.insetRight=frame.insetTop=frame.insetBottom=40;
-  plate.type=Sprite.Type.SLICED;panel.getComponent(UITransform)!.setContentSize(w,h);
- }
  caption(panel,headings[kind],0,h/2-49,w-130,42).node.name='DialogTitle';
  const guard=(fn:()=>void)=>()=>{if(isValid(overlay,true))fn();};
  if(pause||kind==='steps'||kind==='full'){

@@ -7,7 +7,7 @@ import {energyWidget,label,root} from './KitchenUI';
 export type GameKey='restaurant'|'packing'|'harvest'|'bubble'|'jigsaw';
 type Tile={number:number;locked?:boolean;cleared?:boolean;perfect?:boolean;current?:boolean;run:()=>void};
 type Tab={title:string;run:()=>void};
-const imagePath=(key:string)=>key==='sheet'||key==='close'||key==='primary'||key==='secondary'?'art/latest/round-hud/'+key:key==='header'||key==='nut'?'art/latest/ui/shared/'+key:key==='background'||key==='back'?'art/latest/jigsaw/'+key:'art/latest/select/'+key;
+const imagePath=(key:string)=>key==='sheet'||key==='close'||key==='primary'||key==='secondary'?'art/latest/round-hud/'+key:key==='header'||key==='nut'||key==='settings-paw'?'art/latest/ui/shared/'+key:key==='background'||key==='back'?'art/latest/jigsaw/'+key:'art/latest/select/'+key;
 export async function selectFrames(keys:string[]){
  const pairs=await Promise.all(keys.map(async key=>{
   const path=imagePath(key)+'/spriteFrame';
@@ -23,9 +23,11 @@ export function artwork(parent:Node,name:string,frame:SpriteFrame,x:number,y:num
  n.getComponent(UITransform)!.setContentSize(size.width*k,size.height*k);return n;
 }
 export function hit(n:Node,run:()=>void){n.addComponent(Button);n.on(Button.EventType.CLICK,()=>{playUIFeedback();run();});}
+export function pageBack(parent:Node,name:string,frame:SpriteFrame,back:()=>void){
+ hit(artwork(parent,name,frame,297,561,82,76),back);
+}
 export function plate(parent:Node,name:string,frame:SpriteFrame,x:number,y:number,w:number,h:number){
  const n=uiNode(parent,name,x,y,w,h),s=n.addComponent(Sprite);
- frame.insetLeft=frame.insetRight=Math.min(32,Math.floor(frame.rect.width/4));frame.insetBottom=frame.insetTop=Math.min(28,Math.floor(frame.rect.height/3));
  s.spriteFrame=frame;s.type=Sprite.Type.SLICED;s.sizeMode=Sprite.SizeMode.CUSTOM;
  n.getComponent(UITransform)!.setContentSize(w,h);return n;
 }
@@ -37,7 +39,7 @@ export async function levelSelection(name:string,key:GameKey,tiles:Tile[],back:(
  addPrintBackground(page);
  plate(page,'LevelListSurface',skin.get('sheet')!,0,-58,674,994);
  energyWidget(page,sharedEnergy,-256,561,151,skin.get('header'),skin.get('nut'));
- hit(artwork(page,'SelectBack',skin.get('select-back')!,297,561,82,76),back);
+ pageBack(page,'SelectBack',skin.get('select-back')!,back);
  const title=artwork(page,'SelectTitle',skin.get('header')!,0,561,330,80);
  label(title,({restaurant:'餐厅闯关',packing:'装盘收纳',harvest:'仓鼠囤粮',bubble:'泡泡囤粮',jigsaw:'仓鼠拼拼屋'})[key],0,0,250,56,35,'#56351F').isBold=true;
  const shelf=skin.get('shelf-'+key)!;

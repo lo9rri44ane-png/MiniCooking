@@ -1,6 +1,6 @@
 import {addPrintBackground} from '../../framework/cocos/PrintBackground';
 import {sharedEnergy} from './SharedEnergy';
-import {artwork,selectFrames,hit,plate} from './LevelSelection';
+import {artwork,selectFrames,hit,plate,pageBack} from './LevelSelection';
 import {Button,EventTouch,Mask,Node,ScrollView,UITransform,Vec2,Vec3} from 'cc';
 import {uiNode,playUIFeedback} from '../../framework/cocos/UIService';
 import {energyWidget,label,rect,root} from './KitchenUI';
@@ -13,13 +13,14 @@ const games=[
 ] as const;
 
 export async function gameBannerMenu(go:(id:string)=>void,offset:number,save:(y:number)=>void,openSettings:(page:Node)=>void){
- const art=await selectFrames(['header','nut','sheet','banner-hot','settings',...games.map(([key])=>'banner-'+key)]);
+ const art=await selectFrames(['header','nut','sheet','banner-hot','settings','select-back',...games.map(([key])=>'banner-'+key)]);
  const page=root('DemoSelect');
  addPrintBackground(page);
  energyWidget(page,sharedEnergy,-256,561,151,art.get('header'),art.get('nut'));
  const title=artwork(page,'CollectionTitle',art.get('header')!,0,561,330,80);
  label(title,'小游戏合集',0,0,250,56,35,'#56351F').isBold=true;
- hit(artwork(page,'OpenSettings',art.get('settings')!,292,554,78,78),()=>openSettings(page));
+ hit(artwork(page,'OpenSettings',art.get('settings')!,205,561,70,70),()=>openSettings(page));
+ pageBack(page,'HomeReturn',art.get('select-back')!,()=>go('home'));
  const width=638,height=992,gap=22,pad=18,listY=-59;
  plate(page,'BannerListSurface',art.get('sheet')!,0,listY,674,height);
  const heights=games.map(([key])=>{
@@ -57,6 +58,7 @@ export async function gameBannerMenu(go:(id:string)=>void,offset:number,save:(y:
  view.on('scrolling',sync);
  page.once(Node.EventType.PARENT_CHANGED,()=>set(offset));
  thumb.setPosition(0,travel/2-travel*offset/extent);
+
 
  return {node:page,dispose:sync};
 }

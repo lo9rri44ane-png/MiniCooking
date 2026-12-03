@@ -22,7 +22,43 @@ try{
   }throw Error('Missing '+name);
  }
  const offset=()=>p.evaluate(async()=>{const c=await System.import('cc'),sv=c.director.getScene().getComponentInChildren(c.ScrollView);return Math.round(sv.getScrollOffset().y);});
- await find('BannerViewport');assert.equal(await offset(),0);
+ await find('HomeStart');await p.screenshot({path:out+'/hamster-home.png'});
+ const startGeometry=()=>p.evaluate(async()=>{
+  const c=await System.import('cc'),scene=c.director.getScene();
+  const node=scene.getComponentsInChildren(c.Button).find(b=>b.node.name==='HomeStart').node;
+  const f=node.getComponent(c.Sprite).spriteFrame,t=node.getComponent(c.UITransform);
+  return [t.width,t.height,f.insetLeft,f.insetRight,f.insetTop,f.insetBottom];
+ });
+ const normalStart=await startGeometry();
+ await p.mouse.click(...await find('OpenSettings'));await find('GMToggle');
+ assert.deepEqual(await startGeometry(),normalStart,'设置弹窗改变了首页按钮的九宫格');
+ await p.mouse.click(...await find('SettingsClose'));
+ const floorPoint=await find('HomeFloorInput');
+ const unit=(energyPoint,startPoint)=>Math.abs(energyPoint[0]-startPoint[0])/480;
+ const k=unit(await find('ChestnutEnergy'),await find('HomeStart'));
+ const pose=()=>p.evaluate(async()=>{
+  const c=await System.import('cc');
+  const anim=c.director.getScene().getComponentsInChildren(c.Animation).find(a=>a.node.name==='HamsterWardrobe');
+  const n=anim.node,front=n.getChildByName('Front');
+  const point=path=>{const v=front.getChildByPath(path).worldPosition;return [v.x,v.y];};
+  return {x:n.parent.position.x,y:n.parent.position.y,side:n.getChildByName('Back').active?'Back':'Front',
+   sign:Math.sign(n.scale.x),idle:anim.getState('IdleFront').isPlaying,
+   head:point('BodyMotion/HeadPivot'),body:point('BodyMotion/body'),
+   limbs:['foot-l','foot-r','BodyMotion/ArmL/hand-l','BodyMotion/ArmR/hand-r'].map(point)};
+ });
+ assert.ok((await pose()).idle);
+ for(const [x,y,side,sign] of [[90,-100,'Back',1],[0,-170,'Front',-1],[-90,-100,'Back',-1],[0,-170,'Front',1]]){
+  await p.mouse.click(floorPoint[0]+x*k,floorPoint[1]-y*k);await p.waitForTimeout(200);
+  const moving=await pose();assert.equal(moving.side,side);assert.equal(moving.sign,sign);assert.ok(!moving.idle);
+  await p.waitForTimeout(950);const still=await pose();
+  assert.ok(Math.hypot(still.x-x,still.y-y)<5);assert.ok(still.idle);assert.equal(still.side,'Front');assert.equal(still.sign,1);
+ }
+ const firstIdle=await pose();await p.waitForTimeout(600);const nextIdle=await pose();
+ assert.ok(Math.abs(nextIdle.head[1]-firstIdle.head[1])>.1&&Math.abs(nextIdle.body[1]-firstIdle.body[1])>.1);
+ firstIdle.limbs.forEach(([x,y],i)=>assert.ok(Math.hypot(x-nextIdle.limbs[i][0],y-nextIdle.limbs[i][1])<.01));
+ await p.mouse.click(...await find('HomeStart'));await find('BannerViewport');assert.equal(await offset(),0);
+ await p.mouse.click(...await find('HomeReturn'));await find('HomeStart');
+ await p.mouse.click(...await find('HomeStart'));await find('BannerViewport');
  const layerState=()=>p.evaluate(async()=>{
   const c=await System.import('cc'),nodes=c.director.getScene().getComponentsInChildren(c.UITransform).map(t=>t.node);
   const node=name=>nodes.find(n=>n.name===name&&n.activeInHierarchy);

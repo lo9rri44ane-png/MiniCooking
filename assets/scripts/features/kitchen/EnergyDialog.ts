@@ -12,15 +12,13 @@ export async function showEnergy(parent:Node,bank:EnergyBank,ui:UIService,platfo
  if(parent.getChildByName('EnergyDialog'))return;
  const overlay=uiNode(parent,'EnergyDialog',0,0,720,1280);overlay.addComponent(BlockInputEvents);
  try{
-  const frames=await Promise.all(['sheet','close','nut','primary','reward-icon','resting','stocked'].map(key=>{
+  await Promise.all(['sheet','close','nut','primary','reward-icon','resting','stocked'].map(key=>{
    const path='art/latest/'+(['nut','reward-icon'].includes(key)?'ui/shared/':'round-hud/')+key+'/spriteFrame';
    return resources.get(path,SpriteFrame)||new Promise<SpriteFrame>((yes,no)=>resources.load(path,SpriteFrame,(err,f)=>err?no(err):yes(f)));
   }));
   if(!isValid(overlay,true))return;
   const shade=overlay.addComponent(Graphics);shade.fillColor=new Color(15,23,48,162);shade.rect(-360,-640,720,1280);shade.fill();
   const panel=roundImage(overlay,'sheet',0,0,520,603,'EnergySheet');
-  const sprite=panel.getComponent(Sprite)!;const frame=frames[0];frame.insetLeft=frame.insetRight=frame.insetTop=frame.insetBottom=40;
-  sprite.type=Sprite.Type.SLICED;panel.getComponent(UITransform)!.setContentSize(520,603);
   label(panel,'体力',0,242,330,72,48,'#55331E').isBold=true;
   hit(roundImage(panel,'close',211,252,51,51,'EnergyClose'),()=>overlay.destroy());
   const resting=roundImage(panel,'resting',0,67,297,243,'EnergyResting');
