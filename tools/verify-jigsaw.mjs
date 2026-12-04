@@ -38,7 +38,32 @@ try{
    if(alpha>0&&alpha<255&&clip?.getChildByName('Sweep')&&clip.getComponent(c.Sprite).spriteFrame===n.getComponent(c.Sprite).spriteFrame)window.simultaneousAward=true;
   }}requestAnimationFrame(observe);}observe();return result;
  });
- if(process.argv.includes('--rapid')){
+ if(process.argv.includes('--merge')){
+  const slidePiece=async m=>{
+   const [dx,dy]=m.route[0];await p.mouse.move(...points[m.from]);await p.mouse.down();
+   await p.mouse.move(...points[m.from+dx+8*dy]);await p.mouse.up();
+  };
+  for(const m of route.slice(0,3)){await slidePiece(m);await p.waitForTimeout(350);}
+  await p.evaluate(async()=>{
+   const c=await System.import('cc'),page=c.director.getScene().getComponentsInChildren(c.UITransform).find(t=>t.node.name==='JigsawPage').node;
+   const pieces=page.getChildByName('Pieces');window.mergeFrames=[];
+   function observe(){
+    if(!page.getChildByPath('Board/Goal-1').active)return;
+    const faces=pieces.getComponentsInChildren(c.Sprite).filter(s=>s.node.activeInHierarchy && /^parrot-q/.test(s.node.name));
+    window.mergeFrames.push(faces.map(s=>s.node.name).sort().join(','));
+    requestAnimationFrame(observe);
+   }observe();
+  });
+  for(const m of route.slice(3,6)){
+   await slidePiece(m);
+   await p.waitForFunction(count=>window.jigsawStatus().labels.includes(String(count)),38-route.indexOf(m)-1);
+  }
+  await p.waitForFunction(()=>window.jigsawStatus().badges[1]==='parrot11');
+  const rendered=await p.evaluate(()=>window.mergeFrames);
+  assert.ok(rendered.length>2);
+  assert.ok(rendered.every(names=>names==='parrot-q0,parrot-q1,parrot-q2,parrot-q3'),JSON.stringify(rendered));
+  console.log('Two rapid pair merges and final join: four unique visible quadrants across',rendered.length,'frames');
+ }else if(process.argv.includes('--rapid')){
   const click=async name=>p.evaluate(async name=>{
    const c=await System.import('cc'),b=c.director.getScene().getComponentsInChildren(c.Button).find(b=>b.node.activeInHierarchy&&b.node.name===name);
    assertButton(b,name);function assertButton(b,name){if(!b)throw Error('Missing '+name);}b.node.emit(c.Button.EventType.CLICK);
@@ -85,6 +110,6 @@ try{
  }
  const final=await p.evaluate(()=>({status:window.jigsawStatus(),poses:window.poses.map(s=>[...s])}));console.log(JSON.stringify(final));
  const stops=await p.evaluate(()=>window.goalStops);assert.ok(stops.length>=2&&stops.every(x=>typeof x==='number'&&x<.01),'silhouette must hide exactly at landing: '+JSON.stringify(stops));
- assert.deepEqual(final.status.goals,[false,false]);assert.deepEqual(final.status.badges,['hamster11','parrot11']);assert.ok(!final.status.labels.some(s=>s.endsWith('/2')));assert.ok(final.poses.every(s=>s.filter(k=>!k.endsWith('-guide')).length===12));await p.screenshot({path:out+'/completed.png'});
+ assert.deepEqual(final.status.goals,[false,false]);assert.deepEqual(final.status.badges,['hamster11','parrot11']);assert.ok(!final.status.labels.some(s=>s.endsWith('/2')));assert.ok(final.poses.every((s,i)=>s.length===1&&s[0]===['hamster11','parrot11'][i]));await p.screenshot({path:out+'/completed.png'});
  }
 }finally{await browser.close();}

@@ -1,25 +1,56 @@
+import {prepareJigsawOpening} from './JigsawOpening';
 import {registerCollectionRound,settleCollectionRound} from '../kitchen/SharedEnergy';
-import {levelSelection} from '../kitchen/LevelSelection';
+import {levelSelection,selectFrames,plate} from '../kitchen/LevelSelection';
 import {BlockInputEvents,Button,Color,EventTouch,Graphics,Mask,Node,resources,Sprite,SpriteFrame,tween,Tween,UIOpacity,UITransform,Vec3} from 'cc';
 import {UIService,uiNode} from '../../framework/cocos/UIService';
 import {choicePanel,label,root} from '../kitchen/KitchenUI';
 import {KitchenSound} from '../kitchen/KitchenSound';
-import {slide,first,grid,groupOf,linked,settle,State,targets} from './JigsawRules';
+import {slide,first,levels,familyOf,pieceIndex,linked,settle,State} from './JigsawRules';
 
 const step=84,left=-294,top=300;
-const animals=['hamster','parrot'],stands=[-57,57];
+const classics=['hamster','parrot'];
+const titles:Record<string,string>={hamster:'草莓仓鼠',parrot:'鹦鹉',rabbit:'兔子',fox:'狐狸',bear:'小熊',cat:'小猫',turtle:'小龟',otter:'水獭'};
+// Flat colours sampled from the exported puzzle tiles, keyed by subject rather than shelf slot.
+const tileColour:Record<string,string>={
+ hamster:'#90CF34',parrot:'#ED9825',rabbit:'#C24C83',fox:'#45A9A6',
+ bear:'#E1AB4E',cat:'#947ACC',turtle:'#469EBC',otter:'#E39464'
+};
 const pos=(c:number)=>new Vec3(left+c%8*step,top-Math.floor(c/8)*step);
 const tint=(hex:string)=>new Color().fromHEX(hex);
-const keys=['background','back','stage','counter','shelf','plinth','tile','undo','restart','wand','slide-glow',
- ...animals.flatMap(k=>[k+'-shadow',k+'-guide',...Array.from({length:12},(_,i)=>k+i),...Array.from({length:4},(_,i)=>k+'-q'+i)])];
-export const jigsawPaths=keys.map(key=>'art/latest/jigsaw/'+key);
+const common=['background','back','counter','shelf','plinth','tile','undo','restart','wand','slide-glow'];
+const pictureKeys=(k:string,count:number)=>[k+'-guide',k+'-shadow',...Array.from({length:count},(_,i)=>k+'-q'+i),
+ ...(classics.includes(k)?[k+'11']:[])];
+const mechanismArt={
+ oneway:['rail-arrow','rail-star'],cookie:['rail-cookie','crumb-a','crumb-b','crumb-c'],
+ gate:['rail-locked','rail-open-lock','rail-open-left','rail-open-right','rail-star']
+};
+function pathFor(k:string){return 'art/latest/jigsaw/'+k;}
+export const jigsawPaths=[...new Set([...common,...Object.values(mechanismArt).flat(),...levels.flatMap(l=>l.puzzles.flatMap(p=>pictureKeys(p.key,p.cols*p.rows)))])].map(pathFor);
 function load(k:string):Promise<SpriteFrame>{
- const dir='jigsaw/';
- return new Promise((res,rej)=>resources.load('art/latest/'+dir+k+'/spriteFrame',SpriteFrame,(e,a)=>e?rej(e):res(a)));
+ return new Promise((res,rej)=>resources.load(pathFor(k)+'/spriteFrame',SpriteFrame,(e,a)=>e?rej(e):res(a)));
 }
 export function registerJigsaw(ui:UIService){
- ui.register('jigsaw-select',()=>levelSelection('JigsawSelect','jigsaw',[{number:1,current:true,run:()=>void ui.go('jigsaw-play')}],()=>void ui.go('demo-select')));
+ let selected=0,listPage=0;
+ const perPage=12;
+ function startLevel(index:number){selected=index;listPage=Math.floor(index/perPage);void ui.go('jigsaw-play');}
+ ui.register('jigsaw-select',()=>levelSelection('JigsawSelect','jigsaw',levels.map((_,index)=>({
+  number:index+1,current:index===selected,run:()=>startLevel(index)
+ })).slice(listPage*perPage,(listPage+1)*perPage),()=>void ui.go('demo-select'),{page:listPage,pages:Math.ceil(levels.length/perPage),changePage:i=>{listPage=i;void ui.go('jigsaw-select');}}));
  registerCollectionRound(ui,'jigsaw-play','jigsaw-select',async()=>{
+  const level=selected,skin=await selectFrames(['header']);
+  const {grid,puzzles,barriers}=levels[level],animals=puzzles.map(p=>p.key);
+  const groupOf=(id:number)=>familyOf(level,id),part=(id:number)=>pieceIndex(level,id);
+  const keys=[...new Set([...common,...barriers.flatMap(b=>mechanismArt[b.kind]),...puzzles.flatMap(p=>pictureKeys(p.key,p.cols*p.rows))])];
+  const stands=animals.map((_,i)=>(i-(animals.length-1)/2)*Math.min(114,582/animals.length));
+  function shape(f:number){
+   const {target,cols,rows}=puzzles[f],p=pos(target),w=cols*step,h=rows*step;
+   return {w,h,x:p.x+(w-step)/2,y:p.y-(h-step)/2};
+  }
+  function shade(f:number,lightness:number){
+   const base=tint(tileColour[animals[f]]),end=lightness<0?0:255,amount=Math.abs(lightness);
+   return new Color(Math.round(base.r+(end-base.r)*amount),Math.round(base.g+(end-base.g)*amount),Math.round(base.b+(end-base.b)*amount));
+  }
+  function finalKey(f:number){return animals[f]+(classics.includes(animals[f])?'11':'-guide');}
   const frames=await Promise.all(keys.map(load)),art=new Map(keys.map((k,i)=>[k,frames[i]]));
   const page=root('JigsawPage'),sound=new KitchenSound();
   function pic(parent:Node,key:string,x:number,y:number,w:number,h=w,name=key){
@@ -28,13 +59,14 @@ export function registerJigsaw(ui:UIService){
   function button(n:Node,run:()=>void){n.addComponent(Button);n.on(Button.EventType.CLICK,run);}
   pic(page,'background',0,0,720,1280);
   button(pic(page,'back',-292,570,87,76),()=>void ui.go('jigsaw-select'));
-  pic(page,'stage',0,574,216,57);
+  const stage=plate(page,'Stage',skin.get('header')!,0,574,216,57);
+  label(stage,'第'+(level+1)+'关',0,0,176,47,33,'#56351F').isBold=true;
   pic(page,'counter',278,568,148,86);
-  const moves=label(page,'38',278,552,112,42,33,'#192D69');moves.isBold=true;
+  const moves=label(page,String(levels[level].moves),278,552,112,42,33,'#192D69');moves.isBold=true;
   pic(page,'shelf',0,450,686,110);
   const badges=animals.map((k,i)=>{
    pic(page,'plinth',stands[i],422,108,36);
-   return pic(page,k+'-shadow',stands[i],457,83,83,'Shelf-'+k);
+   return pic(page,k+'-shadow',stands[i],457,83,83*puzzles[i].rows/puzzles[i].cols,'Shelf-'+k);
   });
   const board=uiNode(page,'Board',0,0,680,700);
   const outline=board.addComponent(Graphics);
@@ -45,37 +77,40 @@ export function registerJigsaw(ui:UIService){
    outline.fillColor=tint(color);for(const c of playable){const p=pos(c);outline.roundRect(p.x-step/2-pad,p.y-step/2-pad,step+2*pad,step+2*pad,9);outline.fill();}
   }
   for(const c of playable){const p=pos(c);pic(board,'tile',p.x,p.y,step,step);}
-  const hints:{target:Node;border:Graphics;opacity:UIOpacity}[]=[];
-  for(let f=0;f<2;f++){
-   const p=pos(targets[f]),x=p.x+step/2,y=p.y-step/2;
-   const target=uiNode(board,'Goal-'+f,x,y,2*step,2*step);
-   const stencil=uiNode(target,'CellWindows',0,0,step*2,step*2);
+  const hints:{target:Node;border:Graphics;opacity:UIOpacity;w:number;h:number}[]=[];
+  for(let f=0;f<puzzles.length;f++){
+   const {w,h,x,y}=shape(f);
+   const target=uiNode(board,'Goal-'+f,x,y,w,h);
+   const stencil=uiNode(target,'CellWindows',0,0,w,h);
    stencil.addComponent(Mask).type=Mask.Type.GRAPHICS_STENCIL;
    const g=stencil.getComponent(Graphics)!;g.clear();g.fillColor=Color.WHITE;
-   for(const ox of [-step/2,step/2])for(const oy of [-step/2,step/2]){
+   for(let col=0;col<puzzles[f].cols;col++)for(let row=0;row<puzzles[f].rows;row++){
+    const ox=(col+.5)*step-w/2,oy=(row+.5)*step-h/2;
     g.roundRect(ox-step/2+3,oy-step/2+4,step-6,step-8,10);g.fill();
    }
-   const glass=uiNode(stencil,'GoalTint',0,0,step*2,step*2).addComponent(Graphics);
-   glass.fillColor=new Color(92,158,83,95);glass.rect(-step,-step,2*step,2*step);glass.fill();
-   const ghost=pic(stencil,animals[f]+'-guide',0,0,2*step-10);const opacity=ghost.addComponent(UIOpacity);
-   const border=uiNode(target,'GoalEdge',0,0,2*step,2*step).addComponent(Graphics);
-   hints.push({target,border,opacity});
+   const glass=uiNode(stencil,'GoalTint',0,0,w,h).addComponent(Graphics);
+   glass.fillColor=new Color(92,158,83,95);glass.rect(-w/2,-h/2,w,h);glass.fill();
+   const ghost=pic(stencil,animals[f]+'-guide',0,0,w-10,h*(1-10/w));const opacity=ghost.addComponent(UIOpacity);
+   const border=uiNode(target,'GoalEdge',0,0,w,h).addComponent(Graphics);
+   hints.push({target,border,opacity,w:w-6,h:h-6});
   }
   // Distance follows a single closed perimeter, so dashes turn the corner without resetting.
-  const clock={phase:0},inset=step-3,side=inset*2,perimeter=side*4,pitch=perimeter/36;
-  function edgePoint(d:number){
-   const q=(d%perimeter+perimeter)%perimeter,i=Math.floor(q/side),u=q-i*side;
-   return [[-inset+u,inset],[inset,inset-u],[inset-u,-inset],[-inset,-inset+u]][i];
-  }
+  const clock={phase:0};
   function paintHints(){
-   for(const {target,border,opacity} of hints){
+   for(const {target,border,opacity,w,h} of hints){
     if(!target.active)continue;
     opacity.opacity=Math.round(32+78*(1-Math.cos(clock.phase*2*Math.PI))/2);
     border.clear();border.lineWidth=3;border.strokeColor=tint('#BBFF71');
-    for(let i=0;i<36;i++){
-     const start=(i+clock.phase*4)*pitch,end=start+pitch*.60,corner=(Math.floor(start/side)+1)*side;
-     const a=edgePoint(start),b=edgePoint(end);border.moveTo(a[0],a[1]);
-     if(corner<end){const c=edgePoint(corner);border.lineTo(c[0],c[1]);}
+    const perimeter=2*(w+h),count=Math.round(perimeter/18),pitch=perimeter/count;
+    function point(distance:number){
+     const d=distance%perimeter;
+     if(d<w)return [-w/2+d,h/2];if(d<w+h)return [w/2,h/2-(d-w)];
+     if(d<2*w+h)return [w/2-(d-w-h),-h/2];return [-w/2,-h/2+(d-2*w-h)];
+    }
+    for(let i=0;i<count;i++){
+     const start=((i+clock.phase*4)*pitch)%perimeter,end=start+pitch*.6;
+     const a=point(start),b=point(end);border.moveTo(a[0],a[1]);
+     for(const corner of [w,w+h,2*w+h,perimeter])if(corner>start&&corner<end){const q=point(corner);border.lineTo(q[0],q[1]);}
      border.lineTo(b[0],b[1]);
     }border.stroke();
    }
@@ -83,7 +118,74 @@ export function registerJigsaw(ui:UIService){
   paintHints();
   const hintLoop=tween(clock).repeatForever(tween(clock).set({phase:0}).to(2.5,{phase:1},{onUpdate:paintHints})).start();
   const trails=uiNode(page,'SlideTrails',0,0,720,1280),pieces=uiNode(page,'Pieces',0,0,720,1280),effects=uiNode(page,'Effects',0,0,720,1280);
-  let state=first(),busy=false,dead=false,drag:null|{finger:number;ids:number[];start:State;sx:number;sy:number}=null;
+  let state=first(level),busy=false,dead=false,drag:null|{finger:number;ids:number[];start:State;sx:number;sy:number}=null;
+  function prop(parent:Node,key:string,x:number,y:number,width:number,name=key){
+   const size=art.get(key)!.originalSize;
+   return pic(parent,key,x,y,width,width*size.height/size.width,name);
+  }
+  const symbols={oneway:'rail-arrow',gate:'rail-locked',cookie:'rail-cookie'};
+  const legend=barriers.filter((b,i)=>i===barriers.findIndex(a=>a.kind===b.kind));
+  legend.forEach((b,i)=>{
+   const width=legend.length>1?296:330,x=(i-(legend.length-1)/2)*(width+10);
+   const row=uiNode(page,'MechanismLegend',x,-411,width,44);
+   prop(row,symbols[b.kind],-width/2+32,0,52);
+   const text=b.kind==='cookie'?'撞碎饼干后通行':b.kind==='oneway'?'沿箭头方向通行':'收齐'+titles[animals[b.family!]]+'开锁';
+   label(row,text,29,0,width-60,44,22,'#123B53').isBold=true;
+  });
+  const markers=barriers.map((b,i)=>{
+   const a=pos(b.from),z=pos(b.to);
+   const n=uiNode(effects,'Barrier-'+i,(a.x+z.x)/2,(a.y+z.y)/2,step,step);
+   const rail=prop(n,symbols[b.kind],0,0,step*.86,'Rail');
+   const angle=Math.atan2(z.y-a.y,z.x-a.x)*180/Math.PI-90;
+   rail.angle=b.kind==='oneway'?angle:a.x===z.x?0:90;
+   return n;
+  });
+  const visible=(s:State,i:number)=>{
+   const b=barriers[i];return !(b.kind==='cookie'&&s.broken.includes(i)||b.kind==='gate'&&s.won[b.family!]);
+  };
+  const transients=new Set<Node>();
+  function clearBursts(){for(const n of transients){n.removeFromParent();n.destroy();}transients.clear();}
+  function transition(i:number){
+   const b=barriers[i],marker=markers[i],rail=marker.getChildByName('Rail')!;
+   const fx=uiNode(effects,'MechanismFX-'+b.kind,marker.position.x,marker.position.y,step,step);
+   transients.add(fx);fx.angle=rail.angle;
+   const end=()=>{transients.delete(fx);fx.destroy();};
+   if(b.kind==='cookie'){
+    sound.play('cook_cut');
+    for(let j=0;j<9;j++){
+     const shard=prop(fx,['crumb-a','crumb-b','crumb-c'][j%3],(j%3-1)*17,(j%2)*3, j<3?20:8+j%3);
+     const x=shard.position.x+(j%3-1)*range(16,32)+range(-8,8),y=range(10,27);
+     tween(shard).to(.12,{position:new Vec3(x,y),angle:range(-40,40)},{easing:'sineOut'})
+      .to(.26,{position:new Vec3(x*1.18,y-range(35,59)),scale:new Vec3(.32,.32,1),angle:range(-120,120)},{easing:'quadIn'}).start();
+     const alpha=shard.addComponent(UIOpacity);tween(alpha).delay(.18).to(.20,{opacity:0}).start();
+    }
+    tween(fx).delay(.41).call(end).start();
+   }else if(b.kind==='gate'){
+    sound.play('unlock');
+    const latch=prop(fx,'rail-open-lock',0,4,26,'UnlockedLatch');
+    tween(latch).to(.14,{position:new Vec3(-2,12),angle:10},{easing:'sineOut'})
+     .delay(.10).to(.18,{position:new Vec3(-4,19),scale:new Vec3(.7,.7,1)}).start();
+    const latchAlpha=latch.addComponent(UIOpacity);tween(latchAlpha).delay(.24).to(.18,{opacity:0}).start();
+    for(const sign of [-1,1]){
+     const half=prop(fx,sign<0?'rail-open-left':'rail-open-right',sign*step*.215,0,step*.43);
+     tween(half).to(.09,{position:new Vec3(sign*step*.21,3)},{easing:'sineOut'})
+      .delay(.10).to(.25,{position:new Vec3(sign*step*.47,0),scale:new Vec3(.35,.85,1)},{easing:'sineInOut'}).start();
+     const alpha=half.addComponent(UIOpacity);tween(alpha).delay(.28).to(.18,{opacity:0}).start();
+    }
+    for(const sign of [-1,1]){
+     const spark=prop(fx,'rail-star',sign*5,9,12);
+     tween(spark).to(.28,{position:new Vec3(sign*22,25),scale:new Vec3(.18,.18,1)}).start();
+    }
+    tween(fx).delay(.48).call(end).start();
+   }
+  }
+  function syncBarriers(s:State,animate=false){
+   markers.forEach((marker,i)=>{
+    const show=visible(s,i);
+    if(animate&&marker.active&&!show)transition(i);
+    marker.active=show;
+   });
+  }
   const history:State[]=[];
   const nodes=new Map<number,Node>();
   function visual(parent:Node,ids:number[],s:State,name:string){
@@ -92,7 +194,7 @@ export function registerJigsaw(ui:UIService){
    for(const id of ids){
     const q=pos(s.cells[id]).subtract(base),a=step/2-1;
     relief.fillColor=tint('#192847');relief.roundRect(q.x-a+1,q.y-a-4,2*a,2*a,9);relief.fill();
-    relief.fillColor=tint(family?'#9A5119':'#486C24');relief.roundRect(q.x-a,q.y-a-1,2*a,2*a,9);relief.fill();
+    relief.fillColor=shade(family,-.43);relief.roundRect(q.x-a,q.y-a-1,2*a,2*a,9);relief.fill();
    }
    const maskNode=uiNode(n,'FusedOutline',0,0,step,step),mask=maskNode.addComponent(Mask);mask.type=Mask.Type.GRAPHICS_STENCIL;
    maskNode.setPosition(0,4);
@@ -102,11 +204,11 @@ export function registerJigsaw(ui:UIService){
     g.roundRect(q.x-a,q.y-a,2*a,2*a,8);g.fill();
     if(ids.some(b=>s.cells[b]===s.cells[id]+1&&s.cells[b]%8!==0)){g.rect(q.x+a-8,q.y-a,20,2*a);g.fill();}
     if(ids.some(b=>s.cells[b]===s.cells[id]+8)){g.rect(q.x-a,q.y-a-10,2*a,20);g.fill();}
-    pic(maskNode,animals[groupOf(id)]+'-q'+id%4,q.x,q.y,step,step);
+    pic(maskNode,animals[groupOf(id)]+'-q'+part(id),q.x,q.y,step,step);
    }
    const bevel=uiNode(n,'EdgeLight',0,4,step,step).addComponent(Graphics);
    for(const id of ids){const q=pos(s.cells[id]).subtract(base),c=s.cells[id];
-    if(!ids.some(i=>s.cells[i]===c-8)){bevel.strokeColor=tint(family?'#FFE2A2':'#DEFF9D');bevel.lineWidth=2.6;bevel.moveTo(q.x-32,q.y+39);bevel.lineTo(q.x+32,q.y+39);bevel.stroke();}
+    if(!ids.some(i=>s.cells[i]===c-8)){bevel.strokeColor=shade(family,.60);bevel.lineWidth=2.6;bevel.moveTo(q.x-32,q.y+39);bevel.lineTo(q.x+32,q.y+39);bevel.stroke();}
    }
    return n;
   }
@@ -126,7 +228,7 @@ export function registerJigsaw(ui:UIService){
     if(n.getSiblingIndex()!==index)n.setSiblingIndex(index);index++;
    }
   }
-  const hiddenBy=new Map<number,number>(),displayed=[false,false];
+  const hiddenBy=new Map<number,number>(),displayed=animals.map(()=>false);
   let serial=0,travelling=0,presenting=false;
   const presentations:{ready:boolean;play:(done:()=>void)=>void}[]=[];
   function drain(){
@@ -137,12 +239,24 @@ export function registerJigsaw(ui:UIService){
    presentations.shift();presenting=true;next.play(()=>{presenting=false;drain();});
   }
   function redraw(){
-   for(const n of nodes.values())footprints.delete(n);
-   for(const n of new Set(nodes.values())){n.removeFromParent();n.destroy();}nodes.clear();
-   state.cells.forEach((c,id)=>{if(c<0||nodes.has(id))return;const ids=linked(state,id),n=visual(pieces,ids,state,'Group-'+ids.join('-'));n.active=!ids.some(i=>hiddenBy.has(i));for(const i of ids)nodes.set(i,n);const anchor=pos(state.cells[ids[0]]);footprints.set(n,ids.map(i=>pos(state.cells[i]).subtract(anchor)));});
+   const old=new Set(nodes.values());nodes.clear();
+   for(const [id,cell] of state.cells.entries()){
+    if(cell<0||nodes.has(id))continue;
+    const ids=linked(state,id),name='Group-'+ids.join('-'),anchor=pos(cell);
+    const existing=[...old].find(n=>n.name===name);
+    const n=existing??visual(pieces,ids,state,name);
+    if(existing){
+     old.delete(n);
+     if(!travelling||ids.some(i=>hiddenBy.has(i))){Tween.stopAllByTarget(n);n.setPosition(anchor);n.setScale(Vec3.ONE);n.angle=0;}
+    }
+    n.active=!ids.some(i=>hiddenBy.has(i));
+    for(const i of ids)nodes.set(i,n);
+    footprints.set(n,ids.map(i=>pos(state.cells[i]).subtract(anchor)));
+   }
+   for(const n of old){footprints.delete(n);n.removeFromParent();n.destroy();}
    orderPieces();
-   moves.string=String(state.moves);
-   badges.forEach((n,i)=>n.getComponent(Sprite)!.spriteFrame=art.get(animals[i]+(displayed[i]?'11':'-shadow'))!);
+   moves.string=String(state.moves);if(!travelling)syncBarriers(state);
+   badges.forEach((n,i)=>n.getComponent(Sprite)!.spriteFrame=art.get(displayed[i]?finalKey(i):animals[i]+'-shadow')!);
   }
   function fade(n:Node,seconds:number,opacity:number){
    const a=n.addComponent(UIOpacity);a.opacity=opacity;tween(a).to(seconds,{opacity:0}).call(()=>n.destroy()).start();
@@ -152,7 +266,7 @@ export function registerJigsaw(ui:UIService){
    const mid=(yMin+yMax)/2,h=yMax-yMin+24,slant=h*.24;
    const strip=uiNode(mask,'Sweep',xMin-slant-22,mid,64,h),g=strip.addComponent(Graphics);
    for(const [width,alpha] of [[20,36],[12,55],[5,105]]){
-    g.fillColor=new Color(255,255,241,alpha);g.moveTo(-width-slant,-h/2);g.lineTo(width-slant,-h/2);
+    g.fillColor=new Color(255,255,255,alpha);g.moveTo(-width-slant,-h/2);g.lineTo(width-slant,-h/2);
     g.lineTo(width+slant,h/2);g.lineTo(-width+slant,h/2);g.close();g.fill();
    }
    tween(strip).to(seconds,{position:new Vec3(xMax+slant+22,mid)},{easing:'sineInOut'}).call(()=>strip.destroy()).start();
@@ -190,31 +304,30 @@ export function registerJigsaw(ui:UIService){
    if(busy)return;
    if(!state.won.every(Boolean)&&state.moves>0)return;
    busy=true;const win=state.won.every(Boolean);settleCollectionRound(page,win);sound.play(win?'win':'lose');
-   choicePanel(page,win?'两座奖杯收齐啦！':'步数用完啦',win?'草莓仓鼠和鹦鹉都已归位。':'可以撤回最后一步再试。',[
+   choicePanel(page,win?(animals.length===2?'两座奖杯收齐啦！':'拼图收齐啦！'):'步数用完啦',win?animals.map(k=>titles[k]).join('、')+'都已归位。':'可以撤回最后一步再试。',[
+    ...(win&&level+1<levels.length?[{title:'下一关',run:()=>startLevel(level+1)}]:[]),
     ...(!win?[{title:'撤回一步',run:()=>{busy=false;undo();}}]:[]),{title:'再玩一次',run:()=>void ui.go('jigsaw-play')},{title:'选择玩法',run:()=>void ui.go('demo-select')}],false);
   }
   function award(f:number,group:Node,done:()=>void){
-   const at=pos(targets[f]);at.x+=step/2;at.y-=step/2;
-   const pop=uiNode(effects,'CompletedPuzzle',at.x,at.y,2*step,2*step);
+   const {w,h,x,y}=shape(f),at=new Vec3(x,y);
+   const pop=uiNode(effects,'CompletedPuzzle',at.x,at.y,w,h);
    sound.play('cook_done');
-   group.setParent(pop);group.setPosition(-step/2,step/2,0);
+   group.setParent(pop);group.setPosition((step-w)/2,(h-step)/2,0);
    const backing=group.getChildByName('FusedOutline')!;
    const faces=backing.getComponentsInChildren(Sprite);
    // Stencil graphics do not inherit a parent's fade in the same way as a sprite.
    // Set alpha on the visible tile pixels themselves, leaving the stencil solid.
-   const pigment=uiNode(backing,'TilePigment',0,0,2*step,2*step);
+   const pigment=uiNode(backing,'TilePigment',0,0,w,h);
    pigment.setSiblingIndex(0);
    const ink=pigment.addComponent(Graphics);
-   const colour=tint(f?'#ED9825':'#90CF34');
+   const colour=tint(tileColour[animals[f]]);
    group.getComponent(Graphics)!.clear();
    group.getChildByName('EdgeLight')!.getComponent(Graphics)!.clear();
    const paint=(amount:number)=>{
     ink.clear();
     if(amount<=0)return;
-    const progress=1-amount/255;
-    ink.fillColor=new Color(colour.r+(255-colour.r)*progress*.44,
-     colour.g+(251-colour.g)*progress*.44,colour.b+(218-colour.b)*progress*.44,amount);
-    ink.rect(-step/2,-step*1.5,2*step,2*step);ink.fill();
+    ink.fillColor=new Color(colour.r,colour.g,colour.b,amount);
+    ink.rect(-step/2,step/2-h,w,h);ink.fill();
    };
    paint(255);
    tween(pop).to(1.28,{}, {onUpdate:(_,ratio)=>{
@@ -225,25 +338,23 @@ export function registerJigsaw(ui:UIService){
     const faceAlpha=Math.round(255*Math.max(0,1-t/.23));
     for(const face of faces)face.color=new Color(255,255,255,faceAlpha);
    }}).call(()=>pop.destroy()).start();
-   sweep(backing,-step/2,step*1.5,-step*1.5,step/2,.81);
-   const icon=pic(effects,animals[f]+'0',at.x,at.y,2*step,2*step,'Award-'+f);
-   const clip=uiNode(icon,'AwardAlpha',0,0,2*step,2*step),frameMask=clip.addComponent(Mask);
+   sweep(backing,-step/2,w-step/2,step/2-h,step/2,.81);
+   const icon=pic(effects,finalKey(f),at.x,at.y,w,h,'Award-'+f);
+   const clip=uiNode(icon,'AwardAlpha',0,0,w,h),frameMask=clip.addComponent(Mask);
    frameMask.type=Mask.Type.SPRITE_STENCIL;frameMask.alphaThreshold=.10;
    const stencil=clip.getComponent(Sprite)!;stencil.sizeMode=Sprite.SizeMode.CUSTOM;stencil.trim=false;
    tween(icon).to(.23,{scale:new Vec3(1.10,1.10,1),angle:-1.4},{easing:'sineOut'})
     .to(.15,{angle:1.2}).to(.20,{angle:0,scale:new Vec3(1.055,1.055,1)},{easing:'sineInOut'}).start();
    burst(at,false);
    const anim=tween(icon);
-   for(let i=0;i<12;i++)anim.call(()=>{
-    const frame=art.get(animals[f]+i)!;icon.getComponent(Sprite)!.spriteFrame=frame;stencil.spriteFrame=frame;
-    if(i===1)sweep(clip,-step,step,-step,step,.72);
-    if(i===3)burst(at,true);
-   }).delay(1/12);
-   anim.delay(.16).to(.36,{position:new Vec3(stands[f],457),scale:new Vec3(83/(2*step),83/(2*step),1)},{easing:'sineInOut'}).call(()=>{
-    if(dead)return;icon.destroy();displayed[f]=true;badges[f].getComponent(Sprite)!.spriteFrame=art.get(animals[f]+'11')!;sound.play('order_done');done();
+   stencil.spriteFrame=art.get(finalKey(f))!;
+   sweep(clip,-w/2,w/2,-h/2,h/2,.65);
+   burst(at,true);anim.delay(.72);
+   anim.delay(.16).to(.36,{position:new Vec3(stands[f],457),scale:new Vec3(83/w,83/w,1)},{easing:'sineInOut'}).call(()=>{
+    if(dead)return;icon.destroy();displayed[f]=true;badges[f].getComponent(Sprite)!.spriteFrame=art.get(finalKey(f))!;sound.play('order_done');done();
    }).start();
   }
-  function undo(){if(busy||presenting||travelling||presentations.length||drag||!history.length)return;state=history.pop()!;state.won.forEach((w,i)=>{displayed[i]=w;hints[i].target.active=!w;});sound.play('undo');redraw();}
+  function undo(){if(busy||presenting||travelling||presentations.length||drag||!history.length)return;clearBursts();state=history.pop()!;state.won.forEach((w,i)=>{displayed[i]=w;hints[i].target.active=!w;});sound.play('undo');redraw();}
   function tool(key:string,title:string,x:number,run:()=>void){
    const n=pic(page,key,x,-515,110,114);
    label(n,title,0,-30,100,30,22,'#FFFFFF').isBold=true;
@@ -254,11 +365,11 @@ export function registerJigsaw(ui:UIService){
   function chooseFamily(f:number){
    if(!picker||busy||state.won[f])return;
    closePicker();history.push(state);
-   state={moves:state.moves,cells:state.cells.map((c,i)=>groupOf(i)===f?-1:c),won:state.won.map((w,i)=>w||i===f)};
-   const cells=state.cells.slice(),ids=Array.from({length:4},(_,i)=>4*f+i);
-   for(const id of ids){cells[id]=targets[f]+id%2+8*Math.floor(id%4/2);const n=nodes.get(id);if(n)n.active=false;}
+   state={...state,cells:state.cells.map((c,i)=>groupOf(i)===f?-1:c),won:state.won.map((w,i)=>w||i===f)};
+   const cells=state.cells.slice(),ids=cells.map((_,id)=>id).filter(id=>groupOf(id)===f);
+   for(const id of ids){cells[id]=puzzles[f].target+part(id)%puzzles[f].cols+8*Math.floor(part(id)/puzzles[f].cols);const n=nodes.get(id);if(n)n.active=false;}
    board.getChildByName('Goal-'+f)!.active=false;
-   const pose={...state,cells};redraw();
+   const pose={...state,cells};syncBarriers(state,true);redraw();
    presentations.push({ready:true,play:done=>award(f,visual(pieces,ids,pose,'MagicAssembly'),done)});drain();
   }
   function pickPuzzle(){
@@ -268,15 +379,15 @@ export function registerJigsaw(ui:UIService){
    label(picker,'选择一个拼图直接完成',0,440,620,72,38,'#FFF4BD').isBold=true;
    for(const [f,won] of state.won.entries()){
     if(won)continue;
-    const q=pos(targets[f]),x=q.x+step/2,y=q.y-step/2;
-    const focus=uiNode(picker,'SelectGoal-'+f,x,y,step*2,step*2),edge=focus.addComponent(Graphics);
-    edge.fillColor=tint('#41618B');edge.roundRect(-step,-step,2*step,2*step,12);edge.fill();
+    const {w,h,x,y}=shape(f);
+    const focus=uiNode(picker,'SelectGoal-'+f,x,y,w,h),edge=focus.addComponent(Graphics);
+    edge.fillColor=tint('#41618B');edge.roundRect(-w/2,-h/2,w,h,12);edge.fill();
     edge.strokeColor=tint('#FFE594');edge.lineWidth=4;edge.stroke();
-    pic(focus,animals[f]+'11',0,0,step*1.75);button(focus,()=>chooseFamily(f));
+    pic(focus,finalKey(f),0,0,w*.875,h*.875);button(focus,()=>chooseFamily(f));
    }
    for(const [id,c] of state.cells.entries()){
     if(c<0)continue;const q=pos(c),f=groupOf(id);
-    const hit=pic(picker,animals[f]+'-q'+id%4,q.x,q.y,step-6,step-6,'SelectPiece-'+id);
+    const hit=pic(picker,animals[f]+'-q'+part(id),q.x,q.y,step-6,step-6,'SelectPiece-'+id);
     button(hit,()=>chooseFamily(f));
    }
    const cancel=label(picker,'取消',0,-515,160,76,28,'#FFFFFF');button(cancel.node,closePicker);
@@ -286,10 +397,10 @@ export function registerJigsaw(ui:UIService){
   const touch=uiNode(page,'BoardInput',0,-4,680,684);
   function local(e:EventTouch){const p=e.getUILocation();return page.getComponent(UITransform)!.convertToNodeSpaceAR(new Vec3(p.x,p.y));}
   touch.on(Node.EventType.TOUCH_START,(e:EventTouch)=>{
-   if(busy||drag||state.won.every(Boolean)||state.moves===0)return;const p=local(e),x=Math.round((p.x-left)/step),y=Math.round((top-p.y)/step);
+   if(busy||drag||queued||state.won.every(Boolean)||state.moves===0)return;const p=local(e),x=Math.round((p.x-left)/step),y=Math.round((top-p.y)/step);
    if(x<0||x>7||y<0||y>7)return;const id=state.cells.indexOf(8*y+x);if(id<0)return;
-   const ids=linked(state,id),n=nodes.get(id)!;sound.play('click');
-   drag={finger:e.getID(),ids,start:state,sx:p.x,sy:p.y};tween(n).to(.06,{scale:new Vec3(1.035,1.035,1)}).start();
+   const ids=linked(state,id);sound.play('click');
+   drag={finger:e.getID(),ids,start:state,sx:p.x,sy:p.y};
   });
   function shake(n:Node,dx:number,dy:number,strength:number){
    const rest=n.position.clone(),offset=new Vec3(dx*strength,-dy*strength);
@@ -301,7 +412,7 @@ export function registerJigsaw(ui:UIService){
     const side=range(-8,8),angle=axis+range(-1.38,1.38),speed=range(46,175),r=range(1.5,3.9);
     const n=uiNode(effects,'CollisionChip',at.x+dy*side,at.y+dx*side,14,14),g=n.addComponent(Graphics);
     g.fillColor=new Color(255,240,182,42);g.circle(0,0,r*1.75);g.fill();
-    g.fillColor=tint(family?'#FFF1C5':'#F1FFD9');
+    g.fillColor=shade(family,.76);
     if(i%3===0)star(g,r*1.5);else{g.circle(0,0,r);g.fill();}
     animateParticle(n,Math.cos(angle)*speed,Math.sin(angle)*speed+range(6,32),range(65,170),range(.30,.76),range(0,.065),false);
    }
@@ -312,6 +423,13 @@ export function registerJigsaw(ui:UIService){
    if(Math.max(Math.abs(ax),Math.abs(ay))<14)return;
    const dx=Math.abs(ax)>=Math.abs(ay)?Math.sign(ax):0,dy=dx?0:Math.sign(ay);
    drag=null;
+   const run=()=>performSlide(d,dx,dy);
+   if(travelling){if(!queued)queued=run;return;}
+   run();
+  }
+  let queued:(()=>void)|null=null;
+  function performSlide(d:{ids:number[];start:State},dx:number,dy:number){
+   if(dead||d.start!==state)return;
    const {landing,distance,contacts}=slide(d.start,d.ids,dx,dy),end=settle(d.start,landing,d.ids);
    const f=groupOf(d.ids[0]),joined=end.joined.length>d.ids.length;
    const moving=visual(pieces,d.ids,d.start,'SlidingGroup');
@@ -329,8 +447,9 @@ export function registerJigsaw(ui:UIService){
     }
    }
    state=end.state;redraw();
+   let assembled:Node|null=null;
    const presentation={ready:false,play:(done:()=>void)=>{
-    if(end.complete){held.forEach(n=>n.destroy());award(f,visual(pieces,end.joined,landing,'Assembled'),done);return;}
+    if(end.complete){award(f,assembled!,done);return;}
     const merged=nodes.get(d.ids[0]);
     if(!merged||!merged.active||end.joined.some(i=>state.cells[i]!==landing.cells[i])){done();return;}
     const coords=footprints.get(merged)!;
@@ -359,7 +478,7 @@ export function registerJigsaw(ui:UIService){
        printed+=step*.52;
        for(const id of backs){
         const q=pos(d.start.cells[id]);
-        const echo=pic(trails,animals[family]+'-q'+id%4,q.x+dx*printed,q.y-dy*printed,step-4,step-4,'SlideEcho');
+        const echo=pic(trails,animals[family]+'-q'+part(id),q.x+dx*printed,q.y-dy*printed,step-4,step-4,'SlideEcho');
         fade(echo,range(.045,.09),range(17,37));
        }
       }
@@ -373,28 +492,36 @@ export function registerJigsaw(ui:UIService){
     }).call(()=>fade(tail,.072,175));
    }
    travel.call(()=>{
+    syncBarriers(end.state,true);
     if(end.complete)hints[f].target.active=false;
     sound.play('blocked');shake(moving,-dx,-dy,3.4);
     const shaken=new Set<Node>();
     for(const hit of contacts){
+     if(hit.barrier!==undefined&&markers[hit.barrier].active){
+      const rail=markers[hit.barrier].getChildByName('Rail')!;
+      Tween.stopAllByTarget(rail);rail.setPosition(0,0);shake(rail,dx,dy,4.5);
+     }
      const edge=pos(landing.cells[hit.id]).add(new Vec3(dx*step/2,-dy*step/2));
      chips(edge,dx,dy,groupOf(hit.id));
      if(hit.other>=0){const other=nodes.get(hit.other);if(other?.active&&!shaken.has(other)){shake(other,dx,dy,4);shaken.add(other);}chips(edge,-dx,-dy,groupOf(hit.other));}
     }
    }).delay(.085).call(()=>{
     if(dead)return;
-    travelling--;footprints.delete(moving);moving.destroy();if(!end.complete)held.forEach(n=>n.destroy());
+    travelling--;footprints.delete(moving);moving.removeFromParent();moving.destroy();
+    for(const n of held){n.removeFromParent();n.destroy();}
+    if(end.complete)assembled=visual(pieces,end.joined,landing,'Assembled');
     for(const id of d.ids)if(hiddenBy.get(id)===stamp)hiddenBy.delete(id);
     for(const n of new Set(nodes.values()))n.active=true;
     for(const id of hiddenBy.keys()){const n=nodes.get(id);if(n)n.active=false;}
     if(joined)sound.play('pickup2');
     presentation.ready=true;drain();
+    const next=queued;queued=null;next?.();
    }).start();
   }
   touch.on(Node.EventType.TOUCH_MOVE,swipe);
-  function release(e:EventTouch){if(drag&&drag.finger===e.getID()){drag=null;redraw();}}
+  function release(e:EventTouch){if(drag&&drag.finger===e.getID()){drag=null;}}
   touch.on(Node.EventType.TOUCH_END,(e:EventTouch)=>{swipe(e);release(e);});
   touch.on(Node.EventType.TOUCH_CANCEL,release);
-  redraw();return {node:page,dispose:()=>{dead=true;hintLoop.stop();sound.dispose();for(const tr of page.getComponentsInChildren(UITransform))for(const t of [tr.node,...tr.node.components])Tween.stopAllByTarget(t);}};
+  redraw();const closeOpening=await prepareJigsawOpening(page,board,pieces,touch,level+1,puzzles.length);return {node:page,dispose:()=>{closeOpening();dead=true;hintLoop.stop();sound.dispose();for(const tr of page.getComponentsInChildren(UITransform))for(const t of [tr.node,...tr.node.components])Tween.stopAllByTarget(t);}};
  });
 }

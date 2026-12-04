@@ -23,7 +23,9 @@ export class EndBanner {
   const node=subtitle?openingCard(this.effects,value,subtitle):uiNode(this.effects,'EndResultBanner',won?-800:800,0,720,190);
   this.nodes.add(node);
   if(!subtitle){breakfastImage(node,'EndBannerImage','v13/ui/end_banner',0,0,720,190);text(node,'EndBannerTitle',value,0,0,650,70,44,true);}
-  const opacity=node.getComponent(UIOpacity)||node.addComponent(UIOpacity);opacity.opacity=255;
+  const opacity=node.getComponent(UIOpacity)||node.addComponent(UIOpacity);
+  opacity.opacity=subtitle?0:255;
+  if(subtitle)node.setScale(.94,.94,1);
   const wait=(seconds:number,tick?:(fraction:number)=>void)=>new Promise<boolean>(resolve=>{let done=false;const finish=(ok:boolean)=>{if(done)return;done=true;this.cancels.delete(cancel);resolve(ok);};const cancel=()=>finish(false);this.cancels.add(cancel);void this.wait(seconds,t=>{if(done)return;if(!alive()){finish(false);return;}tick?.(t);}).then(ok=>finish(ok&&alive()),()=>finish(false));});
   try{if(subtitle){
    if(!await wait(.18,t=>{opacity.opacity=255*t;const k=.94+.06*t;node.setScale(k,k,1);}))return false;
