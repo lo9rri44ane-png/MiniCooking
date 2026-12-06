@@ -1,3 +1,4 @@
+import {mergeFrames} from '../features/merge/MergePage';
 import {selectFrames,plate} from '../features/kitchen/LevelSelection';
 import {addPrintBackground} from '../framework/cocos/PrintBackground';
 import {roundHudPaths} from '../features/kitchen/RoundHud';
@@ -15,7 +16,7 @@ import type {AssetLease} from '../framework/core/AssetCache';
 type Progress=(fraction:number)=>void;
 type Job=(report:Progress)=>Promise<void>;
 const routes:Record<string,string>={
- restaurants:'餐厅闯关','kitchen-select':'餐厅闯关',kitchen:'餐厅闯关',
+ 'merge-play':'料理台',restaurants:'餐厅闯关','kitchen-select':'餐厅闯关',kitchen:'餐厅闯关',
  'demo2-select':'装盘收纳',demo2:'装盘收纳',harvest:'仓鼠囤粮','harvest-play':'仓鼠囤粮',
  'jigsaw-play':'仓鼠拼拼屋'
 };
@@ -56,6 +57,7 @@ export class GamePacks{
   const actors=counted(p=>loadKitchenAnimations(assets,p));
   this.jobs.set('餐厅闯关',many([counted(p=>loadBreakfastArt(assets,p)),actors,...roundHudPaths.map(graphic)]));
   this.jobs.set('装盘收纳',many([counted(p=>loadUIPrefabs(assets,p,'demo2')),actors,...demo2Keys.map(k=>graphic('art/latest/demo2/'+k))]));
+  this.jobs.set('料理台',many(mergeFrames.map(key=>graphic('art/latest/'+key))));
   this.jobs.set('仓鼠拼拼屋',many(jigsawPaths.map(graphic)));
   this.jobs.set('仓鼠囤粮',async report=>{
    const dir='art/latest/harvest/butterfly/';

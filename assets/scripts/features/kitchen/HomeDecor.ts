@@ -5,7 +5,7 @@ import {label} from './KitchenUI';
 
 const ids=['room','bed','table','shelf','sofa','rug','picture','plant'] as const;
 const names=['小家','床','床头柜','书柜','沙发','地毯','壁画','盆栽'];
-const coords=[null,[-172,193,335,275],[-7,262,165,245],[205,292,300,320],[240,35,177,155],[0,-160,544,260],[-278,420,125,170],[-302,-453,160,250]] as const;
+const coords=[null,[-172,193,335,275],[-7,262,165,245],[205,292,300,320],[240,35,177,155],[0,-160,544,260],[-278,420,125,170],[-289,-176,145,226]] as const;
 const paths=['cabin','sea','cabin-items','sea-items','cabin-shelf','sea-shelf'];
 const cuts=[[48,72,411,352],[608,72,184,340],[952,32,332,403],[1420,154,300,260],[35,526,420,270],[600,497,200,310],[985,480,244,350]];
 const key='minicooking-home-decor-v1';
@@ -84,7 +84,7 @@ export async function homeDecor(page:Node,floor:Node,ui:Node[],art:Map<string,Sp
   hit(close,()=>{stopFocus();mode?.destroy();mode=undefined;list=undefined;ui.forEach(n=>n.active=true);});
   refresh();
  }
- function album(){
+ function album(archive?:()=>void){
   if(page.getChildByName('CollectionAlbum'))return;
   const overlay=uiNode(page,'CollectionAlbum',0,0,720,1280);overlay.addComponent(BlockInputEvents);
   const shade=overlay.addComponent(Graphics);shade.fillColor=new Color(40,26,17,150);shade.rect(-360,-640,720,1280);shade.fill();
@@ -106,6 +106,7 @@ export async function homeDecor(page:Node,floor:Node,ui:Node[],art:Map<string,Sp
     }
    }
   }
+  if(archive){const submit=plate(panel,'TownArchive',art.get('primary')!,0,-401,280,65);label(submit,'渡口藏品征集',0,0,254,56,27,'#FFFFFF');hit(submit,()=>{overlay.destroy();archive();});}
   render(0);
  }
  return {open,album};

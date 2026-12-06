@@ -41,7 +41,9 @@ import type {State,Direction,Level,ActionEvent,Cell} from './Rules';
 type SceneOrigin={node:Node;parent:Node|null;index:number;active:boolean;position:Vec3;scale:Vec3};
 const sceneOrigins=new WeakMap<Node,SceneOrigin>();
 
-export function registerKitchenPages(ui:UIService,platform:PlatformAdapter,openSettings:(page:Node)=>void):{home:()=>Promise<PageView>}{
+import {resetHomeClock} from './HomeClock';
+import {resetKitchenSave} from './GameSaveReset';
+export function registerKitchenPages(ui:UIService,platform:PlatformAdapter,openSettings:(page:Node)=>void):{home:()=>Promise<PageView>;resetAll:()=>void}{
  let selected=CAMPAIGN_LEVELS[0];const progress=new CampaignStore(sys.localStorage,RESTAURANTS),bank=sharedEnergy;
  const go=(id:string)=>{void ui.go(id).catch(e=>ui.notify(String(e)));};
  const nav=registerCampaignNavigation(ui,progress,bank,level=>{selected=level;go('kitchen');},openSettings);
@@ -49,7 +51,9 @@ export function registerKitchenPages(ui:UIService,platform:PlatformAdapter,openS
   const following=CAMPAIGN_LEVELS.find(l=>l.id===selected.id+1);
   if(following&&following.restaurantId===selected.restaurantId&&progress.canPlay(following.id)){selected=following;go('kitchen');}else nav.restaurants();
  },()=>nav.levelsFor(selected),ui,progress,bank,platform));
- return {home:nav.home};
+ return {home:nav.home,resetAll:()=>{
+  gmAccess.require();resetKitchenSave(progress,bank,sys.localStorage);resetHomeClock();gmAccess.set(false);selected=CAMPAIGN_LEVELS[0];
+ }};
 }
 function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIService,progress:CampaignStore,bank:EnergyBank,platform:PlatformAdapter):PageView{
  const sound=new KitchenSound();const n=root('KitchenGame'),art=l.restaurantId==='breakfast'||l.restaurantId==='street',street=l.restaurantId==='street',session=new KitchenSession(l,bank);l=session.level;let state=session.state,busy=false,dead=false,paused=false,adBusy=false,modal:Node|null=null;let winRecorded=false,failureRecorded=false,chefMoving=false;let failureCue:SwipeDirectionCue|null=null;const hideFailureCue=()=>{failureCue?.dispose();failureCue=null;};let autoRunning=false,autoPath:Direction[]=[],autoTimer:ReturnType<typeof setTimeout>|null=null;let tutorial:TutorialView|null=null,tutorialPending=true,guideStartTimer:ReturnType<typeof setTimeout>|null=null,guideMoveResolve:((ok:boolean)=>void)|null=null;

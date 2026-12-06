@@ -1,3 +1,5 @@
+import {homeSocial} from './HomeSocial';
+import {readHomeTime} from './HomeClock';
 import {homeDecor} from './HomeDecor';
 import {wardrobeSkin,showWardrobe} from './Wardrobe';
 import {Animation, AnimationClip, EventTouch, instantiate, Node, Prefab, resources, SpriteFrame, tween, Tween, UITransform, Vec3} from 'cc';
@@ -6,7 +8,7 @@ import {artwork, hit, plate, selectFrames} from './LevelSelection';
 import {energyWidget, label, root} from './KitchenUI';
 import {sharedEnergy} from './SharedEnergy';
 
-export async function hamsterHome(start:()=>void, settings:(page:Node)=>void, notify:(message:string)=>void){
+export async function hamsterHome(start:()=>void, collection:()=>void, outing:()=>void, settings:(page:Node)=>void, notify:(message:string)=>void){
  const [art, room, prefab, idle]=await Promise.all([
   selectFrames(['header','nut','settings','primary','sheet','close','check','settings-paw']),
   new Promise<SpriteFrame>((ok,no)=>resources.load('art/latest/home/room/spriteFrame',SpriteFrame,(error,frame)=>error?no(error):ok(frame))),
@@ -68,17 +70,27 @@ export async function hamsterHome(start:()=>void, settings:(page:Node)=>void, no
  const settingsButton=artwork(page,'OpenSettings',art.get('settings')!,292,554,78,78);
  hit(settingsButton,()=>settings(page));
  const button=plate(page,'HomeStart',art.get('primary')!,224,-545,204,82);
- label(button,'开始',0,0,165,66,40,'#FFFFFF').isBold=true;
+ label(button,'料理台',0,0,165,66,40,'#FFFFFF').isBold=true;
  hit(button,start);
+ const outside=plate(page,'HomeOuting',art.get('primary')!,0,-545,172,82);
+ label(outside,'外出',0,0,150,66,34,'#FFFFFF').isBold=true;
+ hit(outside,outing);
+ const games=plate(page,'HomeCollection',art.get('primary')!,-251,461,174,68);
+ label(games,'小游戏',0,0,154,56,28,'#FFFFFF').isBold=true;hit(games,collection);
+ const clock=plate(page,'HomeClock',art.get('header')!,-65,561,213,66);
+ const clockText=label(clock,'',0,0,215,58,24,'#62452F');clockText.isBold=true;
+ const tick=()=>{const t=readHomeTime();clockText.string='第'+t.day+'天  '+t.time;};tick();
  const growth=uiNode(page,'GrowthMenu',-241,-545,172,82);
  const closet=plate(growth,'OpenWardrobe',art.get('primary')!,0,0,172,82);
  label(closet,'衣帽间',0,0,155,66,34,'#FFFFFF').isBold=true;
  hit(closet,()=>showWardrobe(page,art,skin,prefab,idle,notify));
  const wardrobeFrames=new Map(['hat','clothes','held'].map(slot=>[slot,skin.frame('front',slot as 'hat'|'clothes'|'held')]));
- const decor=await homeDecor(page,floor,[energy,settingsButton,button,growth,input],art,notify,wardrobeFrames);
+ const social=await homeSocial(page,art,notify);
+ const decor=await homeDecor(page,floor,[energy,settingsButton,button,outside,growth,input,games,clock,social.scene],art,notify,wardrobeFrames);
  const decorate=plate(growth,'OpenDecor',art.get('primary')!,0,96,172,74);
  label(decorate,'装修',0,0,150,60,30,'#FFFFFF').isBold=true;hit(decorate,decor.open);
  const album=plate(growth,'OpenAlbum',art.get('primary')!,0,182,172,74);
- label(album,'图鉴',0,0,150,60,30,'#FFFFFF').isBold=true;hit(album,decor.album);
- return {node:page,dispose:()=>{Tween.stopAllByTarget(feet);animation.stop();}};
+ label(album,'图鉴',0,0,150,60,30,'#FFFFFF').isBold=true;hit(album,()=>decor.album(social.archive));
+ const timer=setInterval(()=>{tick();social.tick();},500);
+ return {node:page,dispose:()=>{clearInterval(timer);social.dispose();Tween.stopAllByTarget(feet);animation.stop();}};
 }

@@ -1,4 +1,4 @@
-import {Animation, AnimationClip, BlockInputEvents, Color, Graphics, instantiate, Node, Prefab, Sprite, SpriteFrame, sys} from 'cc';
+import {tween,Tween,Vec3,Animation, AnimationClip, BlockInputEvents, Color, Graphics, instantiate, Node, Prefab, Sprite, SpriteFrame, sys} from 'cc';
 import {uiNode} from '../../framework/cocos/UIService';
 import {artwork,hit,plate} from './LevelSelection';
 import {label} from './KitchenUI';
@@ -61,7 +61,7 @@ export function showWardrobe(page:Node,art:Map<string,SpriteFrame>,skin:Awaited<
    hit(n,click);return n;
   }
   function equip(slot:Slot,index:number){
-   try{skin.wear(slot,index);render();notify(index<0?'已卸下':'穿戴成功');}catch{notify('穿戴保存失败，请重试');}
+   try{skin.wear(slot,index);render();Tween.stopAllByTarget(portrait);portrait.setScale(.85,.85,1);tween(portrait).to(.19,{scale:new Vec3(.9,.9,1)},{easing:'backOut'}).start();notify(index<0?'已卸下':'穿戴成功');}catch{notify('穿戴保存失败，请重试');}
   }
   slots.forEach((slot,i)=>{
    const index=skin.look[slot];

@@ -1,4 +1,4 @@
-import {BlockInputEvents,Button,Color,Graphics,isValid,Node,resources,Sprite,SpriteFrame,UITransform} from 'cc';
+import {tween,Vec3,BlockInputEvents,Button,Color,Graphics,isValid,Node,resources,Sprite,SpriteFrame,UITransform} from 'cc';
 import {uiNode,UIService} from '../../framework/cocos/UIService';
 import type {PlatformAdapter} from '../../framework/platform/PlatformAdapter';
 import {EnergyBank,ENERGY_CAP} from './Energy';
@@ -41,7 +41,7 @@ export async function showEnergy(parent:Node,bank:EnergyBank,ui:UIService,platfo
    busy=true;update();
    try{
     const result=await platform.showRewardedAd();
-    if(result.ok&&result.status==='completed'){bank.rewardChestnuts();ui.notify(platform.testRewards?'测试版免广告 · 已领取板栗':'已领取板栗');}
+    if(result.ok&&result.status==='completed'){bank.rewardChestnuts();count.node.setScale(.85,.85,1);tween(count.node).to(.2,{scale:Vec3.ONE},{easing:'backOut'}).start();ui.notify(platform.testRewards?'测试版免广告 · 已领取板栗':'已领取板栗');}
     else ui.notify(result.status==='cancelled'?'看完广告后可领取板栗':'广告暂不可用，请稍后再试');
    }catch{ui.notify('领取失败，请稍后再试');}
    finally{busy=false;if(isValid(overlay,true))update();}

@@ -1,3 +1,4 @@
+import {finishOpening} from './verify-opening.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
 import {mkdir} from 'node:fs/promises';
@@ -22,6 +23,7 @@ try{
   }throw Error('Missing '+name);
  }
  const offset=()=>p.evaluate(async()=>{const c=await System.import('cc'),sv=c.director.getScene().getComponentInChildren(c.ScrollView);return Math.round(sv.getScrollOffset().y);});
+ await finishOpening(p,find);
  await find('HomeStart');await p.screenshot({path:out+'/hamster-home.png'});
  const startGeometry=()=>p.evaluate(async()=>{
   const c=await System.import('cc'),scene=c.director.getScene();
@@ -56,9 +58,9 @@ try{
  const firstIdle=await pose();await p.waitForTimeout(600);const nextIdle=await pose();
  assert.ok(Math.abs(nextIdle.head[1]-firstIdle.head[1])>.1&&Math.abs(nextIdle.body[1]-firstIdle.body[1])>.1);
  firstIdle.limbs.forEach(([x,y],i)=>assert.ok(Math.hypot(x-nextIdle.limbs[i][0],y-nextIdle.limbs[i][1])<.01));
- await p.mouse.click(...await find('HomeStart'));await find('BannerViewport');assert.equal(await offset(),0);
+ await p.mouse.click(...await find('HomeCollection'));await find('BannerViewport');assert.equal(await offset(),0);
  await p.mouse.click(...await find('HomeReturn'));await find('HomeStart');
- await p.mouse.click(...await find('HomeStart'));await find('BannerViewport');
+ await p.mouse.click(...await find('HomeCollection'));await find('BannerViewport');
  const layerState=()=>p.evaluate(async()=>{
   const c=await System.import('cc'),nodes=c.director.getScene().getComponentsInChildren(c.UITransform).map(t=>t.node);
   const node=name=>nodes.find(n=>n.name===name&&n.activeInHierarchy);

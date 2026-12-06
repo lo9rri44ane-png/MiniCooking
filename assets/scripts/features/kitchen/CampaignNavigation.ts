@@ -1,3 +1,4 @@
+import { townMap } from './TownMap';
 import {hamsterHome} from './HamsterHome';
 import {levelSelection} from './LevelSelection';
 import {gameBannerMenu} from './GameBannerMenu';
@@ -21,6 +22,7 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
  let bookOffset=0;
  const collection=()=>gameBannerMenu(go,bookOffset,y=>{bookOffset=y;},openSettings);
  ui.register('demo-select',collection);
+ ui.register('home-outing',()=>townMap(()=>go('home'),message=>ui.notify(message)));
  const gm=(n:Node)=>{if(!gmAccess.enabled)return;return gmPanel(n,'餐厅进度 GM','开放只改变关卡访问，不伪造通关。\n清档会删除本游戏进度，须再次确认。',[
   {title:'开放全部餐厅与关卡（GM）',run:()=>{try{store.setDebugAll(true);go('kitchen-select');}catch(e){ui.notify(String(e));}}},
   {title:'清档 · 重置存档',run:()=>gmPanel(n,'确认清档？','将清除通关成绩、全部引导与GM标记，\n体力重置为10，回到第一家餐厅第1关。\n保留音乐音效设置及其他存档；此操作不可撤销。',[
@@ -42,5 +44,5 @@ export function registerCampaignNavigation(ui:UIService,store:CampaignStore,bank
   });
  };
  ui.register('kitchen-select',select);ui.register('restaurants',select);
- return {restaurants:()=>go('kitchen-select'),home:()=>hamsterHome(()=>go('demo-select'),openSettings,message=>ui.notify(message)),levelsFor:(level)=>{restaurantIndex=Math.max(0,RESTAURANTS.findIndex(r=>r.id===level.restaurantId));pageIndex=Math.floor(((level.stageNumber||1)-1)/10);go('kitchen-select');}};
+ return {restaurants:()=>go('kitchen-select'),home:()=>hamsterHome(()=>go('merge-play'),()=>go('demo-select'),()=>go('home-outing'),openSettings,message=>ui.notify(message)),levelsFor:(level)=>{restaurantIndex=Math.max(0,RESTAURANTS.findIndex(r=>r.id===level.restaurantId));pageIndex=Math.floor(((level.stageNumber||1)-1)/10);go('kitchen-select');}};
 }
