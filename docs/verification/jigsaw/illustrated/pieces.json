@@ -1,0 +1,182 @@
+{
+  "hamster": {
+    "parts": 4,
+    "size": [
+      320,
+      320
+    ],
+    "pigment": "#ACC49B",
+    "sourceCrop": [
+      0,
+      0,
+      627,
+      627
+    ],
+    "figurePixelsInEachPart": [
+      0.5882,
+      0.5309,
+      0.7736,
+      0.6543
+    ],
+    "roundTripMaxError": 0
+  },
+  "parrot": {
+    "parts": 4,
+    "size": [
+      320,
+      320
+    ],
+    "pigment": "#E1A07F",
+    "sourceCrop": [
+      627,
+      0,
+      1254,
+      627
+    ],
+    "figurePixelsInEachPart": [
+      0.6322,
+      0.6634,
+      0.4166,
+      0.62
+    ],
+    "roundTripMaxError": 0
+  },
+  "bear": {
+    "parts": 4,
+    "size": [
+      320,
+      320
+    ],
+    "pigment": "#D4B569",
+    "sourceCrop": [
+      0,
+      627,
+      627,
+      1254
+    ],
+    "figurePixelsInEachPart": [
+      0.4911,
+      0.5025,
+      0.7063,
+      0.6862
+    ],
+    "roundTripMaxError": 0
+  },
+  "cat": {
+    "parts": 4,
+    "size": [
+      320,
+      320
+    ],
+    "pigment": "#BDABC0",
+    "sourceCrop": [
+      627,
+      627,
+      1254,
+      1254
+    ],
+    "figurePixelsInEachPart": [
+      0.6928,
+      0.4097,
+      0.8313,
+      0.6684
+    ],
+    "roundTripMaxError": 0
+  },
+  "rabbit": {
+    "parts": 6,
+    "size": [
+      480,
+      320
+    ],
+    "pigment": "#D9A6AB",
+    "sourceCrop": [
+      0,
+      0,
+      768,
+      512
+    ],
+    "figurePixelsInEachPart": [
+      0.5059,
+      0.5865,
+      0.047,
+      0.6097,
+      0.7348,
+      0.5671
+    ],
+    "roundTripMaxError": 0
+  },
+  "fox": {
+    "parts": 6,
+    "size": [
+      480,
+      320
+    ],
+    "pigment": "#86B5A5",
+    "sourceCrop": [
+      768,
+      0,
+      1536,
+      512
+    ],
+    "figurePixelsInEachPart": [
+      0.5243,
+      0.3845,
+      0.5309,
+      0.6019,
+      0.7973,
+      0.7085
+    ],
+    "roundTripMaxError": 0
+  },
+  "turtle": {
+    "parts": 8,
+    "size": [
+      640,
+      320
+    ],
+    "pigment": "#8FB8BD",
+    "sourceCrop": [
+      0,
+      512,
+      768,
+      1024
+    ],
+    "figurePixelsInEachPart": [
+      0.2545,
+      0.9139,
+      0.7185,
+      0.58,
+      0.6034,
+      0.7391,
+      0.8152,
+      0.2613
+    ],
+    "roundTripMaxError": 0
+  },
+  "otter": {
+    "parts": 8,
+    "size": [
+      640,
+      320
+    ],
+    "pigment": "#D8BC97",
+    "sourceCrop": [
+      768,
+      512,
+      1536,
+      1024
+    ],
+    "figurePixelsInEachPart": [
+      0.762,
+      0.6243,
+      0.4485,
+      0.5325,
+      0.5432,
+      0.932,
+      0.9218,
+      0.6297
+    ],
+    "roundTripMaxError": 0
+  }
+}

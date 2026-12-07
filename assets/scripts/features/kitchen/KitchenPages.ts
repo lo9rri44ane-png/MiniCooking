@@ -1,3 +1,5 @@
+import {coverScreen,touchLocal} from '../../framework/cocos/ScreenBackdrop';
+import {artwork} from './LevelSelection';
 import {rewardProp} from './RewardButton';
 import {roundImage,roundButton} from './RoundHud';
 import {sharedEnergy} from './SharedEnergy';
@@ -23,7 +25,7 @@ import {projectBoardCell,unprojectBoardPoint,configureBoardProjection,configureB
 import {KitchenPresentationConfig as timing} from './KitchenPresentationConfig';
 import {breakfastImage,breakfastSurface,setBreakfastImage} from './BreakfastArt';
 import {palette,food,deviceColors,color,rect as baseRect,label as baseLabel,action as baseAction,root,clear,gmPanel,choicePanel} from './KitchenUI';
-import {Node,UITransform,Graphics,Color,Label,Button,BlockInputEvents,Layers,EventTouch,input,Input,EventKeyboard,KeyCode,tween,Tween,Vec3,sys,isValid,UIOpacity,LabelOutline} from 'cc';
+import {Node,UITransform,Graphics,Color,Label,Button,BlockInputEvents,Layers,EventTouch,input,Input,EventKeyboard,KeyCode,tween,Tween,Vec3,sys,isValid,UIOpacity,LabelOutline,resources,Sprite,SpriteFrame} from 'cc';
 import {UIService,uiNode} from '../../framework/cocos/UIService';
 import type {PageView} from '../../framework/cocos/UIService';
 import {CAMPAIGN_LEVELS,RESTAURANTS} from './CampaignData';
@@ -41,27 +43,40 @@ import type {State,Direction,Level,ActionEvent,Cell} from './Rules';
 type SceneOrigin={node:Node;parent:Node|null;index:number;active:boolean;position:Vec3;scale:Vec3};
 const sceneOrigins=new WeakMap<Node,SceneOrigin>();
 
+import {settleRiverGame} from './RiverGameLink';
 import {resetHomeClock} from './HomeClock';
 import {resetKitchenSave} from './GameSaveReset';
 export function registerKitchenPages(ui:UIService,platform:PlatformAdapter,openSettings:(page:Node)=>void):{home:()=>Promise<PageView>;resetAll:()=>void}{
  let selected=CAMPAIGN_LEVELS[0];const progress=new CampaignStore(sys.localStorage,RESTAURANTS),bank=sharedEnergy;
  const go=(id:string)=>{void ui.go(id).catch(e=>ui.notify(String(e)));};
- const nav=registerCampaignNavigation(ui,progress,bank,level=>{selected=level;go('kitchen');},openSettings);
- ui.register('kitchen',()=>makeGame(selected,()=>go('kitchen'),()=>{
+ const nav=registerCampaignNavigation(ui,progress,bank,level=>{selected=level;go('kitchen');},openSettings,platform);
+ ui.register('kitchen',async()=>{
+  const level=selected,key='art/latest/backgrounds/'+(level.restaurantId==='street'?'street':'breakfast')+'-surround/spriteFrame';
+  const surround=resources.get(key,SpriteFrame)??await new Promise<SpriteFrame>((ok,no)=>resources.load(key,SpriteFrame,(e,f)=>e?no(e):ok(f)));
+  return makeGame(level,surround,()=>go('kitchen'),()=>{
   const following=CAMPAIGN_LEVELS.find(l=>l.id===selected.id+1);
   if(following&&following.restaurantId===selected.restaurantId&&progress.canPlay(following.id)){selected=following;go('kitchen');}else nav.restaurants();
- },()=>nav.levelsFor(selected),ui,progress,bank,platform));
+ },()=>nav.levelsFor(selected),ui,progress,bank,platform);});
  return {home:nav.home,resetAll:()=>{
   gmAccess.require();resetKitchenSave(progress,bank,sys.localStorage);resetHomeClock();gmAccess.set(false);selected=CAMPAIGN_LEVELS[0];
  }};
 }
-function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIService,progress:CampaignStore,bank:EnergyBank,platform:PlatformAdapter):PageView{
+function makeGame(l:Level,surround:SpriteFrame,retry:()=>void,next:()=>void,select:()=>void,ui:UIService,progress:CampaignStore,bank:EnergyBank,platform:PlatformAdapter):PageView{
  const sound=new KitchenSound();const n=root('KitchenGame'),art=l.restaurantId==='breakfast'||l.restaurantId==='street',street=l.restaurantId==='street',session=new KitchenSession(l,bank);l=session.level;let state=session.state,busy=false,dead=false,paused=false,adBusy=false,modal:Node|null=null;let winRecorded=false,failureRecorded=false,chefMoving=false;let failureCue:SwipeDirectionCue|null=null;const hideFailureCue=()=>{failureCue?.dispose();failureCue=null;};let autoRunning=false,autoPath:Direction[]=[],autoTimer:ReturnType<typeof setTimeout>|null=null;let tutorial:TutorialView|null=null,tutorialPending=true,guideStartTimer:ReturnType<typeof setTimeout>|null=null,guideMoveResolve:((ok:boolean)=>void)|null=null;
  if(art){const geometry=getKitchenBoardGeometry(l.width);if(geometry)configureBoardProjection(geometry);}
  configureBoardCalibration(art&&l.width===l.height&&[4,5,6].includes(l.width)?l.width as 4|5|6:null);
  const borrowed:SceneOrigin[]=[];
  function borrow(name:string,x:number,y:number,w:number,h:number):Node|null{const find=(node:Node):Node|null=>node.name===name?node:node.children.map(find).find(Boolean)||null;const node=find(ui.pages.scene!);if(!node)return null;let origin=sceneOrigins.get(node);if(!origin){origin={node,parent:node.parent,index:node.getSiblingIndex(),active:node.active,position:node.position.clone(),scale:node.scale.clone()};sceneOrigins.set(node,origin);}borrowed.push(origin);node.setParent(n);node.active=true;node.setPosition(x,y);node.setScale(1,1,1);node.getComponent(UITransform)?.setContentSize(w,h);node.setSiblingIndex(name==='厨房棋盘底图'?2:1);return node;}
- if(art){const layer=borrow('厨房场景底图',0,0,720,1280);if(layer)setBreakfastImage(layer,street?'street/backgrounds/battle':'v9/backgrounds/battle',720,1280);}
+ if(art){
+  const layer=borrow('厨房场景底图',0,0,720,1280);
+  if(layer){
+   setBreakfastImage(layer,street?'street/backgrounds/battle':'v9/backgrounds/battle',720,1280);
+   const edge=layer.getChildByName('RestaurantSurround')??artwork(layer,'RestaurantSurround',surround,0,0,1024,1536);
+   edge.getComponent(Sprite)!.spriteFrame=surround;edge.setSiblingIndex(0);
+   // Match the original central painting to the counter/board landmarks in each uncropped extension.
+   coverScreen(edge,street?1076:1054,street?22:0);
+  }
+ }
  const cache=new PersistentNodes<Node>();let rendering=false;let renderCounts=new WeakMap<Node,Map<string,number>>();
  function keyed(parent:Node,key:string,create:()=>Node):Node{if(!rendering)return create();let counts=renderCounts.get(parent);if(!counts){counts=new Map();renderCounts.set(parent,counts);}const index=counts.get(key)||0;counts.set(key,index+1);return cache.use(parent,key+'#'+index,create);}
  function rect(parent:Node,name:string,x:number,y:number,w:number,h:number,hex:string,radius=15):Node{const node=keyed(parent,name,()=>baseRect(parent,name,x,y,w,h,hex,radius));node.setPosition(x,y);node.getComponent(UITransform)!.setContentSize(w,h);return node;}
@@ -76,7 +91,7 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
  const guestSlots:(number|undefined)[]=[...state.active];while(guestSlots.length<3)guestSlots.push(undefined);
  const dynamic=uiNode(n,'HUD',0,0,720,1280),board=uiNode(n,'Board',0,art?-37:-38,art?620:610,art?600:540),effects=uiNode(n,'Effects',0,0,720,1280);
  const departures=new CustomerDepartureCount(l.customers.length);departures.reset(l,state);
- const customerCounter=new CustomerCounterView(dynamic,0,art?263:241);
+ const customerCounter=new CustomerCounterView(dynamic,0,art?279:241);
  const stepsCounter=art?new StepsCounter(dynamic):null;
  if(art){
   const levelPlate=roundImage(dynamic,'level',0,574,216,57,'LevelBadge');
@@ -118,6 +133,7 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
  }
  if(!art)label(n,'滑动棋盘，或点击下方方向键',0,-435,650,32,18,palette.muted);
  if(art){for(const [title,fn]of [['选关',()=>leave(select)],['重试',restart]] as [string,()=>void][]){const hidden=action(n,title,0,0,1,1,fn);hidden.active=false;}}
+ let practiceReceipt='';
  const resumeGame=()=>{paused=false;sound.resume();actors?.resume();failureCue?.resume();modal?.destroy();modal=null;flushReadiness();};
  function showDialog(kind:'pause'|'win'|'steps'|'full'|'lost'){
   modal?.destroy();
@@ -135,7 +151,7 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
   modal=roundDialog(n,kind,{
    perfect:kind==='win'&&hasPerfectClear(progress.result(l.id,campaignResultRevision(l)),l.optimal??0),
    trophyHint:()=>ui.notify('最优通关获得'),
-   stats:`本局 ${state.steps} 步　 最优 ${l.optimal} 步`,gm:session.gm,preview:platform.testRewards,
+   stats:`本局 ${state.steps} 步　 最优 ${l.optimal} 步`,practice:practiceReceipt,gm:session.gm,preview:platform.testRewards,
    close:kind==='pause'?resumeGame:replace,
    primary:kind==='pause'?resumeGame:kind==='win'?()=>leave(next):kind==='lost'?restart:()=>void revive(),
    secondary:kind==='pause'?exitPaused:()=>leave(select),
@@ -178,7 +194,7 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
   for(let i=0;i<totalSlots;i++){
    const f=food[bag[i]],slot=rect(dynamic,'BagSlot',left+i*gap,art?-416:-365,art?slotSize:gap-7,slotSize,f?f.color:palette.white,10);if(art){breakfastSurface(slot,'ui/bag_slot');if(f)breakfastImage(slot,'BagFood','ingredients/'+bag[i],0,0,slotSize-12,slotSize-12);else{const old=slot.getChildByName('BagFood');if(old)old.active=false;}}else label(slot,f?f.name:String(i+1),0,0,gap-10,55,f?17:20,f?palette.ink:'#B4AB98');
   }
-  propButtons(dynamic,-475);
+  propButtons(dynamic,-480);
   if(!chefMoving){const [x,y]=xy(state.pos);chef.setPosition(x,y);projectScale(chef,state.pos);}rendering=false;cache.end();
  }
  function deviceBadge(parent:Node,type:string,x:number,y:number,width:number,height:number):void{
@@ -241,7 +257,7 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
   void animate().catch(showPresentationError);
  }
  function showPresentationError(error:unknown):void{if(dead)return;sound.reset();busy=false;ui.popup('演出未完成',String(error));}
- function recordWin():void{if(winRecorded||session.gm||session.state.status!=='won')return;try{progress.complete(l.id,session.state.steps,session.assisted,campaignResultRevision(l));winRecorded=true;}catch(e){ui.notify('通关有效，但进度保存失败：'+String(e));}}
+ function recordWin():void{if(winRecorded||session.gm||session.state.status!=='won')return;try{progress.complete(l.id,session.state.steps,session.assisted,campaignResultRevision(l));practiceReceipt=settleRiverGame('cook',String(l.id));winRecorded=true;}catch(e){ui.notify('通关有效，但进度保存失败：'+String(e));}}
  function recordFailure(status:State['status']):void{if(failureRecorded||session.gm||(status!=='full'&&status!=='steps'))return;try{progress.recordFailure(l.id,campaignResultRevision(l));failureRecorded=true;}catch(e){ui.notify('失败援助计数未保存：'+String(e));}}
  function finish(count:number):void{
   if(dead)return;busy=false;pose(state.status==='won'?'win':state.status==='playing'?'idle':'fail');if(count&&state.status==='playing')ui.notify(`制作并交付 ${count}份，腾出背包空间！`);
@@ -309,7 +325,7 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
    if(id.startsWith('ingredient:')){const type=id.slice(11),i=state.remaining.find(i=>l.items[i].type===type);if(i!==undefined){const p=xy([l.items[i].x,l.items[i].y]);return {x:p[0],y:p[1]-38,width:cell*.65,height:cell*.65};}}
    if(id.startsWith('station:')){const d=l.devices.find(d=>d.type===id.slice(8));if(d){const p=xy(d.stations[0]);return {x:p[0],y:p[1]-38,width:cell-8,height:cell-8};}}
    if(id==='board')return {x:0,y:-38,width:bw+12,height:bh+12};
-   if(id==='orders'){if(art&&state.active.length===1){const slot=Math.max(0,guestSlots.findIndex(ci=>ci!==undefined));return {x:[-203,3,205][slot],y:orderBox.y,width:orderBox.width,height:orderBox.height};}return {x:0,y:340,width:660,height:160};}if(id==='bag')return {x:0,y:art?-416:-365,width:630,height:75};if(id==='steps')return {x:art?278:-175,y:art?568:444,width:art?148:300,height:art?86:42};if(id==='queue')return {x:0,y:art?263:241,width:130,height:44};
+   if(id==='orders'){if(art&&state.active.length===1){const slot=Math.max(0,guestSlots.findIndex(ci=>ci!==undefined));return {x:[-203,3,205][slot],y:orderBox.y,width:orderBox.width,height:orderBox.height};}return {x:0,y:340,width:660,height:160};}if(id==='bag')return {x:0,y:art?-416:-365,width:630,height:75};if(id==='steps')return {x:art?256:-175,y:art?562:444,width:art?172:300,height:art?90:42};if(id==='queue')return {x:0,y:art?279:241,width:90,height:45};
    let node:Node|null=null;if(id.startsWith('mechanic:'))node=mechanics.target(id.slice(9));else if(id==='prop:undo')node=dynamic.getChildByName('Action-撤回一步 ·试用');else if(id==='prop:overtime')node=dynamic.getChildByName('Action-加班 +3步 ·试用');else if(id==='recipes')node=n.getChildByName(art?'Action-菜单':'Action-菜谱');
    else if(id.startsWith('action:')){const arrows:Record<string,string>={right:'→',left:'←',up:'↑',down:'↓'};node=n.getChildByName('Action-'+arrows[id.slice(7)]);}
    else if(id.startsWith('device:'))node=board.getChildByName('Device-'+id.slice(7));
@@ -320,7 +336,19 @@ function makeGame(l:Level,retry:()=>void,next:()=>void,select:()=>void,ui:UIServ
   },completed:id=>{if(!session.gm)try{progress.markGuide(id);}catch(e){ui.notify('引导进度未保存：'+String(e));}}});
  }
 
- const start={x:0,y:0};const touchStart=(e:EventTouch)=>{const p=e.getUILocation();if(art){const local=board.getComponent(UITransform)!.convertToNodeSpaceAR(new Vec3(p.x,p.y,0));if(!unprojectBoardPoint(local.x,local.y,l.width,l.height)){start.x=NaN;start.y=NaN;return;}}start.x=p.x;start.y=p.y;};const touchEnd=(e:EventTouch)=>{if(!Number.isFinite(start.x))return;const p=e.getUILocation(),dx=p.x-start.x,dy=p.y-start.y;if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;const direction:Direction=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'up':'down';hideFailureCue();if(tutorial?.active){tutorial.swipe(direction);return;}run(direction);};
+ const start={x:0,y:0};
+ const touchStart=(e:EventTouch)=>{
+  const p=touchLocal(board,e);
+  if(art&&!unprojectBoardPoint(p.x,p.y,l.width,l.height)){start.x=NaN;return;}
+  start.x=p.x;start.y=p.y;
+ };
+ const touchEnd=(e:EventTouch)=>{
+  if(!Number.isFinite(start.x))return;
+  const p=touchLocal(board,e),dx=p.x-start.x,dy=p.y-start.y;
+  if(Math.max(Math.abs(dx),Math.abs(dy))<25)return;
+  const direction:Direction=Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'up':'down';
+  hideFailureCue();if(tutorial?.active){tutorial.swipe(direction);return;}run(direction);
+ };
  board.on(Node.EventType.TOUCH_START,touchStart);board.on(Node.EventType.TOUCH_END,touchEnd);
  const keyboard=(e:EventKeyboard)=>{if(ui.overlays.children.some(child=>child.name==='Popup'))return;const map:Partial<Record<KeyCode,Direction>>={[KeyCode.ARROW_UP]:'up',[KeyCode.ARROW_DOWN]:'down',[KeyCode.ARROW_LEFT]:'left',[KeyCode.ARROW_RIGHT]:'right'};const d=map[e.keyCode];if(d){hideFailureCue();if(tutorial?.active){tutorial.swipe(d);return;}run(d);}};input.on(Input.EventType.KEY_DOWN,keyboard);
  actors?.ensureSunlightLayer();render();pose('idle');if(actors)for(let slot=0;slot<3;slot++){const ci=guestSlots[slot],bubble=dynamic.getChildByName('OrderBubble-'+slot);if(ci!==undefined&&bubble)void lifecycle.arrive(slot,ci,()=>actors.appear(slot,ci,bubble)).catch(showPresentationError);}sound.play('start');if(endBanner){void endBanner.play('开工啦！',true,()=>!dead,'完成 '+l.customers.length+' 位客人的订单').then(ok=>{if(ok&&!dead){startTutorial();flushReadiness();}});}else guideStartTimer=setTimeout(()=>{if(!dead)startTutorial();},200);return {node:n,dispose:()=>{hideFailureCue();customerCounter.dispose();clearInterval(jellyTimer);stopJelly();sound.dispose();offGM();dead=true;presentationEpoch++;lifecycle.reset();endBanner?.dispose();bagFull?.dispose();cooking?.dispose();mechanics.dispose();actors?.dispose();for(const saved of borrowed){if(saved.node.parent!==n)continue;saved.node.setParent(saved.parent);saved.node.setSiblingIndex(saved.index);saved.node.setPosition(saved.position);saved.node.setScale(saved.scale);saved.node.active=false;}tutorial?.stop();if(guideStartTimer)clearTimeout(guideStartTimer);if(guideMoveResolve){guideMoveResolve(false);guideMoveResolve=null;}stopAuto();session.exit();if(typeof window!=='undefined')window.removeEventListener('pagehide',exitOnUnload);input.off(Input.EventType.KEY_DOWN,keyboard);board.off(Node.EventType.TOUCH_START,touchStart);board.off(Node.EventType.TOUCH_END,touchEnd);Tween.stopAllByTarget(chef);Tween.stopAllByTarget(chefBody);for(const child of effects.children)Tween.stopAllByTarget(child);}};

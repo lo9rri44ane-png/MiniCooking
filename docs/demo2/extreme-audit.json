@@ -78,7 +78,7 @@
       "path": [],
       "visited": 104,
       "expanded": 104,
-      "elapsedMs": 455
+      "elapsedMs": 814
     },
     "optimal": false,
     "levelSha256": "b798bc6f0007a5dc722ea854acce96285fd29ad30dde3bc869b6fcb0e0821f4b"
@@ -106,7 +106,7 @@
       "path": [],
       "visited": 1,
       "expanded": 1,
-      "elapsedMs": 2
+      "elapsedMs": 6
     },
     "optimal": false,
     "levelSha256": "0bfe60ab2158ad5069d732cfefbd5f1b449e24281cbc97b6015036aad8d71ebd"
@@ -148,7 +148,7 @@
     ],
     "foods": 9,
     "orders": 3,
-    "customerSlots": 3,
+    "customerSlots": 1,
     "occupied": 20,
     "occupancy": 1,
     "allInitialMovesAreFoodStorage": true,
@@ -162,10 +162,10 @@
       "path": [],
       "visited": 5,
       "expanded": 5,
-      "elapsedMs": 18
+      "elapsedMs": 34
     },
     "optimal": false,
-    "levelSha256": "d0c8694c0742470be1e930f75a6f2052a33d9d03b39b40cab1b2635ae02a40c7"
+    "levelSha256": "1701de66a9e42b0559b2e481a76036db2ffcba09a3d8aa0641d2ea3e60112b5c"
   },
   {
     "id": 18,
@@ -186,7 +186,12 @@
     "loadedMoves": 9,
     "peakCarriedFoods": 13,
     "noTemporaryFirstDelivery": {
-      "status": "not-run"
+      "status": "budget",
+      "visited": 2412,
+      "expanded": 251,
+      "elapsedMs": 15028,
+      "path": [],
+      "lowerBoundMoves": 3
     },
     "optimal": false,
     "levelSha256": "0c7b9ab552fea63101d1540df4c66a2140ca82ba5e1cfcb6aa140d14c2e4a5d9"
@@ -210,7 +215,12 @@
     "loadedMoves": 9,
     "peakCarriedFoods": 11,
     "noTemporaryFirstDelivery": {
-      "status": "not-run"
+      "status": "budget",
+      "visited": 127,
+      "expanded": 8,
+      "elapsedMs": 18992,
+      "path": [],
+      "lowerBoundMoves": 1
     },
     "optimal": false,
     "levelSha256": "01a5a434b6eceef7d6e44963107dcc502fb8a1f7f7ef93614bae81dca7115bc0"

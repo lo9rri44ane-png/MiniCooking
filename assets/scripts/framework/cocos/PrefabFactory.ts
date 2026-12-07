@@ -7,13 +7,29 @@ import type {AssetLease} from '../core/AssetCache';
 export const PREFAB_IDS=['Demo2SelectPage','Demo2PlayPage','Demo2Board','Demo2Block','Demo2Food','Demo2Exit','Demo2OrderIcon','Demo2Washer','MechanismTile','CustomerActor','OrderBubble','CartoonSmoke','SunlightOverlay','Board','HUD','Effects','TutorialOverlay','EnergyWidget','HomePage','RestaurantsPage','LevelSelectPage','KitchenPage','DiagnosticsPage','PrimaryButton','FrameworkButton','PrintBackground','CustomerOrderCard','IngredientTile','RequiredDevice','DeviceTile','BoardCell','Wall','Station','BagSlot','Chef','ChefBody','RestaurantCard','LevelCard','GuideFocus','GuideTarget','RecipeCard','IngredientChip','Container','Panel','TextLabel','Toast','Popup','ChoicePanel','WinResult','FailResult','PausePanel'] as const;
 export type PrefabId=typeof PREFAB_IDS[number];
 const templates=new Map<string,Prefab>(),claimed=new WeakSet<Node>(),owners=new WeakMap<Node,PrefabId>();let leases:AssetLease<Prefab>[]=[];
-export async function loadUIPrefabs(assets:CocosAssets,onProgress?:(done:number,total:number)=>void,phase:'all'|'shared'|'demo2'='all'):Promise<void>{
- const acquired:AssetLease<Prefab>[]=[];
- const ids=PREFAB_IDS.filter(id=>!templates.has(id)&&(phase==='all'||id.startsWith('Demo2')===(phase==='demo2')));
- try{for(const id of ids){const lease=await assets.retain(prefabAssetPath(id),Prefab);acquired.push(lease);templates.set(id,lease.asset);onProgress?.(acquired.length,ids.length);}leases.push(...acquired);}
- catch(error){acquired.forEach(l=>l.release());for(const id of ids)templates.delete(id);throw error;}
+export const HOME_PREFABS:readonly PrefabId[]=['Container','Panel','TextLabel','PrimaryButton','FrameworkButton','Popup','PrintBackground'];
+const loading=new Map<PrefabId,Promise<void>>();
+let generation=0;
+export async function loadUIPrefabs(assets:CocosAssets,onProgress?:(done:number,total:number)=>void,phase:'all'|'shared'|'demo2'|readonly PrefabId[]='all'):Promise<void>{
+ const ids=typeof phase==='string'?PREFAB_IDS.filter(id=>phase==='all'||id.startsWith('Demo2')===(phase==='demo2')):phase;
+ const current=generation;
+ for(const [index,id] of ids.entries()){
+  if(current!==generation)return;
+  if(!templates.has(id)){
+   let pending=loading.get(id);
+   if(!pending){
+    pending=assets.retain(prefabAssetPath(id),Prefab).then(lease=>{
+     if(current!==generation){lease.release();return;}
+     leases.push(lease);templates.set(id,lease.asset);
+    }).finally(()=>{if(current===generation)loading.delete(id);});
+    loading.set(id,pending);
+   }
+   await pending;
+  }
+  onProgress?.(index+1,ids.length);
+ }
 }
-export function releaseUIPrefabs():void{templates.clear();leases.forEach(l=>l.release());leases=[];}
+export function releaseUIPrefabs():void{generation++;loading.clear();templates.clear();leases.forEach(l=>l.release());leases=[];}
 export function prefabRole(name:string):PrefabId{
  const pages:Record<string,PrefabId>={KitchenHome:'HomePage',Restaurants:'RestaurantsPage',CampaignSelect:'LevelSelectPage',KitchenGame:'KitchenPage'};
  if(pages[name])return pages[name];if(PREFAB_IDS.includes(name as PrefabId))return name as PrefabId;

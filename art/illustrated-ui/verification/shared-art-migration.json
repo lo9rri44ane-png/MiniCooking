@@ -1,0 +1,227 @@
+{
+  "retired": [
+    {
+      "from": "ui/menu/banner",
+      "to": "ui/shared/header",
+      "oldId": "1fed84fb-33d1-4511-bdb9-caef728ba552",
+      "id": "67dec0f6-ccea-40a0-bd82-e91284dd8da9",
+      "bytes": 151810,
+      "sha256": "41af10b4d84aa2f4a167b5d493480b0dee2c070143585ade9e29f6b2d40d00c9"
+    },
+    {
+      "from": "ui/battle/end_banner",
+      "to": "ui/shared/header",
+      "oldId": "5a572d59-9f9d-4ca3-8a80-315db0f5089c",
+      "id": "67dec0f6-ccea-40a0-bd82-e91284dd8da9",
+      "bytes": 151810,
+      "sha256": "41af10b4d84aa2f4a167b5d493480b0dee2c070143585ade9e29f6b2d40d00c9"
+    },
+    {
+      "from": "ui/battle/heading",
+      "to": "ui/shared/header",
+      "oldId": "c3f49be4-1471-4550-a7d0-4437b7fe14fd",
+      "id": "67dec0f6-ccea-40a0-bd82-e91284dd8da9",
+      "bytes": 151810,
+      "sha256": "41af10b4d84aa2f4a167b5d493480b0dee2c070143585ade9e29f6b2d40d00c9"
+    },
+    {
+      "from": "select/section",
+      "to": "ui/shared/header",
+      "oldId": "88070a52-013a-4db2-a48f-5cd56db27e07",
+      "id": "67dec0f6-ccea-40a0-bd82-e91284dd8da9",
+      "bytes": 151810,
+      "sha256": "41af10b4d84aa2f4a167b5d493480b0dee2c070143585ade9e29f6b2d40d00c9"
+    },
+    {
+      "from": "ui/shared/prop-base",
+      "to": "round-hud/secondary",
+      "oldId": "4a67fb3a-dc8f-46d4-8142-074b7dc4bf0d",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "ui/menu/button_neutral",
+      "to": "round-hud/secondary",
+      "oldId": "361fbbbd-52ac-418f-9816-c8ef8564f65a",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "ui/menu/compact_neutral",
+      "to": "round-hud/secondary",
+      "oldId": "dbffd15c-46ae-442d-a078-68b30323a21e",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "ui/menu/energy",
+      "to": "round-hud/secondary",
+      "oldId": "cd3caeae-1818-43fd-850d-243ca0093cf8",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "ui/battle/cancel_button",
+      "to": "round-hud/secondary",
+      "oldId": "386c055e-d47d-4a58-8292-fc25383f2949",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "ui/battle/select_button",
+      "to": "round-hud/secondary",
+      "oldId": "a17db3d4-7f3f-4663-9ce2-57ff113af55c",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "illustrated/secondary",
+      "to": "round-hud/secondary",
+      "oldId": "ec782627-3da9-455f-9fad-d30a1b1cc021",
+      "id": "531937a2-02fa-467a-b65b-94043f7f2610",
+      "bytes": 101813,
+      "sha256": "7c479a77e0fb11a7f076f6eaabfaf080629c5785c5b1d50bf13a23ab837b8ed1"
+    },
+    {
+      "from": "ui/menu/button_primary",
+      "to": "illustrated/compact",
+      "oldId": "95c1f9b6-29e1-4d71-b856-c571f35484a1",
+      "id": "e5b42ac1-6c19-4d26-b866-05ba83b45210",
+      "bytes": 94956,
+      "sha256": "aa76ce4e0b8460f888005c48e51dc2d7ea04352267ade44f0451e45e07212eb1"
+    },
+    {
+      "from": "ui/menu/compact_primary",
+      "to": "illustrated/compact",
+      "oldId": "9b8d8f0c-06ed-48a4-b81e-c1b8fe00dfb9",
+      "id": "e5b42ac1-6c19-4d26-b866-05ba83b45210",
+      "bytes": 94956,
+      "sha256": "aa76ce4e0b8460f888005c48e51dc2d7ea04352267ade44f0451e45e07212eb1"
+    },
+    {
+      "from": "ui/menu/button_secondary",
+      "to": "round-hud/primary",
+      "oldId": "17045308-7abd-4894-9c55-9b15c80993e9",
+      "id": "d6f20a51-098a-465f-baa9-1b6c5c928643",
+      "bytes": 95794,
+      "sha256": "6a06c082baa304c57f995eb3132f6da14a1bd44ce4241b9760d5c1a978ac37b7"
+    },
+    {
+      "from": "ui/menu/compact_secondary",
+      "to": "round-hud/primary",
+      "oldId": "4138cdd0-88bc-46eb-8260-68cdaf65e468",
+      "id": "d6f20a51-098a-465f-baa9-1b6c5c928643",
+      "bytes": 95794,
+      "sha256": "6a06c082baa304c57f995eb3132f6da14a1bd44ce4241b9760d5c1a978ac37b7"
+    },
+    {
+      "from": "ui/battle/confirm_button",
+      "to": "round-hud/primary",
+      "oldId": "e4d10035-20c6-47a5-98ad-af81d86a4195",
+      "id": "d6f20a51-098a-465f-baa9-1b6c5c928643",
+      "bytes": 95794,
+      "sha256": "6a06c082baa304c57f995eb3132f6da14a1bd44ce4241b9760d5c1a978ac37b7"
+    },
+    {
+      "from": "ui/battle/continue_button",
+      "to": "round-hud/primary",
+      "oldId": "73113bf6-8b6f-40c8-81e4-5fc0508f39c1",
+      "id": "d6f20a51-098a-465f-baa9-1b6c5c928643",
+      "bytes": 95794,
+      "sha256": "6a06c082baa304c57f995eb3132f6da14a1bd44ce4241b9760d5c1a978ac37b7"
+    },
+    {
+      "from": "ui/battle/retry_button",
+      "to": "round-hud/primary",
+      "oldId": "b13bf3ed-b519-4049-8c88-5fec4a9b494b",
+      "id": "d6f20a51-098a-465f-baa9-1b6c5c928643",
+      "bytes": 95794,
+      "sha256": "6a06c082baa304c57f995eb3132f6da14a1bd44ce4241b9760d5c1a978ac37b7"
+    },
+    {
+      "from": "illustrated/primary",
+      "to": "round-hud/primary",
+      "oldId": "b32c3067-1dd0-407f-91e4-ed9cae82eec9",
+      "id": "d6f20a51-098a-465f-baa9-1b6c5c928643",
+      "bytes": 95794,
+      "sha256": "6a06c082baa304c57f995eb3132f6da14a1bd44ce4241b9760d5c1a978ac37b7"
+    },
+    {
+      "from": "ui/menu/card",
+      "to": "round-hud/sheet",
+      "oldId": "e97f5b26-f10c-433a-91b5-e3730c693771",
+      "id": "ba3517b9-9121-4ef8-a9c7-4162f5e61565",
+      "bytes": 436206,
+      "sha256": "eed1b45e8b3cb1a12338a7ea783a7d6f301c155ac0945df4cd54ee4cb01a9085"
+    },
+    {
+      "from": "ui/menu/panel",
+      "to": "round-hud/sheet",
+      "oldId": "7243e825-7ad2-44bd-b2cd-a1b6c4621a1a",
+      "id": "ba3517b9-9121-4ef8-a9c7-4162f5e61565",
+      "bytes": 436206,
+      "sha256": "eed1b45e8b3cb1a12338a7ea783a7d6f301c155ac0945df4cd54ee4cb01a9085"
+    },
+    {
+      "from": "ui/battle/dialog_panel",
+      "to": "round-hud/sheet",
+      "oldId": "7697def9-2d9a-44b6-b7da-c27028e03428",
+      "id": "ba3517b9-9121-4ef8-a9c7-4162f5e61565",
+      "bytes": 436206,
+      "sha256": "eed1b45e8b3cb1a12338a7ea783a7d6f301c155ac0945df4cd54ee4cb01a9085"
+    },
+    {
+      "from": "select/settings-sheet",
+      "to": "round-hud/sheet",
+      "oldId": "8f6481b4-088c-4d6c-abe4-4aa3615054fa",
+      "id": "ba3517b9-9121-4ef8-a9c7-4162f5e61565",
+      "bytes": 436206,
+      "sha256": "eed1b45e8b3cb1a12338a7ea783a7d6f301c155ac0945df4cd54ee4cb01a9085"
+    },
+    {
+      "from": "ui/battle/close_button",
+      "to": "round-hud/close",
+      "oldId": "c3906320-1d2a-47cd-a8e2-b2260057074c",
+      "id": "cdcafecb-322f-4886-8007-b55936112b2f",
+      "bytes": 59137,
+      "sha256": "48ba5bf6b5f764679a3b4555bc5be023e02e0e45062aba0ad79cd27cb55d0550"
+    },
+    {
+      "from": "ui/battle/order_check",
+      "to": "select/check",
+      "oldId": "147256ee-e369-4904-a6ba-2db0ba83f7a8",
+      "id": "8ea5729d-3d07-4fe0-a50f-7d51f48cadd7",
+      "bytes": 32874,
+      "sha256": "d468a5a60ccf64229bb386ebedd6c10b89c334ebedd0b57f879130964e7138b8"
+    },
+    {
+      "from": "ui/battle/pause_button",
+      "to": "round-hud/pause",
+      "oldId": "79a71423-5a49-45bc-8ed3-68e992831fa3",
+      "id": "58fad58c-b753-4716-a5bb-4183471abb7c",
+      "bytes": 55541,
+      "sha256": "b4508dbc94822492dbae3b92867c4138232eca035a50bc14a4e15e77ff713dc9"
+    },
+    {
+      "from": "illustrated/arrow",
+      "to": "select/select-back",
+      "oldId": "7d7a05e2-b1f5-4d71-a131-530a17c14370",
+      "id": "c5d30f13-ebc3-49d5-956c-9fc67261a639",
+      "bytes": 38311,
+      "sha256": "6d0e9c26be489cf8213c3c293827ed6f72242298c9959495a414c81872564704"
+    }
+  ],
+  "rebound": {
+    "assets/resources/prefabs/ui/dialogs/ChoicePanel.prefab": 1,
+    "assets/resources/prefabs/ui/dialogs/FailResult.prefab": 1,
+    "assets/resources/prefabs/ui/dialogs/PausePanel.prefab": 1,
+    "assets/resources/prefabs/ui/dialogs/WinResult.prefab": 1,
+    "assets/resources/prefabs/ui/hud/EnergyWidget.prefab": 1
+  }
+}

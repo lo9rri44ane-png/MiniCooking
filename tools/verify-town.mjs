@@ -47,6 +47,9 @@ try {
  const before=(await state()).peanuts,item=Object.keys((await state()).week.bag).find(k=>k.includes('河鲜')||k.includes('锦鲤'));
  await click('TownSign-market');await find('MarketGrade');await p.screenshot({path:out+'/market.png',clip});
  if(item.startsWith('★'))await click('MarketGrade');
- await click(item.includes('河鲜')?'Sell-3':'Sell-4');await click('ReceiptDone');assert.equal((await state()).peanuts,before+(item.includes('河鲜')?4:16)*(item.startsWith('★')?5:1));await click('LeavePlace'); await click('OutingReturn');await find('HomeClock');
+ await click(item.includes('河鲜')?'Sell-3':'Sell-4');await click('ReceiptDone');assert.equal((await state()).peanuts,before+(item.includes('河鲜')?4:16)*(item.startsWith('★')?5:1));await p.evaluate(()=>{const k='minicooking.merge.v1',s=JSON.parse(localStorage.getItem(k));s.week.bag['菜园青菜']=2;localStorage.setItem(k,JSON.stringify(s));});
+ await click('LeavePlace');await click('TownSign-market');await click('StartStall');await click('Offer-菜园青菜');await click('Pack-菜园青菜');await click('Pack-菜园青菜');await click('ServeOrder');await click('ReceiptDone');
+ assert.equal((await state()).week.stall.tip,2);
+ await click('LeavePlace'); await click('OutingReturn');await find('HomeClock');
  console.log('外出地图及三处玩法验收通过');
 }finally{await browser.close();}

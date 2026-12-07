@@ -1,4 +1,4 @@
-import {Label, LabelOutline, Color, Mask, Node, Sprite, Tween, tween, UIOpacity, Vec3} from 'cc';
+import {LabelOutline, Color, Mask, Node, Sprite, Tween, tween, UIOpacity, UITransform, Vec3} from 'cc';
 import {uiNode} from '../../framework/cocos/UIService';
 import {label} from '../kitchen/KitchenUI';
 import {CROPS,Harvest} from './Harvest';
@@ -10,9 +10,20 @@ export const rackY=-447;
 export const mouthX=(slot:number)=>positions[slot];
 
 export function stencil(parent:Node,name:string,frame:import('cc').SpriteFrame,x:number,y:number,w:number,h:number){
-    const n=uiNode(parent,name,x,y,w,h),mask=n.addComponent(Mask);mask.type=Mask.Type.SPRITE_STENCIL;
+    const size=frame.originalSize,fit=Math.min(w/size.width,h/size.height);
+    const n=uiNode(parent,name,x,y,size.width*fit,size.height*fit),mask=n.addComponent(Mask);mask.type=Mask.Type.SPRITE_STENCIL;
     const sprite=n.getComponent(Sprite)!;sprite.sizeMode=Sprite.SizeMode.CUSTOM;sprite.trim=false;sprite.spriteFrame=frame;
+    n.getComponent(UITransform)!.setContentSize(size.width*fit,size.height*fit);
     mask.alphaThreshold=.45;return n;
+}
+
+/** Glass and stencil share a full source canvas. The belt's travel range is -304…304 in the tray's local space. */
+export function makeTrough(parent:Node,pic:Picture,frame:import('cc').SpriteFrame,y:number){
+    const width=696,height=width*frame.originalSize.height/frame.originalSize.width;
+    const cavity=stencil(parent,'TroughSilhouetteMask',frame,0,y,width,height);
+    const bin=uiNode(cavity,'LooseIngredients',0,0,width,height);
+    pic(parent,'tube-front',0,y,width,height);
+    return bin;
 }
 export function makeRack(page:Node,pic:Picture,game:Harvest,flash:(x:number,y:number)=>void,jarMask?:import('cc').SpriteFrame,onSeal?:()=>void,layout?:{centerY:number;waitingY:number;scale:number}){
     const modern=!!jarMask, xs=modern?[-230,-3,228]:positions, centerY=layout?.centerY??(modern?-372:rackY);

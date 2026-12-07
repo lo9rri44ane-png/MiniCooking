@@ -1,5 +1,5 @@
 /** Pure presentation geometry, measured in the 720×1280 logical canvas. */
-export const ORDER_BUBBLE_LAYOUT={width:212,height:142,y:358,dishX:46,dishY:30,dishWidth:80,dishHeight:66,ingredientY:-28};
+export const ORDER_BUBBLE_LAYOUT={width:212,height:142,y:360,dishX:48,dishY:25,dishWidth:68,dishHeight:44,ingredientY:-24};
 export function bagLayout(totalSlots:number):{gap:number;size:number;centers:number[]}{
  if(!Number.isInteger(totalSlots)||totalSlots<1)throw Error('Invalid bag slot count');
  const gap=Math.min(72,560/totalSlots),size=Math.min(gap-8,64);

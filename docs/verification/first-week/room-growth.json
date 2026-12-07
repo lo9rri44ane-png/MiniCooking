@@ -1,0 +1,30 @@
+{
+  "creator": "3.8.8",
+  "freshChoice": 0,
+  "legacyChoices": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "defaultMemory": 7,
+  "pinSurvivedReload": 2,
+  "resetToLatest": 7,
+  "guest": "砚舟",
+  "restoredGuest": {
+    "day": 7,
+    "npc": 2,
+    "shared": false
+  },
+  "friendship": {
+    "before": 3,
+    "after": 5
+  },
+  "gift": "河鲜",
+  "quantity": 1,
+  "repeatedGift": false,
+  "errors": []
+}

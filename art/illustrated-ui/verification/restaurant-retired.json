@@ -1,0 +1,51 @@
+{
+  "archive": "art/illustrated-ui/source/restaurant-components/previous.zip",
+  "serializedFilesScanned": 61,
+  "records": [
+    {
+      "key": "round-hud/late",
+      "replacement": "round-hud/steps",
+      "uuid": "a17db4ec-c0f7-458e-8b52-34948f2733b6",
+      "bytes": 206387,
+      "sha256": "6b32cea4a24c222baf528365332245f230d9f8165cad7af8efe5ebffb16832fb",
+      "metaSha256": "2d98910e2986073f219e4c0f91ee1552d41efcdfba4cd34e0a4ea9d99186b89f",
+      "serializedReferences": []
+    },
+    {
+      "key": "ui/battle/work_track",
+      "replacement": "illustrated/loading-track",
+      "uuid": "6727261f-5d0c-4e83-92ff-bafe24ff797b",
+      "bytes": 386966,
+      "sha256": "ea47e6074e109b392fd4a892a94a73dcd494b51e644326edc0fb1429a55a5cdc",
+      "metaSha256": "3663d62272df0aa1dfe960295b4c145602f1c9a0dde419174998d04a320f61b9",
+      "serializedReferences": []
+    },
+    {
+      "key": "ui/battle/work_fill",
+      "replacement": "illustrated/loading-fill",
+      "uuid": "9d8c1d1f-af81-4406-ae8f-12fd410b3e23",
+      "bytes": 231122,
+      "sha256": "0b6583a1be2b2de55449ac03614f0425cc2bc32cb78f34594856568fa71c56d0",
+      "metaSha256": "f076f9d593aac9e4758d373927d55d03dc2383a5d72b261ca9e19cc3dc941348",
+      "serializedReferences": []
+    },
+    {
+      "key": "restaurant/undo",
+      "replacement": "select/select-back",
+      "uuid": "a3f90fc2-ddde-4bd3-829e-40d302862e7e",
+      "bytes": 25317,
+      "sha256": "0a6644d9f7cd9266c9cc4041021fbfd10604a6488ed8e228183d937274cba6f4",
+      "metaSha256": "e311b487149512a3a8d8b5a31cc3c4eca48e4aaf187897176c6f43c223502592",
+      "serializedReferences": []
+    },
+    {
+      "key": "restaurant/plus-three",
+      "replacement": "ui/shared/settings-paw + live numeral",
+      "uuid": "3f9f9306-a3e7-4722-8637-d329d2107f93",
+      "bytes": 24936,
+      "sha256": "d040f9e33a26c39cc3b569b2f41382af7c71fe14a973a6f280943ce9b2b3818d",
+      "metaSha256": "879d7be81fbfdbe58c11e3b8ca4ad1d1e5123025d0adea208e5cee92e498baaa",
+      "serializedReferences": []
+    }
+  ]
+}

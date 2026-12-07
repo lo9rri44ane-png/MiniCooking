@@ -1,5 +1,8 @@
 import {prepareJigsawOpening} from './JigsawOpening';
+import {touchLocal,coverScreen,coverShade} from '../../framework/cocos/ScreenBackdrop';
+import {illustratedButton,illustratedNav} from '../../framework/cocos/IllustratedControls';
 import {registerCollectionRound,settleCollectionRound} from '../kitchen/SharedEnergy';
+import {riverClears,settleRiverGame} from '../kitchen/RiverGameLink';
 import {levelSelection,selectFrames,plate} from '../kitchen/LevelSelection';
 import {BlockInputEvents,Button,Color,EventTouch,Graphics,Mask,Node,resources,Sprite,SpriteFrame,tween,Tween,UIOpacity,UITransform,Vec3} from 'cc';
 import {UIService,uiNode} from '../../framework/cocos/UIService';
@@ -8,18 +11,16 @@ import {KitchenSound} from '../kitchen/KitchenSound';
 import {slide,first,levels,familyOf,pieceIndex,linked,settle,State} from './JigsawRules';
 
 const step=84,left=-294,top=300;
-const classics=['hamster','parrot'];
 const titles:Record<string,string>={hamster:'草莓仓鼠',parrot:'鹦鹉',rabbit:'兔子',fox:'狐狸',bear:'小熊',cat:'小猫',turtle:'小龟',otter:'水獭'};
-// Flat colours sampled from the exported puzzle tiles, keyed by subject rather than shelf slot.
+// The sprite exporter uses these same pigments when compositing the 44 puzzle faces.
 const tileColour:Record<string,string>={
- hamster:'#90CF34',parrot:'#ED9825',rabbit:'#C24C83',fox:'#45A9A6',
- bear:'#E1AB4E',cat:'#947ACC',turtle:'#469EBC',otter:'#E39464'
+ hamster:'#ACC49B',parrot:'#E1A07F',rabbit:'#D9A6AB',fox:'#86B5A5',
+ bear:'#D4B569',cat:'#BDABC0',turtle:'#8FB8BD',otter:'#D8BC97'
 };
 const pos=(c:number)=>new Vec3(left+c%8*step,top-Math.floor(c/8)*step);
 const tint=(hex:string)=>new Color().fromHEX(hex);
-const common=['background','back','counter','shelf','plinth','tile','undo','restart','wand','slide-glow'];
-const pictureKeys=(k:string,count:number)=>[k+'-guide',k+'-shadow',...Array.from({length:count},(_,i)=>k+'-q'+i),
- ...(classics.includes(k)?[k+'11']:[])];
+const common=['background','counter','shelf','plinth','tile','undo','restart','wand','slide-glow'];
+const pictureKeys=(k:string,count:number)=>[k+'-guide',k+'-shadow',...Array.from({length:count},(_,i)=>k+'-q'+i)];
 const mechanismArt={
  oneway:['rail-arrow','rail-star'],cookie:['rail-cookie','crumb-a','crumb-b','crumb-c'],
  gate:['rail-locked','rail-open-lock','rail-open-left','rail-open-right','rail-star']
@@ -33,9 +34,13 @@ export function registerJigsaw(ui:UIService){
  let selected=0,listPage=0;
  const perPage=12;
  function startLevel(index:number){selected=index;listPage=Math.floor(index/perPage);void ui.go('jigsaw-play');}
- ui.register('jigsaw-select',()=>levelSelection('JigsawSelect','jigsaw',levels.map((_,index)=>({
-  number:index+1,current:index===selected,run:()=>startLevel(index)
- })).slice(listPage*perPage,(listPage+1)*perPage),()=>void ui.go('demo-select'),{page:listPage,pages:Math.ceil(levels.length/perPage),changePage:i=>{listPage=i;void ui.go('jigsaw-select');}}));
+ ui.register('jigsaw-select',()=>{
+  const cleared=new Set(riverClears('trade'));
+  const tiles=levels.map((_,index)=>({number:index+1,current:index===selected,cleared:cleared.has('repair-'+(index+1)),run:()=>startLevel(index)}));
+  return levelSelection('JigsawSelect','jigsaw',tiles.slice(listPage*perPage,(listPage+1)*perPage),()=>void ui.go('town-market'),{
+   page:listPage,pages:Math.ceil(levels.length/perPage),changePage:i=>{listPage=i;void ui.go('jigsaw-select');}
+  });
+ });
  registerCollectionRound(ui,'jigsaw-play','jigsaw-select',async()=>{
   const level=selected,skin=await selectFrames(['header']);
   const {grid,puzzles,barriers}=levels[level],animals=puzzles.map(p=>p.key);
@@ -50,19 +55,22 @@ export function registerJigsaw(ui:UIService){
    const base=tint(tileColour[animals[f]]),end=lightness<0?0:255,amount=Math.abs(lightness);
    return new Color(Math.round(base.r+(end-base.r)*amount),Math.round(base.g+(end-base.g)*amount),Math.round(base.b+(end-base.b)*amount));
   }
-  function finalKey(f:number){return animals[f]+(classics.includes(animals[f])?'11':'-guide');}
+  function finalKey(f:number){return animals[f]+'-guide';}
   const frames=await Promise.all(keys.map(load)),art=new Map(keys.map((k,i)=>[k,frames[i]]));
   const page=root('JigsawPage'),sound=new KitchenSound();
   function pic(parent:Node,key:string,x:number,y:number,w:number,h=w,name=key){
-   const n=uiNode(parent,name,x,y,w,h),s=n.addComponent(Sprite);s.spriteFrame=art.get(key)!;s.sizeMode=Sprite.SizeMode.CUSTOM;s.trim=false;n.getComponent(UITransform)!.setContentSize(w,h);return n;
+   const frame=art.get(key)!,size=frame.originalSize,k=Math.min(w/size.width,h/size.height);
+   const n=uiNode(parent,name,x,y,w,h),s=n.getComponent(Sprite)??n.addComponent(Sprite);
+   s.type=Sprite.Type.SIMPLE;s.spriteFrame=frame;s.sizeMode=Sprite.SizeMode.CUSTOM;s.trim=false;n.getComponent(UITransform)!.setContentSize(size.width*k,size.height*k);return n;
   }
   function button(n:Node,run:()=>void){n.addComponent(Button);n.on(Button.EventType.CLICK,run);}
-  pic(page,'background',0,0,720,1280);
-  button(pic(page,'back',-292,570,87,76),()=>void ui.go('jigsaw-select'));
+  coverScreen(pic(page,'background',0,0,720,1280));
+  illustratedNav(page,'back','选关',-263,563,()=>void ui.go('jigsaw-select'));
   const stage=plate(page,'Stage',skin.get('header')!,0,574,216,57);
   label(stage,'第'+(level+1)+'关',0,0,176,47,33,'#56351F').isBold=true;
   pic(page,'counter',278,568,148,86);
-  const moves=label(page,String(levels[level].moves),278,552,112,42,33,'#192D69');moves.isBold=true;
+  label(page,'步数',260,583,54,26,19,'#674C36').isBold=true;
+  const moves=label(page,String(levels[level].moves),278,552,112,42,33,'#583B28');moves.isBold=true;
   pic(page,'shelf',0,450,686,110);
   const badges=animals.map((k,i)=>{
    pic(page,'plinth',stands[i],422,108,36);
@@ -73,7 +81,7 @@ export function registerJigsaw(ui:UIService){
   const playable:number[]=[];
   grid.forEach((row,y)=>Array.from(row).forEach((s,x)=>{if(s==='#')playable.push(y*8+x);}));
   // Draw one continuous outer lip. Every exposed bottom edge uses the same grid baseline.
-  for(const [pad,color] of [[6,'#3068B1'],[4,'#B0CDFF'],[2,'#6287E1']] as const){
+  for(const [pad,color] of [[6,'#715137'],[4,'#D9BB87'],[2,'#A7885C']] as const){
    outline.fillColor=tint(color);for(const c of playable){const p=pos(c);outline.roundRect(p.x-step/2-pad,p.y-step/2-pad,step+2*pad,step+2*pad,9);outline.fill();}
   }
   for(const c of playable){const p=pos(c);pic(board,'tile',p.x,p.y,step,step);}
@@ -89,7 +97,7 @@ export function registerJigsaw(ui:UIService){
     g.roundRect(ox-step/2+3,oy-step/2+4,step-6,step-8,10);g.fill();
    }
    const glass=uiNode(stencil,'GoalTint',0,0,w,h).addComponent(Graphics);
-   glass.fillColor=new Color(92,158,83,95);glass.rect(-w/2,-h/2,w,h);glass.fill();
+   glass.fillColor=new Color(123,151,102,85);glass.rect(-w/2,-h/2,w,h);glass.fill();
    const ghost=pic(stencil,animals[f]+'-guide',0,0,w-10,h*(1-10/w));const opacity=ghost.addComponent(UIOpacity);
    const border=uiNode(target,'GoalEdge',0,0,w,h).addComponent(Graphics);
    hints.push({target,border,opacity,w:w-6,h:h-6});
@@ -100,7 +108,7 @@ export function registerJigsaw(ui:UIService){
    for(const {target,border,opacity,w,h} of hints){
     if(!target.active)continue;
     opacity.opacity=Math.round(32+78*(1-Math.cos(clock.phase*2*Math.PI))/2);
-    border.clear();border.lineWidth=3;border.strokeColor=tint('#BBFF71');
+    border.clear();border.lineWidth=3;border.strokeColor=tint('#718456');
     const perimeter=2*(w+h),count=Math.round(perimeter/18),pitch=perimeter/count;
     function point(distance:number){
      const d=distance%perimeter;
@@ -130,7 +138,7 @@ export function registerJigsaw(ui:UIService){
    const row=uiNode(page,'MechanismLegend',x,-411,width,44);
    prop(row,symbols[b.kind],-width/2+32,0,52);
    const text=b.kind==='cookie'?'撞碎饼干后通行':b.kind==='oneway'?'沿箭头方向通行':'收齐'+titles[animals[b.family!]]+'开锁';
-   label(row,text,29,0,width-60,44,22,'#123B53').isBold=true;
+   label(row,text,29,0,width-60,44,22,'#51392C').isBold=true;
   });
   const markers=barriers.map((b,i)=>{
    const a=pos(b.from),z=pos(b.to);
@@ -193,8 +201,8 @@ export function registerJigsaw(ui:UIService){
    const relief=n.addComponent(Graphics),family=groupOf(ids[0]);
    for(const id of ids){
     const q=pos(s.cells[id]).subtract(base),a=step/2-1;
-    relief.fillColor=tint('#192847');relief.roundRect(q.x-a+1,q.y-a-4,2*a,2*a,9);relief.fill();
-    relief.fillColor=shade(family,-.43);relief.roundRect(q.x-a,q.y-a-1,2*a,2*a,9);relief.fill();
+    relief.fillColor=tint('#654C37');relief.roundRect(q.x-a+1,q.y-a-3,2*a,2*a,9);relief.fill();
+    relief.fillColor=shade(family,-.24);relief.roundRect(q.x-a,q.y-a-1,2*a,2*a,9);relief.fill();
    }
    const maskNode=uiNode(n,'FusedOutline',0,0,step,step),mask=maskNode.addComponent(Mask);mask.type=Mask.Type.GRAPHICS_STENCIL;
    maskNode.setPosition(0,4);
@@ -208,7 +216,7 @@ export function registerJigsaw(ui:UIService){
    }
    const bevel=uiNode(n,'EdgeLight',0,4,step,step).addComponent(Graphics);
    for(const id of ids){const q=pos(s.cells[id]).subtract(base),c=s.cells[id];
-    if(!ids.some(i=>s.cells[i]===c-8)){bevel.strokeColor=shade(family,.60);bevel.lineWidth=2.6;bevel.moveTo(q.x-32,q.y+39);bevel.lineTo(q.x+32,q.y+39);bevel.stroke();}
+    if(!ids.some(i=>s.cells[i]===c-8)){bevel.strokeColor=shade(family,.23);bevel.lineWidth=1.6;bevel.moveTo(q.x-32,q.y+39);bevel.lineTo(q.x+32,q.y+39);bevel.stroke();}
    }
    return n;
   }
@@ -272,7 +280,7 @@ export function registerJigsaw(ui:UIService){
    tween(strip).to(seconds,{position:new Vec3(xMax+slant+22,mid)},{easing:'sineInOut'}).call(()=>strip.destroy()).start();
   }
   function burst(at:Vec3,confetti:boolean){
-   const count=confetti?28:23,palette=['#FFC958','#FD779D','#72E1FF','#A793FF','#92F4BC'];
+   const count=confetti?28:23,palette=['#E7BC68','#D8947A','#A7BF9B','#B4BCCC','#F1D9A5'];
    for(let i=0;i<count;i++){
     const angle=(i+Math.random())*Math.PI*2/count,dx=Math.cos(angle),dy=Math.sin(angle);
     const radius=range(.73,.99)*step,size=range(2,5),life=confetti?range(.48,.96):range(.30,.66);
@@ -304,9 +312,10 @@ export function registerJigsaw(ui:UIService){
    if(busy)return;
    if(!state.won.every(Boolean)&&state.moves>0)return;
    busy=true;const win=state.won.every(Boolean);settleCollectionRound(page,win);sound.play(win?'win':'lose');
-   choicePanel(page,win?(animals.length===2?'两座奖杯收齐啦！':'拼图收齐啦！'):'步数用完啦',win?animals.map(k=>titles[k]).join('、')+'都已归位。':'可以撤回最后一步再试。',[
+   const practice=win?settleRiverGame('trade','repair-'+(level+1)):'';
+   choicePanel(page,win?'旧物修好啦！':'步数用完啦',win?[animals.map(k=>titles[k]).join('、')+'都已归位。',practice].filter(Boolean).join('\n'):'可以撤回最后一步再试。',[
     ...(win&&level+1<levels.length?[{title:'下一关',run:()=>startLevel(level+1)}]:[]),
-    ...(!win?[{title:'撤回一步',run:()=>{busy=false;undo();}}]:[]),{title:'再玩一次',run:()=>void ui.go('jigsaw-play')},{title:'选择玩法',run:()=>void ui.go('demo-select')}],false);
+    ...(!win?[{title:'撤回一步',run:()=>{busy=false;undo();}}]:[]),{title:'再玩一次',run:()=>void ui.go('jigsaw-play')},{title:'回到集市',run:()=>void ui.go('town-market')}],false);
   }
   function award(f:number,group:Node,done:()=>void){
    const {w,h,x,y}=shape(f),at=new Vec3(x,y);
@@ -356,8 +365,8 @@ export function registerJigsaw(ui:UIService){
   }
   function undo(){if(busy||presenting||travelling||presentations.length||drag||!history.length)return;clearBursts();state=history.pop()!;state.won.forEach((w,i)=>{displayed[i]=w;hints[i].target.active=!w;});sound.play('undo');redraw();}
   function tool(key:string,title:string,x:number,run:()=>void){
-   const n=pic(page,key,x,-515,110,114);
-   label(n,title,0,-30,100,30,22,'#FFFFFF').isBold=true;
+   const n=uiNode(page,'Tool-'+key,x,-515,120,115);
+   pic(n,key,0,12,77,76);label(n,title,0,-42,112,33,22,'#523B2A').isBold=true;
    button(n,run);
   }
   let picker:Node|null=null;
@@ -375,14 +384,17 @@ export function registerJigsaw(ui:UIService){
   function pickPuzzle(){
    if(busy||drag||picker||state.moves<=0||state.won.every(Boolean))return;
    picker=uiNode(page,'MagicSelection',0,0,720,1280);picker.addComponent(BlockInputEvents);
-   const shade=picker.addComponent(Graphics);shade.fillColor=new Color(6,17,40,206);shade.rect(-360,-640,720,1280);shade.fill();
-   label(picker,'选择一个拼图直接完成',0,440,620,72,38,'#FFF4BD').isBold=true;
+   const veil=picker.addComponent(Graphics);veil.fillColor=new Color(53,40,32,191);veil.rect(-360,-640,720,1280);veil.fill();
+   coverShade(picker);
+   const prompt=plate(picker,'MagicPrompt',skin.get('header')!,0,440,421,81);
+   const paper=prompt.getComponent(UITransform)!;
+   label(prompt,'选一幅来修补',0,0,paper.width*.82,paper.height*.65,28,'#553B2B').isBold=true;
    for(const [f,won] of state.won.entries()){
     if(won)continue;
     const {w,h,x,y}=shape(f);
     const focus=uiNode(picker,'SelectGoal-'+f,x,y,w,h),edge=focus.addComponent(Graphics);
-    edge.fillColor=tint('#41618B');edge.roundRect(-w/2,-h/2,w,h,12);edge.fill();
-    edge.strokeColor=tint('#FFE594');edge.lineWidth=4;edge.stroke();
+    edge.fillColor=shade(f,.45);edge.roundRect(-w/2,-h/2,w,h,12);edge.fill();
+    edge.strokeColor=tint('#CCAA71');edge.lineWidth=3;edge.stroke();
     pic(focus,finalKey(f),0,0,w*.875,h*.875);button(focus,()=>chooseFamily(f));
    }
    for(const [id,c] of state.cells.entries()){
@@ -390,12 +402,12 @@ export function registerJigsaw(ui:UIService){
     const hit=pic(picker,animals[f]+'-q'+part(id),q.x,q.y,step-6,step-6,'SelectPiece-'+id);
     button(hit,()=>chooseFamily(f));
    }
-   const cancel=label(picker,'取消',0,-515,160,76,28,'#FFFFFF');button(cancel.node,closePicker);
+   illustratedButton(picker,'CancelMagic','取消',0,-515,'compact',closePicker);
   }
   tool('undo','撤回',-152,undo);tool('wand','魔法棒',0,pickPuzzle);
   tool('restart','重来',152,()=>void ui.go('jigsaw-play'));
   const touch=uiNode(page,'BoardInput',0,-4,680,684);
-  function local(e:EventTouch){const p=e.getUILocation();return page.getComponent(UITransform)!.convertToNodeSpaceAR(new Vec3(p.x,p.y));}
+  function local(e:EventTouch){return touchLocal(page,e);}
   touch.on(Node.EventType.TOUCH_START,(e:EventTouch)=>{
    if(busy||drag||queued||state.won.every(Boolean)||state.moves===0)return;const p=local(e),x=Math.round((p.x-left)/step),y=Math.round((top-p.y)/step);
    if(x<0||x>7||y<0||y>7)return;const id=state.cells.indexOf(8*y+x);if(id<0)return;

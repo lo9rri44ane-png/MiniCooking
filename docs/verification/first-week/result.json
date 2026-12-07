@@ -1,0 +1,57 @@
+{
+  "preview": "Cocos Creator 3.8.8",
+  "freshBrowserContext": true,
+  "clock": "真实在线时间与床铺休息",
+  "firstChapterPeanuts": 2,
+  "boardEarnings": 23,
+  "archiveIncome": 7,
+  "mealExpenses": [
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5
+  ],
+  "medicineAndPantry": [
+    3,
+    6
+  ],
+  "sleptTo": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "choices": [
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1
+  ],
+  "supplies": [
+    "第4章后向阿栗托付面团",
+    "料理台合成两粒莓果并收进背包"
+  ],
+  "opened": 1,
+  "career": "cook",
+  "shiftIncome": 5,
+  "dinner": {
+    "day": 7,
+    "times": 1,
+    "dish": 0,
+    "guest": 0
+  },
+  "recall": {
+    "day": 7,
+    "times": 1
+  },
+  "finalPeanuts": 3,
+  "uncaughtErrors": []
+}

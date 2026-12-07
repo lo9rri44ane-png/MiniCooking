@@ -1,0 +1,40 @@
+[
+  {
+    "profile": "first-day",
+    "width": 390,
+    "height": 844,
+    "save": "首日新档",
+    "checked": [
+      "harvest"
+    ],
+    "errors": []
+  },
+  {
+    "profile": "open-town",
+    "width": 720,
+    "height": 1280,
+    "save": "首周实玩第七天",
+    "checked": [
+      "harvest",
+      "restaurant",
+      "bubble",
+      "packing",
+      "jigsaw"
+    ],
+    "errors": []
+  },
+  {
+    "profile": "tablet",
+    "width": 820,
+    "height": 1050,
+    "save": "首周实玩第七天",
+    "checked": [
+      "harvest",
+      "restaurant",
+      "bubble",
+      "packing",
+      "jigsaw"
+    ],
+    "errors": []
+  }
+]

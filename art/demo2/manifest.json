@@ -1,238 +1,257 @@
 {
-  "source": "art/demo2/source/chibi-v3/foods-atlas.png",
-  "generatedWith": "built-in image_gen; v3 retained sprites plus v4 individual regenerated sprites, alpha-connected proportional exports",
-  "style": "Demo1 soft matte chibi; no photo texture",
+  "styleReference": "art/home-social/source/home-actions.png",
   "assets": [
     {
-      "resource": "art/latest/demo2/food-lasagna-o4",
-      "sourceCrop": [
-        44,
-        69,
-        355,
-        337
-      ],
+      "resource": "art/latest/demo2/window",
+      "source": "art/demo2/source/home-paper/window.png",
       "size": [
-        512,
-        512
+        720,
+        1280
       ],
-      "safeMargin": 0.05,
-      "sha256": "1c7288e1128b009e2e8ad20fdcc64ceca4a335957bf0013d2d3667be227c0ba0"
-    },
-    {
-      "resource": "art/latest/demo2/food-tart-i1",
-      "sourceCrop": [
-        461,
-        477,
-        385,
-        373
-      ],
-      "size": [
-        256,
-        256
-      ],
-      "safeMargin": 0.05,
-      "sha256": "7d9e8b631450d9cabc378b0990fbc3e677c7fce0b3d32cae666d06d131d27880"
-    },
-    {
-      "resource": "art/latest/demo2/food-sushi-i1",
-      "sourceCrop": [
-        1380,
-        490,
-        341,
-        360
-      ],
-      "size": [
-        256,
-        256
-      ],
-      "safeMargin": 0.05,
-      "sha256": "5dce20ac5df484d7527023144283ada5c67a9bb0368eec88ce5fd23baa34ae03"
-    },
-    {
-      "resource": "art/latest/demo2/food-fish-i2h",
-      "source": "art/demo2/source/chibi-v4/fish.png",
-      "sourceCrop": [
-        7,
-        36,
-        1758,
-        813
-      ],
-      "size": [
-        512,
-        256
-      ],
-      "visibleBounds": [
-        15,
-        16,
-        481,
-        223
-      ],
-      "fill": [
-        0.939453125,
-        0.87109375
-      ],
-      "safeMargin": 0.03,
-      "sha256": "82e20d1249868608a8087921fd2ce51d670893e40c85f6b87555ee50c3945305"
+      "sha256": "421d67915254fcf252755d54cfce6df57f7b772406009cf165fb006cf9f42747"
     },
     {
       "resource": "art/latest/demo2/food-bread-i2h",
-      "source": "art/demo2/source/chibi-v4/bread.png",
-      "sourceCrop": [
-        8,
-        16,
-        1758,
-        855
-      ],
+      "source": "art/demo2/source/home-paper/foods.png",
       "size": [
-        512,
-        256
+        320,
+        160
       ],
-      "visibleBounds": [
-        15,
-        11,
-        481,
-        234
-      ],
-      "fill": [
-        0.939453125,
-        0.9140625
-      ],
-      "safeMargin": 0.03,
-      "sha256": "e2470d303b3f3d89f131750de7a4b612fb328766cc5387db655617925f15be3d"
+      "sha256": "439556ac163c9ed66e1c63d93ddbc01555df3f064c84f771851e9e4ca72c0f3e"
     },
     {
       "resource": "art/latest/demo2/food-berry-i2h",
-      "source": "art/demo2/source/chibi-v4/berry.png",
-      "sourceCrop": [
-        6,
-        22,
-        1764,
-        840
-      ],
+      "source": "art/demo2/source/home-paper/foods.png",
       "size": [
-        512,
-        256
+        320,
+        160
       ],
-      "visibleBounds": [
-        15,
-        13,
-        481,
-        229
+      "sha256": "ecf3eed55673936d1d9715b9e30edd6d1626842e6b64ce9c5531a558cf12948e"
+    },
+    {
+      "resource": "art/latest/demo2/food-fish-i2h",
+      "source": "art/demo2/source/home-paper/foods.png",
+      "size": [
+        320,
+        160
       ],
-      "fill": [
-        0.939453125,
-        0.89453125
-      ],
-      "safeMargin": 0.03,
-      "sha256": "72919417e2de58b6a5871172a1fc30910236e5d10c6bf55a980045a3154b23e7"
+      "sha256": "b817fa65ce65117ce108e95a19f6cab1efd0bb0036769f16a0c5a6178e1b2095"
     },
     {
       "resource": "art/latest/demo2/food-omelette-i2v",
-      "source": "art/demo2/source/chibi-v4/omelette.png",
-      "sourceCrop": [
-        8,
-        6,
-        869,
-        1759
-      ],
+      "source": "art/demo2/source/home-paper/foods.png",
       "size": [
-        256,
-        512
+        160,
+        320
       ],
-      "visibleBounds": [
-        9,
-        15,
-        238,
-        481
+      "sha256": "429aa278d0f1a9dd36f18a277c4a6e0dbe9327ca5a265e2cc6ad93a9409d5f12"
+    },
+    {
+      "resource": "art/latest/demo2/food-sushi-i1",
+      "source": "art/demo2/source/home-paper/foods.png",
+      "size": [
+        160,
+        160
       ],
-      "fill": [
-        0.9296875,
-        0.939453125
+      "sha256": "6949dcbef356c7d540ae38838b77753261907982dee666abaf72425a55b93add"
+    },
+    {
+      "resource": "art/latest/demo2/food-tart-i1",
+      "source": "art/demo2/source/home-paper/foods.png",
+      "size": [
+        160,
+        160
       ],
-      "safeMargin": 0.03,
-      "sha256": "048ad6e95bcf4be347c5efdd0396c276f1f9ea07d433a661da3690bf54dd8a6c"
+      "sha256": "ab2d6e841faebd1e3a11b2d324ee5e8e8caf38f41a28d91d6c53ae8faeeb1c7b"
+    },
+    {
+      "resource": "art/latest/demo2/food-lasagna-o4",
+      "source": "art/demo2/source/home-paper/foods.png",
+      "size": [
+        320,
+        320
+      ],
+      "sha256": "57d9edb517a1ebfd7175f0ecaed757a250f7d3afe1948d2bd3c1f5f54ee5444b"
     },
     {
       "resource": "art/latest/demo2/food-waffle-l3",
-      "source": "art/demo2/source/chibi-v4/waffle.png",
-      "sourceCrop": [
-        9,
-        16,
-        1236,
-        1224
-      ],
+      "source": "art/demo2/source/home-paper/foods.png",
       "size": [
-        512,
-        512
+        320,
+        320
       ],
-      "visibleBounds": [
-        20,
-        38,
-        461,
-        456
-      ],
-      "fill": [
-        0.900390625,
-        0.890625
-      ],
-      "safeMargin": 0.03,
-      "emptyLQuadrant": true,
-      "sha256": "63c1fdafd8af7cf46156652f684f07b9040b81de37ce3e82872ec7067c6aa1d5"
+      "sha256": "a0d95a18261cc4499bf2b6ecefc12973829b4293811031d16aa37e91ae538ef8"
     },
     {
-      "resource": "art/latest/demo2/order-bubble-double",
-      "source": "art/demo2/source/chibi-v4/bubble-double.png",
-      "sourceCrop": [
-        10,
-        12,
-        1751,
-        851
-      ],
+      "resource": "art/latest/demo2/board-floor-a",
+      "source": "art/demo2/source/home-paper/fixtures.png",
       "size": [
-        768,
-        384
+        160,
+        160
       ],
-      "visibleBounds": [
-        23,
-        16,
-        722,
-        351
+      "sha256": "efa9889e3f18b46484ae8e15dde0dc4c6897057118798ab9f3ee74b3f3cb2ab4"
+    },
+    {
+      "resource": "art/latest/demo2/board-floor-b",
+      "source": "art/demo2/source/home-paper/fixtures.png",
+      "size": [
+        160,
+        160
       ],
-      "fill": [
-        0.9401041666666666,
-        0.9140625
-      ],
-      "safeMargin": 0.03,
-      "sha256": "c7f38db7d90e47701805354c5937e0cbad65a77b1552a575048aa57f3425c6f5"
+      "sha256": "df0a1741acd1d99d35c25030c80d23f950dba5ab7c438a0fb62af7fbbbad5a16"
     },
     {
       "resource": "art/latest/demo2/order-bubble-single",
-      "source": "art/demo2/source/chibi-v4/bubble-single.png",
-      "sourceCrop": [
-        83,
-        25,
-        1073,
-        1197
-      ],
+      "source": "art/demo2/source/home-paper/fixtures.png",
       "size": [
-        512,
-        512
+        255,
+        148
       ],
-      "visibleBounds": [
-        40,
-        15,
-        431,
-        481
+      "sha256": "d092d4bfa4834795817920ec3190f27cb90827790df2a3c849eea919f7c12185"
+    },
+    {
+      "resource": "art/latest/demo2/order-bubble-double",
+      "source": "art/demo2/source/home-paper/fixtures.png",
+      "size": [
+        330,
+        160
       ],
-      "fill": [
-        0.841796875,
-        0.939453125
+      "sha256": "0207fc79a288396eb7d0fd4e5f570a3b66569ded61b175a238c0296e649b354f"
+    },
+    {
+      "resource": "art/latest/demo2/grip",
+      "source": "art/demo2/source/home-paper/fixtures.png",
+      "size": [
+        72,
+        54
       ],
-      "safeMargin": 0.03,
-      "sha256": "0785c0d85113ced1b8ca54acac4515343c09e7d5c6d01f04edebd1eca25b8370"
+      "sha256": "bf6d5b1d2781730c81c735763a9cda0adc74c43da2f060bd46a5b57cca3fe453"
+    },
+    {
+      "resource": "art/latest/demo2/locked-parcel",
+      "source": "art/demo2/source/home-paper/fixtures.png",
+      "size": [
+        128,
+        128
+      ],
+      "sha256": "95f3955af0ee0568b62a56d40ad1b617da2e3fbd4a836111c3cc9e308a1f5aa7"
+    },
+    {
+      "resource": "art/latest/demo2/guide",
+      "source": "art/demo2/source/home-paper/guide.png",
+      "size": [
+        700,
+        92
+      ],
+      "sha256": "64cdcc5278e6922fb80ae45a9c2b883f4bf56a2eab41e236076fe0bc510218d6"
+    },
+    {
+      "resource": "art/latest/demo2/tray-square-red",
+      "source": "art/demo2/source/home-paper/tray-square.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "2a26c61e304ba8ba1df6025db9ff19b912d031d8199b3b167cec884f407af297"
+    },
+    {
+      "resource": "art/latest/demo2/tray-square-yellow",
+      "source": "art/demo2/source/home-paper/tray-square.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "b9785c1de415e64b2a60fa5c5dcdc71dd7d5bf7249e5f0f79419ca2def3dc2fc"
+    },
+    {
+      "resource": "art/latest/demo2/tray-square-green",
+      "source": "art/demo2/source/home-paper/tray-square.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "86e7dfd8666732458581ab645225e46fc074935d8fbe4ec0b06b96b981c315cd"
+    },
+    {
+      "resource": "art/latest/demo2/tray-square-blue",
+      "source": "art/demo2/source/home-paper/tray-square.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "42dad1a297f88c605330af23a9bfcfe341446dcdadc2feb4c4e57e457efbeeed"
+    },
+    {
+      "resource": "art/latest/demo2/tray-bar-red",
+      "source": "art/demo2/source/home-paper/tray-bar.png",
+      "size": [
+        320,
+        160
+      ],
+      "sha256": "0f04fb212aab2346a1ec3c60aa82fd39ecc88a3d5e744c0175eb147058975ffc"
+    },
+    {
+      "resource": "art/latest/demo2/tray-bar-yellow",
+      "source": "art/demo2/source/home-paper/tray-bar.png",
+      "size": [
+        320,
+        160
+      ],
+      "sha256": "c8b4bbcc9567ceab776d03d1e9020c8350ae44bd0ea64f45042e1dcdb28cedd8"
+    },
+    {
+      "resource": "art/latest/demo2/tray-bar-green",
+      "source": "art/demo2/source/home-paper/tray-bar.png",
+      "size": [
+        320,
+        160
+      ],
+      "sha256": "c41092ef146a799dc108d81dc271d7107175e713a9eb68d286079201cd9978b1"
+    },
+    {
+      "resource": "art/latest/demo2/tray-bar-blue",
+      "source": "art/demo2/source/home-paper/tray-bar.png",
+      "size": [
+        320,
+        160
+      ],
+      "sha256": "5169064d2aa4e5a162607c6426d0c5505d46dcb6e306f17f4f7f7727fcb5a6b7"
+    },
+    {
+      "resource": "art/latest/demo2/tray-l-red",
+      "source": "art/demo2/source/home-paper/tray-l.png",
+      "size": [
+        320,
+        320
+      ],
+      "sha256": "61c0b744a303f3a4f2474c154c914edf09abf3c1e709ce57d491f82ba68c74d2"
+    },
+    {
+      "resource": "art/latest/demo2/tray-l-yellow",
+      "source": "art/demo2/source/home-paper/tray-l.png",
+      "size": [
+        320,
+        320
+      ],
+      "sha256": "cbb4a91dfdbb8a92f84e347f06ef802fb72d2d6cb22e43401fd538876d188828"
+    },
+    {
+      "resource": "art/latest/demo2/tray-l-green",
+      "source": "art/demo2/source/home-paper/tray-l.png",
+      "size": [
+        320,
+        320
+      ],
+      "sha256": "667196119defa300ff872e0f16544fbcaac4125cd276c5f5328360614ed08d3f"
+    },
+    {
+      "resource": "art/latest/demo2/tray-l-blue",
+      "source": "art/demo2/source/home-paper/tray-l.png",
+      "size": [
+        320,
+        320
+      ],
+      "sha256": "f419259c20f9c7420c49d961f81b560ed83f3feb51a11431730f80119f90b920"
     }
-  ],
-  "version": 4,
-  "reference": "art/breakfast/v2/source/reference/approved-gameplay.png",
-  "notes": "Individual chibi food generation; tight proportional fit; L artwork translated intact inside occupied cells; dedicated single/double-order bubbles"
+  ]
 }

@@ -1,0 +1,28 @@
+{
+  "reference": "source/home-actions.png",
+  "roomGeometry": "source/room-layout-guide.png",
+  "sources": "source/illustrated",
+  "export": "export.py",
+  "runtimeRoot": "assets/resources/art/latest/home",
+  "groups": [
+    {"source": ["cabin.png","cabin-surround.png","sea.png","sea-surround.png"], "frames": ["decor/cabin","decor/sea"]},
+    {"source": ["cabin-items.png","sea-items.png"], "frames": ["decor/cabin-items","decor/sea-items","decor/cabin-shelf","decor/sea-shelf"]},
+    {"source": ["home-rugs.png"], "frames": ["decor/cabin-rug","decor/sea-rug"]},
+    {"source": ["social-controls.png"], "frames": ["social/calendar","social/mailbox","social/telephone","social/bag","social/pot","social/envelope"]},
+    {"source": ["social-portraits.png"], "frames": ["social/rabbit","social/bear","social/otter","social/fox","social/magpie"]},
+    {"source": ["social-meals.png"], "frames": ["social/energy","social/meal-1","social/meal-2","social/meal-3","social/meal-4","social/meal-5","social/meal-6","social/meal-7"]},
+    {"source": ["social-keepsakes.png"], "frames": ["social/item-0","social/item-1","social/item-2","social/item-3","social/item-4","social/item-5","social/item-6","social/item-7","social/item-8","social/item-9","social/item-10","social/item-11","social/item-12","social/item-13","social/item-14","social/item-15"]},
+    {"source": ["home-paper.png"], "frames": ["social/paper"]},
+    {"source": ["room-memories.png"], "frames": ["social/memory-1-0","social/memory-1-1","social/memory-2-0","social/memory-2-1","social/memory-3-0","social/memory-3-1","social/memory-4-0","social/memory-4-1","social/memory-5-0","social/memory-5-1","social/memory-6-0","social/memory-6-1","social/memory-7-0","social/memory-7-1","social/tea-tray","social/beacon"]}
+  ],
+  "verification": [
+    "docs/verification/first-week/social-sprites.jpg",
+    "docs/verification/first-week/furniture-sprites.jpg",
+    "docs/verification/first-week/room-alignment.jpg",
+    "docs/verification/first-week/room-week.jpg",
+    "docs/verification/first-week/room-growth.jpg",
+    "docs/verification/first-week/room-growth.json",
+    "docs/verification/home-social/room-layout.json"
+  ],
+  "previousSources": "source/previous-social-sources.zip"
+}

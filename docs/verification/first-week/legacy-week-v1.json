@@ -1,0 +1,22 @@
+{
+  "cookies": [],
+  "origins": [
+    {
+      "origin": "http://127.0.0.1:7456",
+      "localStorage": [
+        {
+          "name": "minicooking.home-social.v1",
+          "value": "{\"version\":1,\"postDay\":7,\"visitDay\":6,\"offerDay\":0,\"visit\":null,\"letters\":[{\"day\":6,\"kind\":\"post\",\"npc\":\"rabbit\",\"read\":false},{\"day\":5,\"kind\":\"missed\",\"npc\":\"rabbit\",\"read\":false},{\"day\":4,\"kind\":\"post\",\"npc\":\"bear\",\"read\":false},{\"day\":3,\"kind\":\"missed\",\"npc\":\"bear\",\"read\":false},{\"day\":2,\"kind\":\"post\",\"npc\":\"rabbit\",\"read\":false},{\"day\":1,\"kind\":\"missed\",\"npc\":\"rabbit\",\"read\":false},{\"day\":1,\"kind\":\"post\",\"npc\":\"rabbit\",\"read\":false}]}"
+        },
+        {
+          "name": "minicooking.home-clock.v1",
+          "value": "4335134"
+        },
+        {
+          "name": "minicooking.merge.v1",
+          "value": "{\"version\":1,\"cells\":[{\"item\":{\"kind\":\"bread\",\"tier\":1},\"ice\":true,\"unlock\":2},{\"item\":null,\"ice\":false,\"unlock\":3},{\"item\":{\"kind\":\"berry\",\"tier\":3},\"ice\":true,\"unlock\":4},{\"item\":null,\"ice\":false,\"unlock\":5},{\"item\":{\"kind\":\"bread\",\"tier\":2},\"ice\":true,\"unlock\":2},{\"item\":null,\"ice\":false,\"unlock\":3},{\"item\":{\"kind\":\"berry\",\"tier\":1},\"ice\":true,\"unlock\":4},{\"item\":null,\"ice\":false,\"unlock\":5},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"bread\",\"tier\":3},\"ice\":true,\"unlock\":2},{\"item\":null,\"ice\":false,\"unlock\":3},{\"item\":{\"kind\":\"berry\",\"tier\":2},\"ice\":true,\"unlock\":4},{\"item\":null,\"ice\":false,\"unlock\":5},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"oven\",\"tier\":1,\"until\":1796636328427},\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"oven\",\"tier\":1},\"ice\":true,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"basket\",\"tier\":1,\"uses\":2},\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"basket\",\"tier\":1},\"ice\":true,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"bread\",\"tier\":1},\"ice\":true,\"unlock\":2},{\"item\":null,\"ice\":false,\"unlock\":3},{\"item\":{\"kind\":\"berry\",\"tier\":3},\"ice\":true,\"unlock\":4},{\"item\":null,\"ice\":false,\"unlock\":5},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":null,\"ice\":false,\"unlock\":1},{\"item\":{\"kind\":\"bread\",\"tier\":2},\"ice\":true,\"unlock\":2},{\"item\":null,\"ice\":false,\"unlock\":3},{\"item\":{\"kind\":\"berry\",\"tier\":1},\"ice\":true,\"unlock\":4},{\"item\":null,\"ice\":false,\"unlock\":5},{\"item\":{\"kind\":\"bread\",\"tier\":3},\"ice\":true,\"unlock\":2},{\"item\":null,\"ice\":false,\"unlock\":3},{\"item\":{\"kind\":\"berry\",\"tier\":2},\"ice\":true,\"unlock\":4},{\"item\":null,\"ice\":false,\"unlock\":5}],\"level\":2,\"done\":[],\"energy\":100,\"peanuts\":5,\"energyAt\":1796634528881,\"pending\":null,\"discovered\":{\"bread\":2,\"berry\":2,\"oven\":1,\"basket\":1},\"week\":{\"choices\":[1,0,1,0,1,0,1],\"bag\":{\"值班便签\":1,\"听音会节目单\":1,\"透镜拓片\":1,\"手绘水位尺\":1,\"试灯记录\":1,\"轮值底稿\":1,\"借书卡\":1,\"夜厨房门牌\":1,\"潮声磁带\":1,\"搪瓷杯\":1,\"旧种子袋\":1},\"calls\":{\"1\":4,\"2\":6,\"3\":7},\"bond\":{\"0\":2,\"1\":2,\"2\":3,\"3\":2,\"4\":2},\"dinner\":7,\"groceries\":0,\"cured\":true,\"stock\":true,\"sets\":[\"渡口旧物\"],\"life\":{\"practice\":{\"cook\":{\"count\":7,\"day\":7}},\"shifts\":1,\"lastShift\":7,\"career\":\"cook\",\"signed\":[\"cook\"],\"changed\":7,\"answer\":1}},\"claims\":[\"bread-1\",\"bread-2\",\"berry-1\",\"oven-1\",\"basket-1\"]}"
+        }
+      ]
+    }
+  ]
+}

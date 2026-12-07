@@ -1,5 +1,6 @@
 import {tween,Vec3,BlockInputEvents,Button,Color,Graphics,isValid,Node,resources,Sprite,SpriteFrame,UITransform} from 'cc';
 import {uiNode,UIService} from '../../framework/cocos/UIService';
+import {coverShade} from '../../framework/cocos/ScreenBackdrop';
 import type {PlatformAdapter} from '../../framework/platform/PlatformAdapter';
 import {EnergyBank,ENERGY_CAP} from './Energy';
 import {gmAccess} from './GMAccess';
@@ -18,6 +19,7 @@ export async function showEnergy(parent:Node,bank:EnergyBank,ui:UIService,platfo
   }));
   if(!isValid(overlay,true))return;
   const shade=overlay.addComponent(Graphics);shade.fillColor=new Color(15,23,48,162);shade.rect(-360,-640,720,1280);shade.fill();
+  coverShade(overlay);
   const panel=roundImage(overlay,'sheet',0,0,520,603,'EnergySheet');
   label(panel,'体力',0,242,330,72,48,'#55331E').isBold=true;
   hit(roundImage(panel,'close',211,252,51,51,'EnergyClose'),()=>overlay.destroy());
@@ -27,7 +29,8 @@ export async function showEnergy(parent:Node,bank:EnergyBank,ui:UIService,platfo
   const count=label(panel,'',32,-95,148,66,46,'#55331E');count.isBold=true;
   const clock=label(panel,'',0,-151,280,53,32,'#55331E');clock.isBold=true;
   let busy=false;
-  const button=rewardButton(panel,0,-231,'+5',()=>{void claim();},true);
+  const button=rewardButton(panel,0,-231,platform.testRewards?'测试 +5':'+5',()=>{void claim();},true);
+  button.active=platform.canShowRewardedAd;
   function update(){
    const {value,remainingMs}=bank.snapshot(),full=value>=ENERGY_CAP;
    count.string=value+'/'+ENERGY_CAP;const sec=Math.ceil(remainingMs/1000);
@@ -37,11 +40,15 @@ export async function showEnergy(parent:Node,bank:EnergyBank,ui:UIService,platfo
    for(const s of button.getComponentsInChildren(Sprite))s.grayscale=full||busy;
   }
   async function claim(){
-   if(busy||bank.error||bank.snapshot().value>=ENERGY_CAP)return;
+   if(busy||bank.error||!platform.canShowRewardedAd||bank.snapshot().value>=ENERGY_CAP)return;
    busy=true;update();
    try{
     const result=await platform.showRewardedAd();
-    if(result.ok&&result.status==='completed'){bank.rewardChestnuts();count.node.setScale(.85,.85,1);tween(count.node).to(.2,{scale:Vec3.ONE},{easing:'backOut'}).start();ui.notify(platform.testRewards?'测试版免广告 · 已领取板栗':'已领取板栗');}
+    if(result.ok&&result.status==='completed'){
+     bank.rewardChestnuts();
+     if(isValid(overlay,true)){count.node.setScale(.85,.85,1);tween(count.node).to(.2,{scale:Vec3.ONE},{easing:'backOut'}).start();}
+     ui.notify(platform.testRewards?'测试版免广告 · 已领取板栗':'已领取板栗');
+    }
     else ui.notify(result.status==='cancelled'?'看完广告后可领取板栗':'广告暂不可用，请稍后再试');
    }catch{ui.notify('领取失败，请稍后再试');}
    finally{busy=false;if(isValid(overlay,true))update();}

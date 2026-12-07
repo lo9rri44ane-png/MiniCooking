@@ -2,6 +2,7 @@ import {preloadRewardButton,rewardButton} from '../features/kitchen/RewardButton
 import { registerJigsaw } from '../features/jigsaw/JigsawPage';
 import {registerMerge} from '../features/merge/MergePage';
 import {registerHarvest} from '../features/harvest/HarvestPage';
+import {registerBubble} from '../features/bubble/BubblePage';
 import {showEnergy} from '../features/kitchen/EnergyDialog';
 import {setEnergyDialog} from '../features/kitchen/KitchenUI';
 import {registerDemo2Pages} from '../features/demo2/Demo2Pages';
@@ -28,6 +29,7 @@ export function registerPages(ui: UIService, events: EventBus<AppEvents>, platfo
     const fail = (error: unknown) => ui.popup('操作未完成', String(error));
     registerMerge(ui);
     registerHarvest(ui);
+    registerBubble(ui);
     setEnergyDialog((parent,bank)=>{void showEnergy(parent,bank,ui,platform);});
     registerJigsaw(ui);
     registerDemo2Pages(ui);

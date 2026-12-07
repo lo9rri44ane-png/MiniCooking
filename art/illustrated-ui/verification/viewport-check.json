@@ -1,0 +1,59 @@
+[
+  {
+    "profile": "phone",
+    "canvas": [
+      430,
+      932
+    ],
+    "extent": [
+      -95.66666666666673,
+      0,
+      525.6666666666667,
+      932
+    ],
+    "buttonAspect": 2.3259668508287294,
+    "sourceAspect": 2.3259668508287294,
+    "wholeImage": true,
+    "buttonLabels": [
+      "地图"
+    ]
+  },
+  {
+    "profile": "wide",
+    "canvas": [
+      820,
+      1050
+    ],
+    "extent": [
+      0,
+      -89.99999999999991,
+      820,
+      1140
+    ],
+    "buttonAspect": 2.3259668508287294,
+    "sourceAspect": 2.3259668508287294,
+    "wholeImage": true,
+    "buttonLabels": [
+      "地图"
+    ]
+  },
+  {
+    "profile": "standard",
+    "canvas": [
+      720,
+      1280
+    ],
+    "extent": [
+      -66.66666666666673,
+      0,
+      786.6666666666669,
+      1280
+    ],
+    "buttonAspect": 2.3259668508287294,
+    "sourceAspect": 2.3259668508287294,
+    "wholeImage": true,
+    "buttonLabels": [
+      "地图"
+    ]
+  }
+]

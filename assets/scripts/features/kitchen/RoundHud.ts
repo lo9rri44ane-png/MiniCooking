@@ -4,8 +4,8 @@ import {label} from './KitchenUI';
 
 const textures={
  resting:'round-hud/resting',stocked:'round-hud/stocked',sheet:'round-hud/sheet',primary:'round-hud/primary',secondary:'round-hud/secondary',reward_icon:'ui/shared/reward-icon',close:'round-hud/close',nut:'ui/shared/nut',notice:'round-hud/notice',joy:'round-hud/joy',steps:'round-hud/steps',full:'round-hud/full',sad:'round-hud/sad',
- pause:'round-hud/pause',level:'round-hud/level',counter:'round-hud/sheet',trophy:'select/perfect-trophy',
- undo:'restaurant/undo',plusThree:'restaurant/plus-three',paw:'ui/shared/settings-paw',propBase:'ui/shared/prop-base',opening:'round-hud/opening'
+ pause:'round-hud/pause',level:'ui/shared/header',counter:'restaurant/steps-badge',trophy:'select/perfect-trophy',
+ undo:'select/select-back',paw:'ui/shared/settings-paw',propBase:'round-hud/secondary',opening:'round-hud/opening'
 };
 export const roundHudPaths=Object.values(textures).map(path=>'art/latest/'+path);
 export function roundImage(parent:Node,key:keyof typeof textures,x:number,y:number,w:number,h:number,name:string){

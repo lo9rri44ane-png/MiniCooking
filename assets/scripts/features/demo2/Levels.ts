@@ -13829,20 +13829,12 @@ export const LEVELS:Level[]=[
     ],
     "orders": [
       {
-        "id": "order0",
-        "color": "red",
+        "id": "order2",
+        "color": "green",
         "shape": [
           {
             "x": 0,
             "y": 0
-          },
-          {
-            "x": 0,
-            "y": 1
-          },
-          {
-            "x": 1,
-            "y": 1
           },
           {
             "x": 1,
@@ -13851,48 +13843,19 @@ export const LEVELS:Level[]=[
         ],
         "foods": [
           {
-            "kind": "tart",
+            "kind": "fish",
             "shape": [
               {
                 "x": 0,
+                "y": 0
+              },
+              {
+                "x": 1,
                 "y": 0
               }
             ],
             "x": 0,
             "y": 0
-          },
-          {
-            "kind": "tart",
-            "shape": [
-              {
-                "x": 0,
-                "y": 0
-              }
-            ],
-            "x": 1,
-            "y": 0
-          },
-          {
-            "kind": "tart",
-            "shape": [
-              {
-                "x": 0,
-                "y": 0
-              }
-            ],
-            "x": 0,
-            "y": 1
-          },
-          {
-            "kind": "tart",
-            "shape": [
-              {
-                "x": 0,
-                "y": 0
-              }
-            ],
-            "x": 1,
-            "y": 1
           }
         ]
       },
@@ -13965,12 +13928,20 @@ export const LEVELS:Level[]=[
         ]
       },
       {
-        "id": "order2",
-        "color": "green",
+        "id": "order0",
+        "color": "red",
         "shape": [
           {
             "x": 0,
             "y": 0
+          },
+          {
+            "x": 0,
+            "y": 1
+          },
+          {
+            "x": 1,
+            "y": 1
           },
           {
             "x": 1,
@@ -13979,19 +13950,48 @@ export const LEVELS:Level[]=[
         ],
         "foods": [
           {
-            "kind": "fish",
+            "kind": "tart",
             "shape": [
               {
                 "x": 0,
-                "y": 0
-              },
-              {
-                "x": 1,
                 "y": 0
               }
             ],
             "x": 0,
             "y": 0
+          },
+          {
+            "kind": "tart",
+            "shape": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "x": 1,
+            "y": 0
+          },
+          {
+            "kind": "tart",
+            "shape": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "x": 0,
+            "y": 1
+          },
+          {
+            "kind": "tart",
+            "shape": [
+              {
+                "x": 0,
+                "y": 0
+              }
+            ],
+            "x": 1,
+            "y": 1
           }
         ]
       }
@@ -14117,7 +14117,8 @@ export const LEVELS:Level[]=[
         "dx": 1,
         "dy": -1
       }
-    ]
+    ],
+    "customerSlots": 1
   },
   {
     "id": 18,

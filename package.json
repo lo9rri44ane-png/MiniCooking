@@ -13,6 +13,7 @@
     "setup": "node tools/setup.mjs",
     "setup:browser": "playwright install chromium",
     "verify:wechat": "node tools/verify-wechat-package.mjs",
+    "verify:wechat:source": "node tools/audit-wechat-source.mjs",
     "verify:save": "node tools/verify-wechat-built-save.mjs",
     "verify:failure-aid": "node tools/verify-failure-aid-v18.mjs",
     "verify:customers": "node tools/verify-customer-actors-v18.mjs",

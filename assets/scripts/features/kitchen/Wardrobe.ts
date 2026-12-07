@@ -1,93 +1,110 @@
-import {tween,Tween,Vec3,Animation, AnimationClip, BlockInputEvents, Color, Graphics, instantiate, Node, Prefab, Sprite, SpriteFrame, sys} from 'cc';
+import {Animation,AnimationClip,BlockInputEvents,Color,Graphics,instantiate,isValid,Node,Prefab,resources,Sprite,SpriteFrame,tween,Tween,UITransform,Vec3} from 'cc';
 import {uiNode} from '../../framework/cocos/UIService';
-import {artwork,hit,plate} from './LevelSelection';
+import {illustratedButton,illustratedNav} from '../../framework/cocos/IllustratedControls';
+import {coverShade} from '../../framework/cocos/ScreenBackdrop';
+import {artwork,hit} from './LevelSelection';
 import {label} from './KitchenUI';
+import {homePaper} from './HomePaper';
+import {homeShop} from './HomeStyleShop';
+import {slots,styleNeed,wearable,wearables,type Slot,type StyleItem} from './HomeStyleRules';
 
-const slots=['hat','clothes','held'] as const;
-type Slot=typeof slots[number];
-type Look=Record<Slot,number>;
-const captions={hat:'帽子',clothes:'服装',held:'工具'};
-const storageKey='kitchen-wardrobe-prefab-v1';
-
-export function wardrobeSkin(actor:Node){
- const frames=new Map<string,SpriteFrame>();
- const look:Look={hat:0,clothes:0,held:0};
- try{
-  const saved=JSON.parse(sys.localStorage.getItem(storageKey)||'{}');
-  for(const slot of ['hat','held'] as const)if(saved?.[slot]===-1)look[slot]=-1;
- }catch{/* Default to the complete prefab outfit. */}
- for(const side of ['Front','Back']){
-  for(const part of actor.getChildByName(side)!.getComponentsInChildren(Sprite)){
-   if(slots.includes(part.node.name as Slot))frames.set(side.toLowerCase()+'-'+part.node.name,part.spriteFrame!);
-  }
+const sides=['Front','Back'] as const;
+const captions={hat:'帽子',clothes:'服装',held:'工具'},baseNames={hat:'橘子帽',clothes:'家常围裙',held:'木锅铲'};
+const ink='#56351F';
+function loadFrame(path:string):Promise<SpriteFrame>{
+ const key='art/latest/'+path+'/spriteFrame',ready=resources.get(key,SpriteFrame);
+ return ready?Promise.resolve(ready):new Promise((yes,no)=>resources.load(key,SpriteFrame,(e,f)=>e?no(e):yes(f)));
+}
+export async function wardrobeSkin(actor:Node){
+ const frames=new Map<string,SpriteFrame>(),look={...homeShop.read().homeStyle.worn};
+ for(const side of sides)for(const part of actor.getChildByName(side)!.getComponentsInChildren(Sprite)){
+  const slot=part.node.name as Slot;if(slots.includes(slot))frames.set(side.toLowerCase()+'-'+slot+'-0',part.spriteFrame!);
  }
- function frame(side:string,slot:Slot){return frames.get(side+'-'+slot)!;}
- function apply(target:Node){
-  for(const side of ['Front','Back']){
-   for(const part of target.getChildByName(side)!.getComponentsInChildren(Sprite)){
-    const slot=part.node.name as Slot;
-    if(slots.includes(slot))part.enabled=look[slot]>=0;
+ async function prepare(items:StyleItem[]){
+  await Promise.all(items.flatMap(item=>sides.map(async side=>{
+   const key=side.toLowerCase()+'-'+item.slot+'-'+item.index;
+   if(!frames.has(key))frames.set(key,await loadFrame('home/wear/'+item.id+'-'+side.toLowerCase()));
+  })));
+ }
+ function frame(side:string,slot:Slot,index=look[slot]){return frames.get(side+'-'+slot+'-'+Math.max(0,index))!;}
+ function apply(target:Node,trial?:StyleItem){
+  for(const side of sides)for(const part of target.getChildByName(side)!.getComponentsInChildren(Sprite)){
+   const slot=part.node.name as Slot;if(!slots.includes(slot))continue;
+   const index=trial?.slot===slot?trial.index:look[slot],image=frame(side.toLowerCase(),slot,index);
+   part.enabled=index>=0;
+   if(image&&part.spriteFrame!==image){
+    const base=frame(side.toLowerCase(),slot,0).originalSize;
+    part.sizeMode=Sprite.SizeMode.CUSTOM;part.trim=false;part.spriteFrame=image;
+    part.getComponent(UITransform)!.setContentSize(base.width,base.height);
    }
   }
  }
- apply(actor);
- return {look,frame,apply,wear(slot:Slot,index:number){
-  if(slot==='clothes'&&index<0)return;
-  const next={...look,[slot]:index};
-  sys.localStorage.setItem(storageKey,JSON.stringify(next));Object.assign(look,next);apply(actor);
+ await prepare(wearables.filter(item=>look[item.slot!]===item.index));apply(actor);
+ return {look,frame,prepare,apply,wear(slot:Slot,index:number){
+  const result=homeShop.apply({slot,index});Object.assign(look,result.account.homeStyle.worn);apply(actor);return result;
  }};
 }
-
-export function showWardrobe(page:Node,art:Map<string,SpriteFrame>,skin:Awaited<ReturnType<typeof wardrobeSkin>>,prefab:Prefab,idle:AnimationClip,notify:(s:string)=>void){
+type Skin=Awaited<ReturnType<typeof wardrobeSkin>>;
+export async function showWardrobe(page:Node,art:Map<string,SpriteFrame>,skin:Skin,prefab:Prefab,idle:AnimationClip,notify:(s:string)=>void){
  if(page.getChildByName('WardrobeDialog'))return;
  const layer=uiNode(page,'WardrobeDialog',0,0,720,1280);layer.addComponent(BlockInputEvents);
- const shade=layer.addComponent(Graphics);shade.fillColor=new Color(40,26,17,150);shade.rect(-360,-640,720,1280);shade.fill();
- const panel=plate(layer,'WardrobePanel',art.get('sheet')!,0,0,650,833);
- const ink='#56351F';
- artwork(panel,'TitlePaw',art.get('settings-paw')!,-87,350,43,43);
- label(panel,'衣帽间',22,350,240,65,44,ink).isBold=true;
- hit(artwork(panel,'WardrobeClose',art.get('close')!,265,348,57,57),()=>layer.destroy());
- const portrait=instantiate(prefab);panel.addChild(portrait);portrait.setPosition(-68,140);portrait.setScale(.9,.9,1);
- const anim=portrait.getComponent(Animation)!;anim.clips=[...anim.clips,idle];anim.defaultClip=idle;anim.play(idle.name);
- let tab:Slot='hat',owned=true,controls:Node|undefined;
- function render(){
-  skin.apply(portrait);
-  if(controls){controls.removeFromParent();controls.destroy();}
-  controls=uiNode(panel,'WardrobeControls',0,0,620,810);
-  const parent=controls;
-  function button(name:string,caption:string,x:number,y:number,w:number,h:number,active:boolean,click:()=>void){
-   const n=plate(parent,name,art.get(active?'primary':'sheet')!,x,y,w,h);
-   if(caption)label(n,caption,0,0,w-8,h-4,25,active?'#FFFFFF':ink).isBold=true;
-   hit(n,click);return n;
-  }
+ const shade=layer.addComponent(Graphics);shade.fillColor=new Color(40,26,17,150);coverShade(layer);
+ const panel=homePaper(layer,'WardrobePanel',art.get('sheet')!,0,0,650,923);
+ label(panel,'衣帽间',0,389,240,65,43,ink).isBold=true;
+ illustratedNav(panel,'WardrobeClose','回家',222,387,()=>layer.destroy());
+ try{
+  const [,peanut]=await Promise.all([skin.prepare(wearables),loadFrame('merge/peanut')]);
+  if(!isValid(layer,true))return;
+  artwork(panel,'WardrobePeanut',peanut,-249,388,40,40);
+  const amount=label(panel,'',-185,388,84,38,27,ink);amount.isBold=true;
+  const portrait=instantiate(prefab);panel.addChild(portrait);portrait.name='WardrobePreview';portrait.setPosition(-68,186);portrait.setScale(.8,.8,1);
+  const anim=portrait.getComponent(Animation)!;anim.clips=[...anim.clips,idle];anim.defaultClip=idle;anim.play(idle.name);
+  let tab:Slot='hat',owned=true,controls:Node|undefined,trial:StyleItem|undefined;
   function equip(slot:Slot,index:number){
-   try{skin.wear(slot,index);render();Tween.stopAllByTarget(portrait);portrait.setScale(.85,.85,1);tween(portrait).to(.19,{scale:new Vec3(.9,.9,1)},{easing:'backOut'}).start();notify(index<0?'已卸下':'穿戴成功');}catch{notify('穿戴保存失败，请重试');}
+   try{
+    const {paid}=skin.wear(slot,index);trial=undefined;owned=true;render();
+    Tween.stopAllByTarget(portrait);portrait.setScale(.75,.75,1);tween(portrait).to(.19,{scale:new Vec3(.8,.8,1)},{easing:'backOut'}).start();
+    notify(paid?'已购入并穿戴 · −'+paid+' 花生':index<0?'已卸下':'已换上');
+   }catch(e){notify(e instanceof Error?e.message:'穿戴保存失败，请重试');}
   }
-  slots.forEach((slot,i)=>{
-   const index=skin.look[slot];
-   const n=button('Equipment-'+slot,index<0?'空':'',210,246-i*91,84,80,false,()=>{tab=slot;owned=true;render();});
-   if(index>=0)artwork(n,'Equipped',skin.frame('front',slot),0,0,63,61);
-  });
-  for(const [i,title] of ['已拥有','未拥有'].entries()){
-   button('Filter-'+i,title,(i-.5)*202,-48,186,58,owned===(i===0),()=>{owned=i===0;render();});
-  }
-  slots.forEach((slot,i)=>{
-   const selected=tab===slot;
-   const n=button('Tab-'+slot,'',(i-1)*197,-127,184,65,selected,()=>{tab=slot;render();});
-   artwork(n,'TabIcon',skin.frame('front',slot),-47,0,49,45);
-   label(n,captions[slot],24,0,98,54,26,selected?'#FFFFFF':ink).isBold=true;
-  });
-  if(!owned){label(parent,'暂无未拥有的装扮',0,-260,440,56,27,ink);return;}
-  {
-   const index=0;
-   const selected=skin.look[tab]===index;
-   const n=button('Item-'+tab+'-'+index,'',-206+index*157,-257,142,145,selected,()=>{
-    if(selected){if(tab!=='clothes')equip(tab,-1);return;}
-    equip(tab,index);
+  function render(){
+   const account=homeShop.read();amount.string=String(account.peanuts);skin.apply(portrait,trial);
+   if(controls){controls.removeFromParent();controls.destroy();}
+   controls=uiNode(panel,'WardrobeControls',0,0,620,900);const parent=controls;
+   function card(id:string,x:number,y:number,w:number,h:number,activate:()=>void){
+    const n=homePaper(parent,id,art.get('sheet')!,x,y,w,h);hit(n,activate);return n;
+   }
+   for(const [i,slot] of slots.entries()){
+    const n=card('Equipment-'+slot,208,285-i*87,86,81,()=>{tab=slot;owned=true;trial=undefined;render();});
+    const index=skin.look[slot];if(index>=0)artwork(n,'Equipped',skin.frame('front',slot,index),0,0,65,63);
+    else label(n,'空',0,0,54,38,25,ink);
+   }
+   for(const [i,title] of ['已拥有','未拥有'].entries())
+    illustratedButton(parent,'Filter-'+i,title,(i-.5)*242,8,owned===(i===0)?'primary':'secondary',()=>{owned=i===0;trial=undefined;render();});
+   slots.forEach((slot,i)=>{
+    const n=illustratedButton(parent,'Tab-'+slot,captions[slot],(i-1)*183,-77,'compact',()=>{tab=slot;trial=undefined;render();});
+    if(slot===tab)artwork(n,'Check',art.get('check')!,55,18,24,24);
    });
-   artwork(n,'ItemIcon',skin.frame('front',tab),0,0,104,93);
-   if(selected)artwork(n,'Selected',art.get('check')!,52,50,33,33);
+   const items=wearables.filter(item=>item.slot===tab&&account.homeStyle.owned.includes(item.id)===owned);
+   const indices=[...(owned?[0]:[]),...items.map(item=>item.index)];
+   if(!indices.length)label(parent,'这一栏已收齐',0,-211,430,55,28,ink);
+   indices.forEach((index,i)=>{
+    const item=wearable(tab,index),selected=owned?skin.look[tab]===index:trial?.id===item?.id;
+    const n=card('Item-'+tab+'-'+index,(i-(indices.length-1)/2)*175,-218,157,168,()=>{
+     if(owned){if(selected&&tab==='clothes')return;equip(tab,selected?-1:index);return;}
+     trial=item;render();
+    });
+    artwork(n,'ItemIcon',skin.frame('front',tab,index),0,24,98,79);
+    label(n,item?.name??baseNames[tab],0,-35,145,31,21,ink).isBold=true;
+    if(!owned&&item){artwork(n,'PricePeanut',peanut,-18,-60,24,24);label(n,String(item.price),16,-60,44,28,19,ink);}
+    if(selected)artwork(n,'Selected',art.get('check')!,55,56,26,26);
+   });
+   if(!owned&&trial){
+    const item=trial,reason=styleNeed(account,item);
+    if(reason)label(parent,reason,0,-363,495,54,25,ink);
+    else illustratedButton(parent,'BuyWardrobeItem',account.peanuts<item.price?'还差 '+(item.price-account.peanuts)+' 花生':'买下换上',0,-365,'primary',()=>equip(tab,item.index));
+   }
   }
- }
- render();
+  render();
+ }catch(e){if(isValid(layer,true)){layer.destroy();notify(e instanceof Error?e.message:'衣帽间加载失败');}}
 }

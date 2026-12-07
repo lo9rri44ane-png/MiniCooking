@@ -3,7 +3,6 @@ interface RewardVideo{
  onClose(fn:(result:{isEnded?:boolean})=>void):void;offClose(fn:(result:{isEnded?:boolean})=>void):void;
  onError(fn:(error:unknown)=>void):void;offError(fn:(error:unknown)=>void):void;
 }
-export const rewardedVideoConfig={wechatAdUnitId:''};
 export interface MiniSDK {
     getAccountInfoSync?:()=>{miniProgram?:{envVersion?:string}};
     createRewardedVideoAd?: (options:{adUnitId:string})=>RewardVideo;
@@ -19,6 +18,7 @@ export interface PlatformResult {
 export interface PlatformAdapter {
     kind: 'web' | 'wechat' | 'douyin' | 'native';
     readonly testRewards:boolean;
+    readonly canShowRewardedAd:boolean;
     share(title: string): Promise<PlatformResult>;
     login(): Promise<PlatformResult>;
     showRewardedAd(): Promise<PlatformResult>;
@@ -28,6 +28,7 @@ export function createPlatform(environment: {
     tt?: MiniSDK;
     native?: boolean;
     testBuild?: boolean;
+    wechatRewardedAdUnitId?:string;
 }): PlatformAdapter {
     const sdk = environment.wx || environment.tt;
     const kind = environment.wx ? 'wechat' : environment.tt ? 'douyin' : environment.native ? 'native' : 'web';
@@ -40,6 +41,9 @@ export function createPlatform(environment: {
         }catch{return false;}
     }
     const testRewards=isTestVersion();
+    const adUnitId=environment.wechatRewardedAdUnitId?.trim();
+    const canShowRewardedAd=testRewards||!!(adUnitId&&environment.wx?.createRewardedVideoAd);
+    let video:RewardVideo|undefined;
     let pending=false;
     async function showRewardedAd():Promise<PlatformResult>{
 
@@ -50,17 +54,34 @@ export function createPlatform(environment: {
                 await Promise.resolve();
                 return {ok:true,status:'completed',message:'测试版免广告'};
             }
-            if(!environment.wx?.createRewardedVideoAd||!rewardedVideoConfig.wechatAdUnitId)return unsupported();
-            const ad=environment.wx.createRewardedVideoAd({adUnitId:rewardedVideoConfig.wechatAdUnitId});
+            if(!environment.wx?.createRewardedVideoAd||!adUnitId)return {ok:false,status:'unsupported',message:'激励视频暂未开放'};
+            const ad=video??(video=environment.wx.createRewardedVideoAd({adUnitId}));
             return await new Promise<PlatformResult>(resolve=>{
-                const finish=(value:PlatformResult)=>{ad.offClose(close);ad.offError(error);resolve(value);};
-                const close=(value:{isEnded?:boolean})=>finish(value?.isEnded===true?{ok:true,status:'completed'}:{ok:false,status:'cancelled'});
+                let settled=false,showing=false,shown=false,completed=false;
+                const finish=(value:PlatformResult)=>{
+                    if(settled)return;
+                    settled=true;
+                    try{ad.offClose(close);}finally{try{ad.offError(error);}finally{resolve(value);}}
+                };
+                const close=(value:{isEnded?:boolean})=>{
+                    if(settled||completed)return;
+                    if(!showing||value?.isEnded!==true){finish({ok:false,status:'cancelled'});return;}
+                    completed=true;
+                    if(shown)finish({ok:true,status:'completed'});
+                };
                 const error=(e:unknown)=>finish({ok:false,status:'failed',message:String(e)});
-                ad.onClose(close);ad.onError(error);void ad.load().then(()=>ad.show()).catch(error);
+                try{
+                    ad.onClose(close);ad.onError(error);
+                    void ad.load().then(async()=>{
+                        if(settled)return;
+                        showing=true;await ad.show();shown=true;
+                        if(completed)finish({ok:true,status:'completed'});
+                    }).catch(error);
+                }catch(e){error(e);}
             });
         }catch(e){return {ok:false,status:'failed',message:String(e)};}finally{pending=false;}
     }
-    return { kind, testRewards, login: unsupported, showRewardedAd, async share(title) { if (!sdk?.shareAppMessage)
+    return { kind, testRewards,canShowRewardedAd, login: unsupported, showRewardedAd, async share(title) { if (!sdk?.shareAppMessage)
             return unsupported(); try {
             sdk.shareAppMessage({ title });
             return { ok: true, status: 'requested' };

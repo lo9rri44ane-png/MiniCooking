@@ -1,0 +1,161 @@
+{
+  "mode": "cook",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "beforePeanuts": 12,
+  "afterPeanuts": 14,
+  "practice": {
+    "practice": {
+      "cook": {
+        "count": 1,
+        "day": 1
+      }
+    },
+    "shifts": 0,
+    "lastShift": 0,
+    "bountyDay": 1,
+    "games": {
+      "cook": [
+        "1"
+      ]
+    }
+  },
+  "controls": [
+    {
+      "node": "ButtonFace",
+      "frame": "nav",
+      "fitted": [
+        146,
+        62.76959619952494
+      ],
+      "source": [
+        421,
+        181
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ReturnArrow",
+      "frame": "select-back",
+      "fitted": [
+        22,
+        20.555555555555554
+      ],
+      "source": [
+        198,
+        185
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "Level-1",
+      "frame": "key-current",
+      "fitted": [
+        182,
+        97.47169811320755
+      ],
+      "source": [
+        689,
+        369
+      ],
+      "relativeAspect": 0.9999999999999999
+    },
+    {
+      "node": "PerfectTrophy",
+      "frame": "perfect-trophy",
+      "fitted": [
+        25.373737373737377,
+        32
+      ],
+      "source": [
+        157,
+        198
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "Action-菜单",
+      "frame": "pause",
+      "fitted": [
+        75.23232323232322,
+        76
+      ],
+      "source": [
+        196,
+        198
+      ],
+      "relativeAspect": 0.9999999999999999
+    }
+  ],
+  "surfaces": {
+    "PrintBackground": {
+      "left": 0,
+      "bottom": 0,
+      "right": 390,
+      "top": 844,
+      "canvas": [
+        390,
+        844
+      ]
+    },
+    "RestaurantSurround": {
+      "left": -90.45833333333336,
+      "bottom": -6.187499999999951,
+      "right": 480.45833333333337,
+      "top": 850.1875,
+      "canvas": [
+        390,
+        844
+      ]
+    }
+  },
+  "renderedActors": [
+    {
+      "node": "ChefBody",
+      "frame": "hamster/idle_empty/frame_11",
+      "uuid": "b9f128ac-7351-48d7-aad5-0956b0ab99a9@f9941",
+      "sha256": "1ee15629e2d54293614fc5a8b3be9418df66d538697df2652d4023d69c1707a0"
+    },
+    {
+      "node": "CustomerActor-0",
+      "frame": "customers/dog/idle/frame_05",
+      "uuid": "c2828cd9-b2a7-427d-afb8-1ec24361fbd3@f9941",
+      "sha256": "e03e7074020a9964a460ef4a6e296258cb86ab38af778df845940f0b46021c73"
+    }
+  ],
+  "processing": {
+    "track": {
+      "node": "ArtVisual",
+      "frame": "loading-track",
+      "fitted": [
+        152,
+        17.647058823529413
+      ],
+      "source": [
+        646,
+        75
+      ],
+      "relativeAspect": 1
+    },
+    "fill": {
+      "node": "ArtVisual",
+      "frame": "loading-fill",
+      "fitted": [
+        152,
+        17.647058823529413
+      ],
+      "source": [
+        646,
+        75
+      ],
+      "relativeAspect": 1
+    }
+  },
+  "score": {
+    "best": 2,
+    "bestUnassisted": 2
+  },
+  "pageErrors": []
+}

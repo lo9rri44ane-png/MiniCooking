@@ -21,6 +21,13 @@ test('accepted dialogue survives deadline and reload without missed letter',()=>
  s=socialSchedule(readSocial(JSON.stringify(s)),1,900,200000);
  assert.equal(s.visit.line,0);assert.equal(s.letters.some(l=>l.kind==='missed'),false);
 });
+test('睡到次日早晨后，未应门的邻居留下可补领的一封来信',()=>{
+ const knocking=socialSchedule(freshSocial(),1,620,1000);
+ const tomorrow=socialSchedule(knocking,2,480,1050);
+ assert.equal(tomorrow.visit,null);
+ assert.deepEqual(tomorrow.letters.filter(l=>l.kind==='missed'),[{day:1,kind:'missed',npc:'rabbit',read:false}]);
+ assert.equal(socialSchedule(tomorrow,2,481,1550),tomorrow);
+});
 test('neighbor commissions respect discovery, progression and tools; settlement is separate, persisted and once only',()=>{
  const base=initial(0);assert.equal(offerTask(base,1,'berry'),base);
  const s={...base,level:2};

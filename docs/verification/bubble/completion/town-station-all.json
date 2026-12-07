@@ -1,0 +1,982 @@
+{
+  "input": "pointer through home, fishing dock and workstation to stage selection; swap, release, conveyor and jar completion",
+  "canvas": [
+    720,
+    1280
+  ],
+  "levels": [
+    {
+      "level": 1,
+      "name": "河面双穗",
+      "initial": 15,
+      "shots": [
+        {
+          "degrees": -26.79,
+          "current": 0,
+          "next": 0,
+          "color": 0,
+          "swap": false,
+          "bounces": 1,
+          "clear": 9,
+          "dropped": 0,
+          "remaining": 7
+        },
+        {
+          "degrees": -38.96,
+          "current": 1,
+          "next": 1,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 0,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "conveyor": {
+        "frontSize": [
+          696,
+          174
+        ],
+        "maskSize": [
+          696,
+          174
+        ],
+        "beltCount": 9,
+        "firstBeltPositions": [
+          [
+            -129,
+            35
+          ],
+          [
+            -85,
+            37
+          ],
+          [
+            -41,
+            39
+          ],
+          [
+            -107,
+            36
+          ],
+          [
+            -63,
+            38
+          ],
+          [
+            -19,
+            39
+          ]
+        ],
+        "jarDropPositions": [
+          [
+            -212,
+            -426
+          ]
+        ],
+        "visibleJars": [
+          {
+            "center": [
+              -230,
+              -530
+            ],
+            "frontSize": [
+              209,
+              250
+            ],
+            "maskSize": [
+              209,
+              250
+            ],
+            "pile": 0
+          },
+          {
+            "center": [
+              -3,
+              -530
+            ],
+            "frontSize": [
+              209,
+              250
+            ],
+            "maskSize": [
+              209,
+              250
+            ],
+            "pile": 0
+          }
+        ]
+      },
+      "subsidy": 2,
+      "fresh": true,
+      "cleared": [
+        "1"
+      ]
+    },
+    {
+      "level": 2,
+      "name": "挂在枝头",
+      "initial": 24,
+      "shots": [
+        {
+          "degrees": -24.35,
+          "current": 0,
+          "next": 1,
+          "color": 0,
+          "swap": false,
+          "bounces": 1,
+          "clear": 9,
+          "dropped": 3,
+          "remaining": 16
+        },
+        {
+          "degrees": -6.33,
+          "current": 1,
+          "next": 2,
+          "color": 1,
+          "swap": false,
+          "bounces": 0,
+          "clear": 9,
+          "dropped": 3,
+          "remaining": 8
+        },
+        {
+          "degrees": 6.82,
+          "current": 2,
+          "next": 0,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 9,
+          "dropped": 3,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2"
+      ]
+    },
+    {
+      "level": 3,
+      "name": "桥下三色",
+      "initial": 43,
+      "shots": [
+        {
+          "degrees": -26.3,
+          "current": 1,
+          "next": 2,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 2,
+          "remaining": 36
+        },
+        {
+          "degrees": -37.01,
+          "current": 2,
+          "next": 0,
+          "color": 2,
+          "swap": false,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 2,
+          "remaining": 29
+        },
+        {
+          "degrees": 7.79,
+          "current": 0,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 0,
+          "clear": 8,
+          "dropped": 2,
+          "remaining": 22
+        },
+        {
+          "degrees": -23.86,
+          "current": 0,
+          "next": 1,
+          "color": 0,
+          "swap": false,
+          "bounces": 1,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 16
+        },
+        {
+          "degrees": -8.77,
+          "current": 1,
+          "next": 2,
+          "color": 1,
+          "swap": false,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 10
+        },
+        {
+          "degrees": -3.41,
+          "current": 2,
+          "next": 0,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 6,
+          "dropped": 0,
+          "remaining": 5
+        },
+        {
+          "degrees": 6.82,
+          "current": 0,
+          "next": 0,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 6,
+          "dropped": 0,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2",
+        "3"
+      ]
+    },
+    {
+      "level": 4,
+      "name": "两岸回声",
+      "initial": 61,
+      "shots": [
+        {
+          "degrees": 37.99,
+          "current": 0,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 2,
+          "remaining": 54
+        },
+        {
+          "degrees": 4.38,
+          "current": 0,
+          "next": 2,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 21,
+          "dropped": 9,
+          "remaining": 34
+        },
+        {
+          "degrees": 0.49,
+          "current": 2,
+          "next": 2,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 28
+        },
+        {
+          "degrees": -1.95,
+          "current": 2,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 22
+        },
+        {
+          "degrees": 45.29,
+          "current": 2,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 1,
+          "clear": 23,
+          "dropped": 17,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "level": 5,
+      "name": "桥洞里的灯",
+      "initial": 77,
+      "shots": [
+        {
+          "degrees": 35.55,
+          "current": 2,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 1,
+          "clear": 10,
+          "dropped": 2,
+          "remaining": 68
+        },
+        {
+          "degrees": 0,
+          "current": 2,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 0,
+          "clear": 29,
+          "dropped": 20,
+          "remaining": 40
+        },
+        {
+          "degrees": 31.17,
+          "current": 2,
+          "next": 1,
+          "color": 2,
+          "swap": false,
+          "bounces": 1,
+          "clear": 9,
+          "dropped": 0,
+          "remaining": 32
+        },
+        {
+          "degrees": 37.99,
+          "current": 1,
+          "next": 0,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 27,
+          "dropped": 11,
+          "remaining": 6
+        },
+        {
+          "degrees": -8.77,
+          "current": 0,
+          "next": 0,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5"
+      ]
+    },
+    {
+      "level": 6,
+      "name": "潮汐阶梯",
+      "initial": 98,
+      "shots": [
+        {
+          "degrees": -37.99,
+          "current": 0,
+          "next": 1,
+          "color": 0,
+          "swap": false,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 0,
+          "remaining": 91
+        },
+        {
+          "degrees": 3.9,
+          "current": 1,
+          "next": 1,
+          "color": 1,
+          "swap": false,
+          "bounces": 0,
+          "clear": 5,
+          "dropped": 0,
+          "remaining": 87
+        },
+        {
+          "degrees": 3.9,
+          "current": 1,
+          "next": 2,
+          "color": 2,
+          "swap": true,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 81
+        },
+        {
+          "degrees": 4.38,
+          "current": 1,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 75
+        },
+        {
+          "degrees": 31.66,
+          "current": 1,
+          "next": 2,
+          "color": 2,
+          "swap": true,
+          "bounces": 1,
+          "clear": 6,
+          "dropped": 0,
+          "remaining": 70
+        },
+        {
+          "degrees": 0.49,
+          "current": 1,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 64
+        },
+        {
+          "degrees": -3.9,
+          "current": 1,
+          "next": 1,
+          "color": 1,
+          "swap": false,
+          "bounces": 0,
+          "clear": 5,
+          "dropped": 0,
+          "remaining": 60
+        },
+        {
+          "degrees": -1.95,
+          "current": 1,
+          "next": 1,
+          "color": 1,
+          "swap": false,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 0,
+          "remaining": 54
+        },
+        {
+          "degrees": 48.21,
+          "current": 1,
+          "next": 2,
+          "color": 2,
+          "swap": true,
+          "bounces": 1,
+          "clear": 5,
+          "dropped": 0,
+          "remaining": 50
+        },
+        {
+          "degrees": 48.21,
+          "current": 1,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 1,
+          "clear": 26,
+          "dropped": 20,
+          "remaining": 25
+        },
+        {
+          "degrees": 31.66,
+          "current": 1,
+          "next": 2,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 5,
+          "dropped": 0,
+          "remaining": 21
+        },
+        {
+          "degrees": 26.79,
+          "current": 2,
+          "next": 0,
+          "color": 2,
+          "swap": false,
+          "bounces": 1,
+          "clear": 15,
+          "dropped": 8,
+          "remaining": 7
+        },
+        {
+          "degrees": -47.24,
+          "current": 0,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 2,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6"
+      ]
+    },
+    {
+      "level": 7,
+      "name": "双层渔网",
+      "initial": 105,
+      "shots": [
+        {
+          "degrees": -4.87,
+          "current": 0,
+          "next": 2,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 10,
+          "dropped": 0,
+          "remaining": 96
+        },
+        {
+          "degrees": -33.6,
+          "current": 2,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 1,
+          "clear": 13,
+          "dropped": 7,
+          "remaining": 84
+        },
+        {
+          "degrees": -43.34,
+          "current": 2,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 1,
+          "clear": 48,
+          "dropped": 33,
+          "remaining": 37
+        },
+        {
+          "degrees": -13.15,
+          "current": 2,
+          "next": 2,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 11,
+          "dropped": 4,
+          "remaining": 27
+        },
+        {
+          "degrees": 13.15,
+          "current": 2,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 0,
+          "clear": 9,
+          "dropped": 0,
+          "remaining": 19
+        },
+        {
+          "degrees": 8.28,
+          "current": 2,
+          "next": 0,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 8,
+          "dropped": 0,
+          "remaining": 12
+        },
+        {
+          "degrees": -1.95,
+          "current": 0,
+          "next": 1,
+          "color": 1,
+          "swap": true,
+          "bounces": 0,
+          "clear": 8,
+          "dropped": 0,
+          "remaining": 5
+        },
+        {
+          "degrees": -12.18,
+          "current": 0,
+          "next": 0,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 6,
+          "dropped": 0,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "level": 8,
+      "name": "末班船的粮仓",
+      "initial": 141,
+      "shots": [
+        {
+          "degrees": -5.36,
+          "current": 2,
+          "next": 0,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 30,
+          "dropped": 19,
+          "remaining": 112
+        },
+        {
+          "degrees": 0.49,
+          "current": 0,
+          "next": 1,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 12,
+          "dropped": 0,
+          "remaining": 101
+        },
+        {
+          "degrees": -60.39,
+          "current": 1,
+          "next": 1,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 10,
+          "dropped": 0,
+          "remaining": 92
+        },
+        {
+          "degrees": -45.29,
+          "current": 1,
+          "next": 0,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 8,
+          "dropped": 0,
+          "remaining": 85
+        },
+        {
+          "degrees": -3.41,
+          "current": 0,
+          "next": 2,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 13,
+          "dropped": 0,
+          "remaining": 73
+        },
+        {
+          "degrees": -63.31,
+          "current": 2,
+          "next": 2,
+          "color": 2,
+          "swap": false,
+          "bounces": 1,
+          "clear": 10,
+          "dropped": 1,
+          "remaining": 64
+        },
+        {
+          "degrees": 22.4,
+          "current": 2,
+          "next": 0,
+          "color": 0,
+          "swap": true,
+          "bounces": 0,
+          "clear": 12,
+          "dropped": 4,
+          "remaining": 53
+        },
+        {
+          "degrees": -16.07,
+          "current": 2,
+          "next": 1,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 7,
+          "dropped": 2,
+          "remaining": 47
+        },
+        {
+          "degrees": -39.94,
+          "current": 1,
+          "next": 1,
+          "color": 1,
+          "swap": false,
+          "bounces": 1,
+          "clear": 27,
+          "dropped": 16,
+          "remaining": 21
+        },
+        {
+          "degrees": -10.23,
+          "current": 1,
+          "next": 0,
+          "color": 1,
+          "swap": false,
+          "bounces": 0,
+          "clear": 6,
+          "dropped": 0,
+          "remaining": 16
+        },
+        {
+          "degrees": -12.18,
+          "current": 0,
+          "next": 2,
+          "color": 0,
+          "swap": false,
+          "bounces": 0,
+          "clear": 12,
+          "dropped": 6,
+          "remaining": 5
+        },
+        {
+          "degrees": 8.28,
+          "current": 2,
+          "next": 2,
+          "color": 2,
+          "swap": false,
+          "bounces": 0,
+          "clear": 6,
+          "dropped": 0,
+          "remaining": 0
+        }
+      ],
+      "won": true,
+      "heading": {
+        "titleWidth": 201.7142857142857,
+        "titleTextWidth": 181.7142857142857,
+        "guideWidth": 350,
+        "guideTextWidth": 328,
+        "titleToGuide": 2,
+        "guideToFirstRow": 8
+      },
+      "conveyor": {
+        "frontSize": [
+          696,
+          174
+        ],
+        "maskSize": [
+          696,
+          174
+        ],
+        "beltCount": 30,
+        "firstBeltPositions": [
+          [
+            -232,
+            39
+          ],
+          [
+            -188,
+            39
+          ],
+          [
+            -210,
+            39
+          ],
+          [
+            -166,
+            39
+          ],
+          [
+            -188,
+            39
+          ],
+          [
+            -144,
+            39
+          ]
+        ],
+        "jarDropPositions": [
+          [
+            210,
+            -431
+          ],
+          [
+            210,
+            -421
+          ]
+        ],
+        "visibleJars": [
+          {
+            "center": [
+              -230,
+              -530
+            ],
+            "frontSize": [
+              209,
+              250
+            ],
+            "maskSize": [
+              209,
+              250
+            ],
+            "pile": 0
+          },
+          {
+            "center": [
+              -3,
+              -530
+            ],
+            "frontSize": [
+              209,
+              250
+            ],
+            "maskSize": [
+              209,
+              250
+            ],
+            "pile": 0
+          },
+          {
+            "center": [
+              228,
+              -530
+            ],
+            "frontSize": [
+              209,
+              250
+            ],
+            "maskSize": [
+              209,
+              250
+            ],
+            "pile": 30
+          }
+        ]
+      },
+      "subsidy": 0,
+      "fresh": true,
+      "cleared": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ]
+    }
+  ],
+  "doubleSwapChecked": true,
+  "pageErrors": [],
+  "engineErrors": []
+}

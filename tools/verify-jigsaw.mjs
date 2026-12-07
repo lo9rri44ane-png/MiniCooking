@@ -1,17 +1,14 @@
 import {chromium} from 'playwright';
 import {mkdir,readFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {clickRepair,enterRepair,repairContext,repairPoint} from './verify-jigsaw-entry.mjs';
 const out='docs/verification/jigsaw';await mkdir(out,{recursive:true});
 const route=JSON.parse(await readFile('tests/jigsaw-route.json'));
 const browser=await chromium.launch({channel:'msedge',args:['--use-angle=swiftshader','--enable-webgl']});
 try{
- const p=await browser.newPage({viewport:{width:500,height:880}});
+ const p=await browser.newPage(repairContext);
  p.on('pageerror',e=>console.error(e.message));
- await p.goto('http://127.0.0.1:7456',{waitUntil:'domcontentloaded'});
- for(const title of ['Banner-jigsaw','Level-1']){
-  let hit=false;for(let k=0;k<350&&!hit;k++){hit=await p.evaluate(async title=>{if(!window.System)return false;const c=await System.import('cc'),b=c.director?.getScene()?.getComponentsInChildren(c.Button).find(b=>b.node.activeInHierarchy&&b.node.name===title);if(!b)return false;b.node.emit(c.Button.EventType.CLICK);return true;},title);if(!hit)await p.waitForTimeout(200);}assert.ok(hit,title);
- }
- let loaded=false;for(let i=0;i<200&&!loaded;i++){loaded=await p.evaluate(async()=>{const c=await System.import('cc');return !!c.director?.getScene()?.getComponentsInChildren(c.UITransform).find(t=>t.node.name==='BoardInput');});if(!loaded)await p.waitForTimeout(200);}assert.ok(loaded,'board loaded');
+ await enterRepair(p,1);await repairPoint(p,'BoardInput');
  const points=await p.evaluate(async()=>{
   const c=await System.import('cc'),scene=c.director.getScene(),page=scene.getComponentsInChildren(c.UITransform).find(t=>t.node.name==='JigsawPage');
   const cam=scene.getComponentInChildren(c.Canvas).cameraComponent,cv=document.querySelector('#GameCanvas'),r=cv.getBoundingClientRect();
@@ -58,25 +55,22 @@ try{
    await slidePiece(m);
    await p.waitForFunction(count=>window.jigsawStatus().labels.includes(String(count)),38-route.indexOf(m)-1);
   }
-  await p.waitForFunction(()=>window.jigsawStatus().badges[1]==='parrot11');
+  await p.waitForFunction(()=>window.jigsawStatus().badges[1]==='parrot-guide');
   const rendered=await p.evaluate(()=>window.mergeFrames);
   assert.ok(rendered.length>2);
   assert.ok(rendered.every(names=>names==='parrot-q0,parrot-q1,parrot-q2,parrot-q3'),JSON.stringify(rendered));
   console.log('Two rapid pair merges and final join: four unique visible quadrants across',rendered.length,'frames');
  }else if(process.argv.includes('--rapid')){
-  const click=async name=>p.evaluate(async name=>{
-   const c=await System.import('cc'),b=c.director.getScene().getComponentsInChildren(c.Button).find(b=>b.node.activeInHierarchy&&b.node.name===name);
-   assertButton(b,name);function assertButton(b,name){if(!b)throw Error('Missing '+name);}b.node.emit(c.Button.EventType.CLICK);
-  },name);
-  await click('wand');
-  await p.screenshot({path:out+'/wand-selection.png'});
+  const click=name=>clickRepair(p,name);
+  await click('Tool-wand');
+  await p.locator('#GameCanvas').screenshot({path:out+'/wand-selection.png'});
   await click('SelectPiece-0');
   // Slide the parrot while the hamster is still celebrating.
   await p.mouse.move(...points[26]);await p.mouse.down();await p.mouse.move(...points[34]);await p.mouse.up();
   let status=await p.evaluate(()=>window.jigsawStatus());assert.ok(status.labels.includes('37'));assert.deepEqual(status.goals,[false,true]);
-  await click('wand');await click('SelectGoal-1');
-  await p.waitForFunction(()=>window.jigsawStatus().labels.includes('两座奖杯收齐啦！'),{},{timeout:20000});
-  status=await p.evaluate(()=>window.jigsawStatus());assert.deepEqual(status.badges,['hamster11','parrot11']);assert.deepEqual(status.goals,[false,false]);assert.ok(await p.evaluate(()=>window.simultaneousAward),'frame-matched sweep overlaps coloured tile fade');console.log('Rapid input during award accepted; second award completed in sequence.');
+  await click('Tool-wand');await click('SelectGoal-1');
+  await p.waitForFunction(()=>window.jigsawStatus().labels.includes('旧物修好啦！'),{},{timeout:20000});
+  status=await p.evaluate(()=>window.jigsawStatus());assert.deepEqual(status.badges,['hamster-guide','parrot-guide']);assert.deepEqual(status.goals,[false,false]);assert.ok(await p.evaluate(()=>window.simultaneousAward),'frame-matched sweep overlaps coloured tile fade');console.log('Rapid input during award accepted; second award completed in sequence.');
  }else{
  const sampleHint=()=>p.evaluate(async()=>{
   const c=await System.import('cc'),goal=c.director.getScene().getComponentsInChildren(c.UITransform).find(t=>t.node.name==='Goal-0').node;
@@ -84,7 +78,7 @@ try{
  });
  const samples=[];for(let k=0;k<9;k++){samples.push(await sampleHint());await p.waitForTimeout(170);}
  assert.ok(Math.max(...samples)-Math.min(...samples)>25,'goal silhouette breathes');console.log('goal opacity samples',samples);
- await p.screenshot({path:out+'/start.png'});assert.deepEqual((await p.evaluate(()=>window.jigsawStatus())).badges,['hamster-shadow','parrot-shadow']);
+ await p.locator('#GameCanvas').screenshot({path:out+'/start.png'});assert.deepEqual((await p.evaluate(()=>window.jigsawStatus())).badges,['hamster-shadow','parrot-shadow']);
  const lowerInFront=()=>p.evaluate(async()=>{
   const c=await System.import('cc'),pieces=c.director.getScene().getComponentsInChildren(c.UITransform).find(t=>t.node.name==='JigsawPage').node.getChildByName('Pieces');
   return pieces.getChildByName('Group-0').getSiblingIndex()>pieces.getChildByName('Group-1').getSiblingIndex();
@@ -97,9 +91,9 @@ try{
   for(const [dx,dy] of m.route){c+=dx+8*dy;await p.mouse.move(...points[c],{steps:3});}
   await p.mouse.up();await p.waitForTimeout(1120);
   const shown=await p.evaluate(()=>window.poses.filter(s=>s.size).length);
-  if(shown>awards){await p.screenshot({path:out+'/award-'+shown+'.png'});awards=shown;await p.waitForTimeout(4200);}
+  if(shown>awards){await p.locator('#GameCanvas').screenshot({path:out+'/award-'+shown+'.png'});awards=shown;await p.waitForTimeout(4200);}
   if(awards===1&&!undoChecked){
-   await p.evaluate(async()=>{const c=await System.import('cc'),n=c.director.getScene().getComponentsInChildren(c.Button).find(b=>b.node.name==='undo');n.node.emit(c.Button.EventType.CLICK);});
+   await clickRepair(p,'Tool-undo');
    const undone=await p.evaluate(()=>window.jigsawStatus());
    assert.deepEqual(undone.goals,[true,true]);assert.deepEqual(undone.badges,['hamster-shadow','parrot-shadow']);assert.ok(undone.labels.includes(String(38-i)));
    let cell=m.from;await p.mouse.move(...points[cell]);await p.mouse.down();
@@ -110,6 +104,6 @@ try{
  }
  const final=await p.evaluate(()=>({status:window.jigsawStatus(),poses:window.poses.map(s=>[...s])}));console.log(JSON.stringify(final));
  const stops=await p.evaluate(()=>window.goalStops);assert.ok(stops.length>=2&&stops.every(x=>typeof x==='number'&&x<.01),'silhouette must hide exactly at landing: '+JSON.stringify(stops));
- assert.deepEqual(final.status.goals,[false,false]);assert.deepEqual(final.status.badges,['hamster11','parrot11']);assert.ok(!final.status.labels.some(s=>s.endsWith('/2')));assert.ok(final.poses.every((s,i)=>s.length===1&&s[0]===['hamster11','parrot11'][i]));await p.screenshot({path:out+'/completed.png'});
+ assert.deepEqual(final.status.goals,[false,false]);assert.deepEqual(final.status.badges,['hamster-guide','parrot-guide']);assert.ok(!final.status.labels.some(s=>s.endsWith('/2')));assert.ok(final.poses.every((s,i)=>s.length===1&&s[0]===['hamster-guide','parrot-guide'][i]));await p.locator('#GameCanvas').screenshot({path:out+'/completed.png'});
  }
 }finally{await browser.close();}

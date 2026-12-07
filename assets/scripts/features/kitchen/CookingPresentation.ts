@@ -19,8 +19,8 @@ export class CookingPresentation {
   if(!this.alive(valid)||!isValid(device))return false;
   const progress=this.create('CookingProgress',140,38),visual=device.getChildByName('DeviceArt'),base=visual?.scale.clone();
   try{
-   this.image(progress,'CookingProgressTrack','ui/work_track',0,0,140,45);
-   const fillNode=this.image(progress,'CookingProgressFill','ui/work_fill',0,0,118,24),fill=fillNode.getChildByName('ArtVisual')!.getComponent(Sprite)!;
+   this.image(progress,'CookingProgressTrack','ui/work_track',0,0,152,29);
+   const fillNode=this.image(progress,'CookingProgressFill','ui/work_fill',0,0,152,29),fill=fillNode.getChildByName('ArtVisual')!.getComponent(Sprite)!;
    fill.trim=false;fill.type=Sprite.Type.FILLED;fill.fillType=Sprite.FillType.HORIZONTAL;fill.fillStart=0;fill.fillRange=0;
    return await this.wait(seconds,()=>valid()&&isValid(device),t=>{progress.setPosition(this.point(device,true));fill.fillRange=t;if(visual&&base&&isValid(visual)){const wave=Math.sin(t*Math.PI*12);visual.setScale(base.x*(1+.055*wave),base.y*(1-.04*wave),base.z);}});
   }finally{if(visual&&base&&isValid(visual))visual.setScale(base);this.remove(progress);}

@@ -1,0 +1,275 @@
+{
+  "styleReference": "art/home-social/source/home-actions.png",
+  "assets": [
+    {
+      "resource": "art/latest/merge/worktop",
+      "source": "art/merge-kitchen/source/worktop.png",
+      "size": [
+        720,
+        1280
+      ],
+      "sha256": "8e13c84f8fbd05d523c08782f08865d802ec6ffe480e250ebe8493dd0c0318b6"
+    },
+    {
+      "resource": "art/latest/merge/bread1",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "b2c845d69a5952cc013a497f8205ccbab766dd2409b6e9b8f63d1b9a7b09b220"
+    },
+    {
+      "resource": "art/latest/merge/bread2",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "b7c185ab6ccc8223543b28201d3ad86013ccd365392f7b6329b54d3092d4f569"
+    },
+    {
+      "resource": "art/latest/merge/bread3",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "31875aa472754c3ae03a23ce6dd74e1dec1b1a1e330fe627c9616507ae0a84ac"
+    },
+    {
+      "resource": "art/latest/merge/bread4",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "ce6b86ec114f76b94fe7f8da648d50a0c7dbccac1c4ea613d93976adb33e02e4"
+    },
+    {
+      "resource": "art/latest/merge/bread5",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "3bfc8ad2655671cf3b402bbb87dc6ed7821e8163ce4880e67c93245ec7a10478"
+    },
+    {
+      "resource": "art/latest/merge/berry1",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "54a53bf2a4251fb1104aad46dd0d353c93c2f987e5245bb952a8cdf3c1d95e26"
+    },
+    {
+      "resource": "art/latest/merge/berry2",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "1ce76595aa0c4f692861c02217e5000a18c3bcaf3bc79ad398edf7adeb4dba96"
+    },
+    {
+      "resource": "art/latest/merge/berry3",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "50271295f18003f909b690f85803f9e6bfdeca8a01db3aada635680e227052b1"
+    },
+    {
+      "resource": "art/latest/merge/berry4",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "1980982411d5866ff06145dacb0552c36cf9354f7b8d171c6b419dc2a2201ae8"
+    },
+    {
+      "resource": "art/latest/merge/berry5",
+      "source": "art/merge-kitchen/source/food.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "ac631840d7c657c4918215869b487067312b32928022a0ea1914d4670f77879e"
+    },
+    {
+      "resource": "art/latest/merge/steamer1",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "0f24e694a4c25597599f59f08dc9ff0f25bb8ef77b1873dd13f4a2ad3f812019"
+    },
+    {
+      "resource": "art/latest/merge/steamer2",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "430d3c61dfb39b6f4681ab6c34d1ab523c0069a80a11fa81f505b41b2873931d"
+    },
+    {
+      "resource": "art/latest/merge/rice1",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "2fdcda0cc1b4ea91c96c1f003b7939f39afb062c22773c25743f33b69725067a"
+    },
+    {
+      "resource": "art/latest/merge/rice2",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "b3b39e013104b7f21d0177b8533c5a309b329abaca70111807ecb200c9e3590c"
+    },
+    {
+      "resource": "art/latest/merge/rice3",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "8d7cef2bc2ed5bfd37163640707fcc71076699a473a201d8b7e4fbd65ac5506b"
+    },
+    {
+      "resource": "art/latest/merge/rice4",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "7fc3ac71c2a05097706115e426ef1a0d69afcdbddbc66c4a27d20d724f630e92"
+    },
+    {
+      "resource": "art/latest/merge/rice5",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "cdd317aeab522215d39bd51d49f533cad5260028a41d8559fedabf9991b9b73b"
+    },
+    {
+      "resource": "art/latest/merge/lunch-parcel",
+      "source": "art/merge-kitchen/source/steam.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "3a8f2ac532cb08926edd0e1e2b93c996bfaa626c1a21efd5e9ea8ed4c771bcf4"
+    },
+    {
+      "resource": "art/latest/merge/frame",
+      "source": "art/merge-kitchen/source/board.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "519b26e6438f53e5aa7d8e56e0b92d0a263f118c98003c031dbdc75cdae06066"
+    },
+    {
+      "resource": "art/latest/merge/oven",
+      "source": "art/merge-kitchen/source/board.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "1eb562cd7b992e50f0dcb9de93cae0b57d30e44d5060e51d0431741e91c697e3"
+    },
+    {
+      "resource": "art/latest/merge/basket",
+      "source": "art/merge-kitchen/source/board.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "5fe1eb2392688a585b3c2468f43a410d6891ffb7d92bc39d93403e2ab450822e"
+    },
+    {
+      "resource": "art/latest/merge/peanut",
+      "source": "art/merge-kitchen/source/board.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "c362d1c213e774364877bbad5d3d8ea92dce4ff0a8ae95747fdd4c10d73324ef"
+    },
+    {
+      "resource": "art/latest/merge/crate",
+      "source": "art/merge-kitchen/source/locked-crate.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "5a06aba3f243f67151632dfd8a00378aceaf5f689e07b63cbe3ded0932eb0e57"
+    },
+    {
+      "resource": "art/latest/merge/tile-a",
+      "source": "art/merge-kitchen/source/tiles.png",
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "56e8b535530b7fa111d07b02caf6dade2660c4400055a08bc21c108c7591c0bd"
+    },
+    {
+      "resource": "art/latest/merge/tile-b",
+      "source": "art/merge-kitchen/source/tiles.png",
+      "size": [
+        192,
+        192
+      ],
+      "sha256": "4f6c4d46f548f3412d4ad46bc4bafc08d48506c196c09d41d9a5c703c737c57f"
+    },
+    {
+      "resource": "art/latest/merge/rabbit",
+      "source": "art/merge-kitchen/source/guests.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "ce166c55ba8d8d2dd04cac3a1d29a49bd2054dd0040849206f195bf52f37393b"
+    },
+    {
+      "resource": "art/latest/merge/bear",
+      "source": "art/merge-kitchen/source/guests.png",
+      "size": [
+        256,
+        256
+      ],
+      "sha256": "f7d5a8551167f63033bc343b0af33580406cf16383ef74552c7f2b0f10de0144"
+    },
+    {
+      "resource": "art/latest/merge/order-slip",
+      "source": "art/merge-kitchen/source/order-slip.png",
+      "size": [
+        392,
+        224
+      ],
+      "sha256": "f846836c4fa6beb97901a7f1612269d83ebaa3f8e0a7618305159c2c8e4aa545"
+    },
+    {
+      "resource": "art/latest/merge/guide",
+      "source": "art/merge-kitchen/source/guide.png",
+      "size": [
+        700,
+        154
+      ],
+      "sha256": "a538d372b19ed6a40cfca969d0eb89cb812803678c257b33262e99505cbbb6a0"
+    }
+  ]
+}

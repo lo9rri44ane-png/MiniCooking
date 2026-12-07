@@ -1,4 +1,5 @@
 import {game,Game,sys} from 'cc';
+import {wakingDay} from './FirstWeek';
 
 const key='minicooking.home-clock.v1';
 const minuteMs=500; // 30 real seconds per world hour.
@@ -24,4 +25,16 @@ export function readHomeTime(){
  const minutes=8*60+Math.floor(current(now)/minuteMs);
  const pad=(v:number)=>String(v).padStart(2,'0');
  return {minute:minutes%1440,day:1+Math.floor(minutes/1440),time:pad(Math.floor(minutes/60)%24)+':'+pad(minutes%60)};
+}
+
+export function restUntilMorning(fromDay:number){
+ const t=readHomeTime();
+ if(t.day!==fromDay)return t;
+ const wake=wakingDay(fromDay,Math.floor(t.minute/60));if(wake===null)throw Error('白天还有活动，18:00 后再休息');
+ const morning=(wake-1)*1440*minuteMs,now=Date.now();
+ sys.localStorage.setItem(key,String(morning));
+ elapsed=morning;
+ if(activeSince!==null)activeSince=now;
+ lastSave=now;
+ return readHomeTime();
 }

@@ -1,30 +1,58 @@
+"""Export illustrated rails, lock and crumbs at their original aspect ratios."""
 from pathlib import Path
-from PIL import Image, ImageChops, ImageDraw
-import numpy as np
-root=Path(__file__).resolve().parent
-image=Image.open(root/'source/mechanisms.png').convert('RGBA')
-assert image.size==(1536,1024)
-def save(key,im,width):
-    bounds=im.getchannel('A').point(lambda a:255 if a>10 else 0).getbbox()
-    x,y,r,b=bounds
-    im=im.crop((max(0,x-3),max(0,y-3),min(im.width,r+3),min(im.height,b+3)))
-    h=round(im.height*width/im.width)
-    im.resize((width,h),Image.Resampling.LANCZOS).save(root/'exports'/f'{key}.png')
-for key,box,width in [
-    ('rail-cookie',(0,0,760,355),284),('rail-locked',(0,355,760,697),284),
-    ('rail-arrow',(0,700,760,1024),284),('rail-star',(768,700,1536,1024),72)]:
-    save(key,image.crop(box),width)
-for name,seed in zip('abc',[(920,205),(1130,220),(1370,220)]):
-    mask=image.getchannel('A').point(lambda a:255 if a>8 else 0)
-    ImageDraw.floodfill(mask,seed,128)
-    mask=mask.point(lambda a:255 if a==128 else 0)
-    shard=image.copy();shard.putalpha(ImageChops.multiply(mask,image.getchannel('A')))
-    save('crumb-'+name,shard,75)
-gate=image.crop((770,355,1536,697))
-r,g,b,_=np.asarray(gate).astype('int16').transpose(2,0,1)
-gold=Image.fromarray(np.uint8((r>b+10)&(g>b))*255)
-lock=gate.copy();lock.putalpha(ImageChops.multiply(gate.getchannel('A'),gold))
-save('rail-open-lock',lock,104)
-wood=gate.copy();wood.putalpha(ImageChops.subtract(gate.getchannel('A'),gold))
-for name,x0,x1 in [('left',0,375),('right',375,766)]:
-    save('rail-open-'+name,wood.crop((x0,0,x1,342)),115)
+from PIL import Image, ImageDraw, ImageOps
+
+root = Path(__file__).resolve().parent
+project = root.parents[2]
+runtime = project / 'assets/resources/art/latest/jigsaw'
+proof = project / 'docs/verification/jigsaw/illustrated'
+proof.mkdir(parents=True, exist_ok=True)
+sheet = Image.open(root / 'source/repair-gates.png').convert('RGBA')
+frames = {}
+
+
+def cell(column, row):
+    area = (column*sheet.width//4, row*sheet.height//2, (column+1)*sheet.width//4, (row+1)*sheet.height//2)
+    part = sheet.crop(area)
+    alpha = part.getchannel('A').point(lambda a: 0 if a < 7 else 255 if a > 249 else a)
+    part.putalpha(alpha)
+    return part.crop(alpha.getbbox())
+
+
+def save(name, frame, width):
+    frame.thumbnail((width, round(width*frame.height/frame.width)), Image.Resampling.LANCZOS)
+    frame.save(runtime / (name+'.png'), optimize=True)
+    frames[name] = frame
+
+
+for i, name in enumerate(['rail-cookie','rail-arrow','rail-locked','rail-open-lock']):
+    save(name, cell(i,0), 108 if i == 3 else 256)
+half = cell(0,1)
+save('rail-open-left', ImageOps.mirror(half), 126)
+save('rail-open-right', half, 126)
+save('crumb-a', cell(1,1), 75)
+crumb = cell(2,1)
+save('crumb-b', crumb.copy(), 68)
+save('crumb-c', ImageOps.mirror(crumb).rotate(30,Image.Resampling.BICUBIC,expand=True), 62)
+save('rail-star', cell(3,1), 72)
+
+poster = Image.new('RGB', (5*218, 3*110))
+for y, background in enumerate(['#FFF1D8','#493D38','#9CBBB3']):
+    for i, (key, frame) in enumerate(frames.items()):
+        # Pair the two matching gate halves and the smaller crumbs in each strip.
+        slot = i if i<4 else 4 if i<6 else i-6
+        if i < 6:
+            x=(slot*218)+(4 if i==4 else 112 if i==5 else 0)
+            box_width=105 if i in (4,5) else 212
+            max_height=65
+            if i!=5:
+                ImageDraw.Draw(poster).rectangle((slot*218,y*110,(slot+1)*218-1,(y+1)*110-1),fill=background)
+            frame=frame.copy()
+            frame.thumbnail((box_width,max_height),Image.Resampling.LANCZOS)
+            poster.paste(frame,(x+(box_width-frame.width)//2,y*110+(68-frame.height)//2),frame)
+        else:
+            frame=frame.copy()
+            frame.thumbnail((38,36),Image.Resampling.LANCZOS)
+            poster.paste(frame,(slot*218+(218-frame.width)//2,y*110+71),frame)
+poster.save(proof/'mechanisms.jpg', quality=93)
+print('10 illustrated workshop parts exported')

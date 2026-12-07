@@ -1,0 +1,12 @@
+{
+  "partial": {
+    "labels": [
+      "体力",
+      "7/10",
+      "09:56"
+    ],
+    "active": false,
+    "enabled": true,
+    "face": "EnergyResting"
+  }
+}

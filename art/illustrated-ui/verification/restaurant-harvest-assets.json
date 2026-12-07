@@ -1,0 +1,90 @@
+[
+  {
+    "key": "breakfast",
+    "source": "art/illustrated-ui/source/restaurant-harvest/breakfast.png",
+    "target": "assets/resources/art/latest/backgrounds/battle.png",
+    "width": 941,
+    "height": 1672,
+    "sha256": "ea1bd0643386a6956403ba524575dc9fd473b2aa130c3484b1cac7ac3ed07b8f",
+    "sourceSha256": "26d557819deb266d98665811f935c4bae4470dcd3e232a0de2ca3995b5be4318",
+    "uuid": "73f417c1-0eac-4897-8eba-68cb8d6281a5",
+    "spriteUuid": "73f417c1-0eac-4897-8eba-68cb8d6281a5@f9941"
+  },
+  {
+    "key": "street",
+    "source": "art/illustrated-ui/source/restaurant-harvest/street.png",
+    "target": "assets/resources/art/latest/backgrounds/street_battle.png",
+    "width": 720,
+    "height": 1280,
+    "sha256": "d144dedfa5429b0503788065745a57dc8f981166ba266278923dbada9af50d85",
+    "sourceSha256": "5cbb55d6210cec1b95654b4ddf5d7e554852bcb0b34a0ba37e15f924e70e5c9b",
+    "uuid": "105a99c2-b920-443b-8284-7d9de5b0bdda",
+    "spriteUuid": "105a99c2-b920-443b-8284-7d9de5b0bdda@f9941"
+  },
+  {
+    "key": "garden",
+    "source": "art/illustrated-ui/source/restaurant-harvest/garden.png",
+    "target": "assets/resources/art/latest/harvest/garden.jpg",
+    "width": 941,
+    "height": 1672,
+    "sha256": "a8c38994944cec77fd19b520b71aafe483128e302a8ced0e21238e093492eea3",
+    "sourceSha256": "2bf71aec183746549041ffb9b2875e4d4b99b8a21217826cf4863e24900fffa4",
+    "uuid": "fdbc19f7-ae28-4f78-8f4b-95fce28bd96d",
+    "spriteUuid": "fdbc19f7-ae28-4f78-8f4b-95fce28bd96d@f9941"
+  },
+  {
+    "key": "pantry",
+    "source": "art/illustrated-ui/source/restaurant-harvest/pantry.png",
+    "target": "assets/resources/art/latest/harvest/pantry/scene.jpg",
+    "width": 1024,
+    "height": 1820,
+    "sha256": "263238af28bec654db83dbe3aae48f626e3289628e4b0d98da0c79c2aa071926",
+    "sourceSha256": "3567d95dcdd13511e7c39d112a3e9cc96aca9ff6fa5688e61ecf7727ef7314fa",
+    "uuid": "d7c5c5f6-76b8-4163-81db-b632a5d95620",
+    "spriteUuid": "d7c5c5f6-76b8-4163-81db-b632a5d95620@f9941"
+  },
+  {
+    "key": "shelf-restaurant",
+    "source": "art/illustrated-ui/source/restaurant-harvest/shelf-restaurant.png",
+    "target": "assets/resources/art/latest/select/shelf-restaurant.png",
+    "width": 752,
+    "height": 250,
+    "sha256": "bc6215e78f5611a8fbebc1bebc61a04e56eae86caf0787bae6849aa1382ebb1a",
+    "sourceSha256": "86b07882aa293d5b646e39fc5610fd62c1b399e18a9f7fb9e5618f2bb280534f",
+    "uuid": "3a115d83-a877-41d8-8155-23fd42e6c90d",
+    "spriteUuid": "3a115d83-a877-41d8-8155-23fd42e6c90d@f9941"
+  },
+  {
+    "key": "shelf-harvest",
+    "source": "art/illustrated-ui/source/restaurant-harvest/shelf-harvest.png",
+    "target": "assets/resources/art/latest/select/shelf-harvest.png",
+    "width": 736,
+    "height": 248,
+    "sha256": "cfbdab0e8f423f6287b957ac10431815c46a39e88a73deb7eaa9d334eb403d92",
+    "sourceSha256": "f89d950d3782f72f8854c3961d84129d45c907f35509c47b08731ec904600e5c",
+    "uuid": "1a49309b-3cbe-4de6-aaa0-a40087f8cbfd",
+    "spriteUuid": "1a49309b-3cbe-4de6-aaa0-a40087f8cbfd@f9941"
+  },
+  {
+    "key": "breakfast-surround",
+    "source": "art/illustrated-ui/source/restaurant-harvest/breakfast-surround.png",
+    "target": "assets/resources/art/latest/backgrounds/breakfast-surround.jpg",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "2b8a103511e0a5ee1340d350227538f013cfcd294e50d3ccf0f7d1355c1d8bfb",
+    "sourceSha256": "df5b1548631c1ae7c4c3546bfe99c083b35e078bd146c801f73316960dfc694a",
+    "uuid": "67f37246-8c65-4b81-b7a3-a929caed8eda",
+    "spriteUuid": "67f37246-8c65-4b81-b7a3-a929caed8eda@f9941"
+  },
+  {
+    "key": "street-surround",
+    "source": "art/illustrated-ui/source/restaurant-harvest/street-surround.png",
+    "target": "assets/resources/art/latest/backgrounds/street-surround.jpg",
+    "width": 1024,
+    "height": 1536,
+    "sha256": "25ed65ac60aa6dbc4fd673c15d3fd42336807bc51df547923f6e1854875fc020",
+    "sourceSha256": "7fba7c3b149cfc517bb955f3d1460c1f20eff81d782c9e138ff53bdd9c9a24ac",
+    "uuid": "b22aa69f-a692-4c65-907e-78c7a0493dba",
+    "spriteUuid": "b22aa69f-a692-4c65-907e-78c7a0493dba@f9941"
+  }
+]

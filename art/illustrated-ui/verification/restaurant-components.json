@@ -1,0 +1,462 @@
+[
+  {
+    "key": "ingredients/leaf",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/leaf.png",
+    "width": 256,
+    "height": 242,
+    "uuid": "848110b3-199d-4e5f-9b27-164c46226fcd",
+    "sha256": "fc80cc6e6ef61e8202f44d0c10ffe598d340fbd6f83180caa0229b084ee5d1e6",
+    "previousSha256": "852052de05c9b86684eed1e13c621b4d7d88fc406fbce5da02f3a23f4e05ff1a"
+  },
+  {
+    "key": "ingredients/tomato",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/tomato.png",
+    "width": 250,
+    "height": 240,
+    "uuid": "2e735213-b9da-4ced-9227-0a9ca64d045e",
+    "sha256": "355fad5e3cf01de268e4ccb5e1244bec1f5dc8a9f3097cf67c89f8340b7e222e",
+    "previousSha256": "d6d815e69a7d955dd7b647b91a63359dc01f096d1bf4846d14e113bd88d313dd"
+  },
+  {
+    "key": "ingredients/bread",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/bread.png",
+    "width": 240,
+    "height": 241,
+    "uuid": "8a055152-9303-46c6-a2aa-cd2aacdc2707",
+    "sha256": "d8237d123772be6d761bfd50048cf978a933b6f4ae0846b5735c04a71dc618ca",
+    "previousSha256": "6e31f268e19d5a6cf23c6c11056c875ae273fa17e1e789b2e1e5a55c1feb25b8"
+  },
+  {
+    "key": "ingredients/cheese",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/cheese.png",
+    "width": 226,
+    "height": 225,
+    "uuid": "385505dd-5e30-422c-afc9-0f08ac6f762f",
+    "sha256": "bcd3147075b5d2d03bf4dca2423d604a7aad69156d70f3315e020425f1c6d28e",
+    "previousSha256": "5ece9afd93a320b438852a08324c6985c42af1034c84627428821e301b50dc56"
+  },
+  {
+    "key": "ingredients/water",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/water.png",
+    "width": 193,
+    "height": 230,
+    "uuid": "9f6a1f83-c4eb-4910-9960-0d3265dc0f28",
+    "sha256": "7b9b178bca029e1100d222886bd3a303e47072448574bce8afb155c1c9a17e8a",
+    "previousSha256": "fd55aadea666fb7239018dcd08fd2fdb5c95d2965612b3c7b739d677fcd8c6b6"
+  },
+  {
+    "key": "ingredients/berry",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/berry.png",
+    "width": 228,
+    "height": 256,
+    "uuid": "5c9ca93a-7c2c-4da9-8ff3-4f576d864718",
+    "sha256": "423159cbd3fa646af23d5b0caa1fcfac46ac5f34c41aacb09167861e1d14870e",
+    "previousSha256": "9e667a9e7306f89482c674adade27063aa38242e18d0044b5e78fbf97d8c3938"
+  },
+  {
+    "key": "ingredients/meat",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/meat.png",
+    "width": 256,
+    "height": 209,
+    "uuid": "cc28f964-3297-4bc2-a1c7-0ac392237d5a",
+    "sha256": "81dc29b46b968ffeee0945ff259516cd0a13f95ebae893abba63f6a48c736b37",
+    "previousSha256": "eaf816f2560c5cc575fb49609dfabce1c8ac58d243ea7b70f156d585790e6a78"
+  },
+  {
+    "key": "ingredients/egg",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/egg.png",
+    "width": 162,
+    "height": 189,
+    "uuid": "13ae4b24-fe9f-4d3f-9370-a5ff8dc0550f",
+    "sha256": "0f38d1569eb3cdbdf38b2623f6e66f7d154a55d595414b8dd8b7797dd65cb503",
+    "previousSha256": "77ac23233785a3c4c0f15af9cf985b379dd196d504bf2b18bc35ffe0bd060567"
+  },
+  {
+    "key": "ingredients/milk",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/milk.png",
+    "width": 139,
+    "height": 256,
+    "uuid": "6a07cc33-27c0-4844-8383-cd81263b1451",
+    "sha256": "701583efbcb372b1a94d680d0148d840492fc6fd22036509b9a7542e25887c44",
+    "previousSha256": "d7ddf36bf4fd091dc6d593185fcd6ae2b5cb033300090733e3cc65029e745867"
+  },
+  {
+    "key": "ingredients/coffee",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/coffee.png",
+    "width": 244,
+    "height": 186,
+    "uuid": "c4b3417c-79f9-4a78-8353-20baba82745b",
+    "sha256": "8a4f7a54f656fd667bd319933bf12318526f69a248167f1ab4f309503fa1d9b0",
+    "previousSha256": "5aa3dc3057011ad5a2c76e8b46fbe732d838da7a6486881e176e64f55cb119e6"
+  },
+  {
+    "key": "ingredients/fish",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/fish.png",
+    "width": 264,
+    "height": 196,
+    "uuid": "fe9da95c-4f77-4cd6-8feb-09a01b626fd9",
+    "sha256": "67071abe09cf9b2fbdc008fd4a077e8b280b87d20f82a82e69fc489c956faba4",
+    "previousSha256": "2696bc1d0040b988cf29596baed0495db946cc48562f56174556afece8515d44"
+  },
+  {
+    "key": "ingredients/rice",
+    "source": "ingredients",
+    "target": "assets/resources/art/latest/ingredients/rice.png",
+    "width": 232,
+    "height": 208,
+    "uuid": "02f73229-d3e0-41a3-8965-4a6d7edba7d0",
+    "sha256": "db8b805a9634163f59b5ee03586f6127587b2f71498506f3325dd998b7f3ce49",
+    "previousSha256": "1d6a9aaf71f8e8beb27f414256935d5caf9920e733fb58ece77ee79f9ca2ce4a"
+  },
+  {
+    "key": "dishes/salad",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/salad.png",
+    "width": 256,
+    "height": 220,
+    "uuid": "05e7213c-cdb8-4034-87d1-28489d4cd95a",
+    "sha256": "f400c8b215b8124c31abba29e0090bfa449b0c45fcce17d263b436e74fd1abd0",
+    "previousSha256": "b082594dae28015508636ec2bc28f10a19ccd53a6fcc53b7fb751110d1f9010c"
+  },
+  {
+    "key": "dishes/toast",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/toast.png",
+    "width": 256,
+    "height": 214,
+    "uuid": "1827c5b7-6a3d-469d-b778-b8c1bb98e89a",
+    "sha256": "5d7837dd95af97e9742bc928757a5752b7a996484b84995efd3c6d77f5737181",
+    "previousSha256": "8a56d783c49797a170883c21ac2008735c35242ef64bdcd1df2535c3fe552752"
+  },
+  {
+    "key": "dishes/deluxe",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/deluxe.png",
+    "width": 256,
+    "height": 221,
+    "uuid": "a7960049-21c7-4478-9ba9-1f8f50803aa9",
+    "sha256": "401a1639e8a90e8d2eed59d609169ed601d423bc4747c0db61c26943d41f57ac",
+    "previousSha256": "6897601df076df64788d0a8c53dc53dee887d79a2b172ddb48d2a11ba94eb6ef"
+  },
+  {
+    "key": "dishes/juice",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/juice.png",
+    "width": 172,
+    "height": 256,
+    "uuid": "62a4395a-e66f-4f6a-b1e1-6a4f3796c3fc",
+    "sha256": "54fd624a82333d27a9d4f0699f2084a6edcd361ab1c4e3e63d0b703cd70a20c9",
+    "previousSha256": "f67d1bb7de0cf794d464a7e56ee0a4216c1032505f9637dfc175eccf8251ab60"
+  },
+  {
+    "key": "dishes/burger",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/burger.png",
+    "width": 256,
+    "height": 246,
+    "uuid": "bfe511d0-4156-47b4-b354-3aab827a99d8",
+    "sha256": "d1e079c4cb8998ea417b714be38f789f3844fed5c5625d92e38560f92ef67c34",
+    "previousSha256": "57345ae0ab982241fad06df98210838a7e220d1393a2b4e4f4d92a8471f08bb3"
+  },
+  {
+    "key": "dishes/eggtoast",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/eggtoast.png",
+    "width": 285,
+    "height": 212,
+    "uuid": "2a4b1c8e-3bb8-4cc3-8128-129575faf3df",
+    "sha256": "eacee23a3b5df1db516d4e9388d759f9a181785300dcef8aca690387961ee3e6",
+    "previousSha256": "9f58e663e7e51f43813f711fb6c3c2e4b3ca3abf2a0fba95af8f863e9a07e5f9"
+  },
+  {
+    "key": "dishes/coffee",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/coffee.png",
+    "width": 240,
+    "height": 213,
+    "uuid": "a30fa96f-e2e3-4d62-ab30-90767dfdeb70",
+    "sha256": "227b8ce0a44266f865e82b3109838ba6f741153bc75fe5c34b32af84772c03b8",
+    "previousSha256": "430360f09b1883f7b2d71ab564c8044e0b86e9bbe4d810c741bf12c7a414651d"
+  },
+  {
+    "key": "dishes/fishrice",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/fishrice.png",
+    "width": 299,
+    "height": 209,
+    "uuid": "aff7430b-b66c-4dba-be57-99267b292464",
+    "sha256": "283b2f5ca7ba31a847062c275d4ae6b91deb9566c31b986364d8d0298a7df20d",
+    "previousSha256": "f5a3c8f172239e2be6f6feb8c58852164f627fe4706960b89d02419a47da7813"
+  },
+  {
+    "key": "dishes/platter",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/platter.png",
+    "width": 253,
+    "height": 215,
+    "uuid": "7c63afae-e3da-47ec-b554-a62a7498e5a3",
+    "sha256": "190a8057006c88e8242a44f80ddfb9b56f5a6dbe600611d6b4b47325442d3b4e",
+    "previousSha256": "10f9e2134899fe6cf4030476e37b06cf05d248f3cd71fce51653b18cb726ee6a"
+  },
+  {
+    "key": "dishes/milkberry",
+    "source": "dishes",
+    "target": "assets/resources/art/latest/dishes/milkberry.png",
+    "width": 173,
+    "height": 269,
+    "uuid": "38f33261-bc38-41d8-8fd1-ad2502a5aa7b",
+    "sha256": "8b87a1738410e410b9e73ee01790cbc908e08d92c5bf8648fa8ee7b1819489d1",
+    "previousSha256": "c549f7cdee098efceef41693305599f84e5947f0b1eee3dbc844bc66f6b77ca5"
+  },
+  {
+    "key": "devices/table",
+    "source": "tools",
+    "target": "assets/resources/art/latest/devices/table.png",
+    "width": 256,
+    "height": 239,
+    "uuid": "34462425-cb22-4dae-a684-7cc941e6be73",
+    "sha256": "04677d924d9f9919828c9ebe94d9feccc0b031fd399f83b2af8db0f38f91ba0e",
+    "previousSha256": "070c5b0fc28cdb5fadca6f6ebe94657bf17268c5d4803f7eebc73c31a6dd97f9"
+  },
+  {
+    "key": "devices/pan",
+    "source": "tools",
+    "target": "assets/resources/art/latest/devices/pan.png",
+    "width": 254,
+    "height": 256,
+    "uuid": "6c612f64-7efe-4de5-9365-ab3d98876fe1",
+    "sha256": "81ac1b64566fce1d685940c12f397288347b9858e80f9e9fa1a8f71fd02f1d07",
+    "previousSha256": "99a77483636ac426b375f57f74d3066665adc5294f7b4a8a3ed09488878bc2ed"
+  },
+  {
+    "key": "devices/drink",
+    "source": "tools",
+    "target": "assets/resources/art/latest/devices/drink.png",
+    "width": 191,
+    "height": 256,
+    "uuid": "03d5a358-7426-47d8-a645-58ab8d19f3dc",
+    "sha256": "12c17c07e218e295ce907ec78a7014806444280ffc43b2d8eb5a7f11ea767570",
+    "previousSha256": "80401d0eb41111cabd7afb61c083f4b9e5d57b4a2a5d085f7615cda874f7ab3a"
+  },
+  {
+    "key": "board/wall",
+    "source": "tools",
+    "target": "assets/resources/art/latest/board/wall.png",
+    "width": 243,
+    "height": 256,
+    "uuid": "b1bc8c34-0bc2-48ea-ab73-7e3a735f4b49",
+    "sha256": "c9053bc48d6a285e5f97d5249235c40ca555c121b3b71caeebf2b08354f1500e",
+    "previousSha256": "9ef7354953e3c3ef8d48c6ff252f390d803f527980160fd50cbe4eaea1272ccf"
+  },
+  {
+    "key": "ui/common/bag_slot",
+    "source": "tools",
+    "target": "assets/resources/art/latest/ui/common/bag_slot.png",
+    "width": 256,
+    "height": 255,
+    "uuid": "1aa7ce72-e3b4-4241-9480-857dd1ac59c5",
+    "sha256": "81f460da34fc54cf3f379ae8cf1a304d677d77ae050f8a4db38103eabcbb043b",
+    "previousSha256": "101afa54fcee4eb82c4b6dbff18cc62a85b109ea94be5e206d210d488dd9bb2a"
+  },
+  {
+    "key": "board/station_mat",
+    "source": "tools",
+    "target": "assets/resources/art/latest/board/station_mat.png",
+    "width": 576,
+    "height": 354,
+    "uuid": "c43c5cb7-a1dd-4bce-84e3-1e22c52f4448",
+    "sha256": "c5a8ef9019251fdd24bfd1424432885da6c420b0016ac7358a58eb791b0ec769",
+    "previousSha256": "e61022f82a7648d68760261b33bd47e8584e1be06b5d34381ab705f6b6b85627"
+  },
+  {
+    "key": "board/mechanics/stop_pad",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/stop_pad.png",
+    "width": 257,
+    "height": 208,
+    "uuid": "ea116122-001b-4931-963d-4c3a2148f60d",
+    "sha256": "c6dd0ef6da7aa3f715387e9067f443689f91eb2b8578069a2f34edeeb4421968",
+    "previousSha256": "07ab958376d801e7baa16400ba4767ae88a2b5e35e2838dfbd53767ca9394ab2"
+  },
+  {
+    "key": "board/mechanics/stop_pad_used",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/stop_pad_used.png",
+    "width": 255,
+    "height": 207,
+    "uuid": "3625292e-9629-4f5e-adaa-882905d5bea5",
+    "sha256": "c28f04b8b100185bfe8aae8c86a322f24fcfc7415a5878e5f51be59bb46b8715",
+    "previousSha256": "2c41cf0b049909b485d33ab941e63e5244e073c4d7fc1dc3a36a45ec0d40df1f"
+  },
+  {
+    "key": "board/mechanics/switch_off",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/switch_off.png",
+    "width": 248,
+    "height": 201,
+    "uuid": "c4548e3d-74e2-4ecd-a8a1-3ae4d8b6efef",
+    "sha256": "41af24ba7fbeb488e7823f38628892b341005110f47796351becd3462ef637b6",
+    "previousSha256": "c7c7b892c1351c8b6404a7ce8fd215ef83842f4af6e35c5ac691264b71474f8e"
+  },
+  {
+    "key": "board/mechanics/switch_on",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/switch_on.png",
+    "width": 249,
+    "height": 201,
+    "uuid": "a6660c6b-81e4-4035-8680-de9019df7c0b",
+    "sha256": "62f8711a3234649b740eb7c8b365a8c99056ac6be37eb755b09b15d7ff209621",
+    "previousSha256": "0cc35b15be53413f6ac59a510d26061a365765d9af7c6f5d249fe44cf5588172"
+  },
+  {
+    "key": "board/mechanics/door_closed",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/door_closed.png",
+    "width": 295,
+    "height": 210,
+    "uuid": "007fe997-336b-4ce6-a791-287517428462",
+    "sha256": "16114afb89621bdceb2cbdbb7cdba63b300e12daed0db3f98e4cc97183ba0362",
+    "previousSha256": "5ca6bb2aef376e7d317670df0138863d31797d9c06a47e88e757623af8ef09f4"
+  },
+  {
+    "key": "board/mechanics/door_open",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/door_open.png",
+    "width": 262,
+    "height": 211,
+    "uuid": "19ae749d-ad8e-4795-a77f-83d715b62fd4",
+    "sha256": "4cd658f9c891d704fadba3c5a75a9b4d88044325604eb755768ffdb935337e40",
+    "previousSha256": "f903656c473d92ab779dfcd137e62f50acaa151ceaa841b5c17db564ee2ae939"
+  },
+  {
+    "key": "board/mechanics/conveyor_up",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/conveyor_up.png",
+    "width": 262,
+    "height": 210,
+    "uuid": "6b087857-4776-48b4-9912-5b59a0c6afc7",
+    "sha256": "29e55009e1cee5e8462dd266a4a3668acdc2ec1a0aa7d10b6a149d72bba5e0ca",
+    "previousSha256": "90c3c854ca7c9aa8c13f803208491c4aeb6b05adf6313d2ca376345030c075e3"
+  },
+  {
+    "key": "board/mechanics/conveyor_right",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/conveyor_right.png",
+    "width": 265,
+    "height": 210,
+    "uuid": "7e53c54d-3108-41b0-a54a-307934f55308",
+    "sha256": "1142738ffdf8b8ac93bd3c459e910909a8c7a0cd45786be5ac29a384e3194ffc",
+    "previousSha256": "4a8927040616c6dcfd6f202b2ed9ea01eb9a44b71b48a8bd365a5f67dfc532c9"
+  },
+  {
+    "key": "board/mechanics/conveyor_down",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/conveyor_down.png",
+    "width": 248,
+    "height": 210,
+    "uuid": "9565fc2b-393b-45ce-b22e-0d230be89ebb",
+    "sha256": "d7886461a79bc2ad338b76d13dfdcc638aee9cb339e27988f558ff53ac4fc55c",
+    "previousSha256": "152278187e8ec7dfe643ec5f7c66d746f36a67304c7c5bc4da787a0549f4882c"
+  },
+  {
+    "key": "board/mechanics/conveyor_left",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/board/mechanics/conveyor_left.png",
+    "width": 259,
+    "height": 210,
+    "uuid": "7adea908-deb8-486e-89b1-81a2d28d632c",
+    "sha256": "b3a95a4be0ba7a55c2fac325f18dacd651c6bac114f70718462652c04c67b3ba",
+    "previousSha256": "a3540402771d0af3b0b91304fa643dbebc23ea21b04e6c45e4a1988008cb7b7f"
+  },
+  {
+    "key": "restaurant/steps-badge",
+    "source": "mechanisms",
+    "target": "assets/resources/art/latest/restaurant/steps-badge.png",
+    "width": 348,
+    "height": 174,
+    "uuid": "92505f20-db17-4628-9031-349f5894e03a",
+    "sha256": "58f61768cab3e0cd8c2d3d8d70c27175b9cdbca2fe27b4e29c4cd77135e38703",
+    "previousSha256": null
+  },
+  {
+    "key": "ui/common/order_bubble",
+    "source": "order",
+    "target": "assets/resources/art/latest/ui/common/order_bubble.png",
+    "width": 800,
+    "height": 513,
+    "uuid": "8d1a95ac-74cc-4c2c-ab6c-dac3dc9fb276",
+    "sha256": "976dc5585e3134f0033bf35986976f6cb18af6878f6e1659210e53dd5c4dae7d",
+    "previousSha256": "cecc718e38b6ebdab0d3cd672e902c0b69f5df4e7e167fa55adc5cd8ecf176f2"
+  },
+  {
+    "key": "board/board_4",
+    "source": "board-material",
+    "target": "assets/resources/art/latest/board/board_4.png",
+    "width": 620,
+    "height": 600,
+    "uuid": "b83fbc33-4afa-485e-bccd-b697fdec3622",
+    "sha256": "10a761d21539ad7801030694f289b1a111ca3048f00c70ee0b168dbdb774303c",
+    "previousSha256": "51b77234d3f08d3760841ae2e5057442fd5b3f2738e4e6f20426e53fd95561f0"
+  },
+  {
+    "key": "board/board_5",
+    "source": "board-material",
+    "target": "assets/resources/art/latest/board/board_5.png",
+    "width": 620,
+    "height": 600,
+    "uuid": "1e9d6dd2-909d-4a41-84d8-0f7d38551541",
+    "sha256": "ba87bf4ba9325ce4429543882e0355b7c12124df66abbfac2cfc66a9150de4a1",
+    "previousSha256": "d5c842a1c9d49e33bc28742bd076bd05683486829d22e783f205a9bef086bd0b"
+  },
+  {
+    "key": "board/board_6",
+    "source": "board-material",
+    "target": "assets/resources/art/latest/board/board_6.png",
+    "width": 620,
+    "height": 600,
+    "uuid": "4bf30f78-a867-41c7-9b79-b84a30ac8598",
+    "sha256": "969f0fa50f57d5007a051d0ea4ecf6f4c624d4c7ede4330e70bfecb89aec79ab",
+    "previousSha256": "03bdfee9e74684e91eeb236becfa87ac53c9263840bb185268c40db86101c130"
+  },
+  {
+    "key": "board/street_board_4",
+    "source": "board-material",
+    "target": "assets/resources/art/latest/board/street_board_4.png",
+    "width": 620,
+    "height": 600,
+    "uuid": "73a74224-b7bf-483f-b135-08268f4b6bff",
+    "sha256": "4a591caa65a49e2765bc16a8956105ad0630a0ead032490c3b5c290df78a8a70",
+    "previousSha256": "ef16e41f47c2a0d7b1a33876b338d2ac586b45bb638a2f9d52a53699b9f3fbe4"
+  },
+  {
+    "key": "board/street_board_5",
+    "source": "board-material",
+    "target": "assets/resources/art/latest/board/street_board_5.png",
+    "width": 620,
+    "height": 600,
+    "uuid": "206f1e22-dcf3-4146-84d9-37c2746c58d0",
+    "sha256": "eb31a0fa709539118f030b43c3ed11ab35beb9bbb5f60c6d6d5d939e0106cebb",
+    "previousSha256": "200fb0ad0cef41bd63434fb6029a3180afb4d69b42e1f0c611eec139db8ff25d"
+  },
+  {
+    "key": "board/street_board_6",
+    "source": "board-material",
+    "target": "assets/resources/art/latest/board/street_board_6.png",
+    "width": 620,
+    "height": 600,
+    "uuid": "0c0b4440-d40b-4948-9cd4-6c9e4b6f6caf",
+    "sha256": "3409668df08d8bb745b53538309ce27cb8dfa222edaa8bfa3f96af6df2ca9f89",
+    "previousSha256": "fa5425c7b8eaf37272a23f3d508ecce01c965f875110f9dce5819ae464d6c846"
+  }
+]

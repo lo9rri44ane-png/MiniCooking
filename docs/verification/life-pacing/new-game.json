@@ -1,0 +1,14 @@
+{
+  "paper": [
+    532,
+    328
+  ],
+  "guides": [
+    "meal",
+    "bag",
+    "merge",
+    "workbench"
+  ],
+  "daytimeSleep": false,
+  "errors": []
+}

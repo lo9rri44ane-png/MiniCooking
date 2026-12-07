@@ -1,0 +1,19 @@
+{
+  "reference": "art/home-social/source/home-actions.png",
+  "runtime": "assets/resources/art/latest/jigsaw",
+  "export": "art/jigsaw/export.py",
+  "pieceSize": 160,
+  "pigments": "assets/scripts/features/jigsaw/JigsawPage.ts#tileColour",
+  "groups": [
+    {"source":"collection/source/souvenirs-round.png","subjects":["hamster","parrot","bear","cat"],"parts":[4,4,4,4]},
+    {"source":"collection/source/souvenirs-wide.png","subjects":["rabbit","fox","turtle","otter"],"parts":[6,6,8,8]},
+    {"source":"mechanisms/source/repair-gates.png","frames":["rail-cookie","rail-arrow","rail-locked","rail-open-lock","rail-open-left","rail-open-right","crumb-a","crumb-b","crumb-c","rail-star"]},
+    {"source":"../illustrated-ui/source/jigsaw-workshop.png","frames":["background"]},
+    {"source":"../illustrated-ui/source/jigsaw-tools.png","frames":["undo","restart","wand","plinth","tile"]},
+    {"source":"../illustrated-ui/source/long-shelf.png","frames":["shelf"]},
+    {"source":"../illustrated-ui/source/small-signs.png","frames":["counter"]}
+  ],
+  "historicalSources":"source-history.zip",
+  "proof":"docs/verification/jigsaw/illustrated",
+  "replay":"tools/verify-jigsaw-campaign.mjs"
+}

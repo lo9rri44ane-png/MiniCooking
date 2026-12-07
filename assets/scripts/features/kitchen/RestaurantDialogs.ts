@@ -7,7 +7,7 @@ import {rewardButton} from './RewardButton';
 
 type Kind='pause'|'win'|'steps'|'full'|'lost';
 interface Actions {
- perfect:boolean;trophyHint:()=>void;stats:string; gm:boolean; preview:boolean;
+ perfect:boolean;trophyHint:()=>void;stats:string;practice:string;gm:boolean;preview:boolean;
  close:()=>void; primary:()=>void; secondary:()=>void; debug?:()=>void;
 }
 const headings={pause:'暂停',win:'关卡完成',steps:'没步数了',full:'食材装不下了',lost:'挑战失败'};
@@ -18,6 +18,7 @@ export function roundDialog(page:Node,kind:Kind,actions:Actions){
  const overlay=uiNode(page,'RestaurantDialog',0,0,720,1280);
  overlay.addComponent(BlockInputEvents);
  const shade=overlay.addComponent(Graphics);shade.fillColor=new Color(17,26,52,155);shade.rect(-360,-640,720,1280);shade.fill();
+ coverShade(overlay);
  const pause=kind==='pause',w=pause?572:608,h=pause?202:460;
  const panel=roundImage(overlay,'sheet',0,0,w,h,'DialogSurface');
  caption(panel,headings[kind],0,h/2-49,w-130,42).node.name='DialogTitle';
@@ -28,19 +29,17 @@ export function roundDialog(page:Node,kind:Kind,actions:Actions){
  function buttonPair(left:string,right:string,y:number){
   for(const [title,key,x,run] of [[left,'secondary',-137,actions.secondary],[right,'primary',137,actions.primary]] as const){
    const node=roundImage(panel,key,x,y,247,72,'Dialog-'+title);
-   const titleLabel=caption(node,title,0,1,220,32,'#FFFFFF');
-   if(key==='secondary'){
-    const outline=titleLabel.node.getComponent(LabelOutline)||titleLabel.node.addComponent(LabelOutline);
-    outline.color=new Color(153,103,39);outline.width=1.5;
-   }
+   caption(node,title,0,1,178,28,'#4E3828');
    hit(node,guard(run));
   }
  }
   if(actions.debug)gmButton(overlay,'ReviveGM','关卡 GM',-h/2-50,guard(actions.debug));
  if(pause){buttonPair('退出','继续',-40);return overlay;}
  const portrait=kind==='win'?'joy':kind==='lost'?'sad':kind;
- const actor=roundImage(panel,portrait,0,kind==='win'?49:29,248,kind==='win'?177:210,'ResultHamster');
+ const receipt=kind==='win'&&!!actions.practice;
+ roundImage(panel,portrait,0,kind==='win'?(receipt?43:49):29,248,kind==='win'?(receipt?152:177):210,'ResultHamster');
  if(kind==='win'){
+  if(receipt)caption(panel,actions.practice,0,135,w-96,21,'#765034').node.name='ResultPractice';
   const trophy=roundImage(panel,'trophy',-153,-67,48,43,'ResultTrophy');
   trophy.getComponent(Sprite)!.grayscale=!actions.perfect;
   hit(trophy,guard(actions.trophyHint));
@@ -55,3 +54,4 @@ export function roundDialog(page:Node,kind:Kind,actions:Actions){
  }
  return overlay;
 }
+import {coverShade} from '../../framework/cocos/ScreenBackdrop';

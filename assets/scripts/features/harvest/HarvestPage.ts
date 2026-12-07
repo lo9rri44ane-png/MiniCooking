@@ -1,32 +1,26 @@
 import {registerCollectionRound,settleCollectionRound} from '../kitchen/SharedEnergy';
 import {levelSelection} from '../kitchen/LevelSelection';
+import {riverClears,settleRiverGame} from '../kitchen/RiverGameLink';
+import {illustratedNav} from '../../framework/cocos/IllustratedControls';
+import {coverScreen,touchLocal} from '../../framework/cocos/ScreenBackdrop';
 import {KitchenSound} from '../kitchen/KitchenSound';
 import {pixelField,Transport} from './HarvestTransport';
-import {makeRack,mouthX,rackY,stencil} from './HarvestJars';
+import {makeRack,makeTrough,mouthX,rackY,stencil} from './HarvestJars';
 import {Pattern,prepareField} from './HarvestCampaign';
-import {Color, LabelOutline, Button, Rect, Size, Mask, EventTouch, JsonAsset, Node, resources, Sprite, SpriteFrame, tween, Tween, UITransform, Vec3} from 'cc';
+import {Color, LabelOutline, Rect, Size, Mask, EventTouch, JsonAsset, Node, resources, Sprite, SpriteFrame, tween, Tween, UITransform, Vec3} from 'cc';
 import {UIService, uiNode} from '../../framework/cocos/UIService';
-import {action, choicePanel, label, root, rect, pageHeading, pageArt} from '../kitchen/KitchenUI';
+import {choicePanel, label, root, rect} from '../kitchen/KitchenUI';
 import {animationPlayer, playKitchenClip} from '../kitchen/KitchenAnimationLibrary';
 import {contactAt, CROPS, Harvest} from './Harvest';
 
 const directory='art/latest/harvest/butterfly/';
 const grains=Array.from(CROPS);
 const pantry='art/latest/harvest/pantry/';
-export function harvestKeys(belt:boolean,selected:number){
-        const keys=['garden','soil-tile','cloth-pocket','cloth-front','open-glass','glass-wall','cork','neck-tag',...CROPS.slice(0,3).map(c=>'ripe-'+c),...grains,'paw','dust','soil','leaves','impact','glint'];
-        const newArt=['scene','plaque','board-mask','tube-mask','tube-front','jar-back','jar-mask','jar-front','base-'+selected];
-        newArt.push('whole-grains');
-        if(belt)keys.push(...newArt);
+function harvestKeys(belt:boolean,selected:number){
+    const newArt=['scene','board-mask','tube-mask','tube-front','jar-back','jar-mask','jar-front','base-'+selected,'whole-grains'];
+    const bag=['garden','soil-tile','cloth-pocket','cloth-front','open-glass','glass-wall','neck-tag','leaves',...CROPS.slice(0,3).map(c=>'ripe-'+c)];
+    const keys=[...grains,'cork','paw','dust','impact','glint',...(belt?newArt:bag)];
     return {keys,newArt};
-}
-export function harvestPaths(count:number){
- const paths=new Set<string>();
- for(const belt of [true,false])for(let i=0;i<(belt?count:1);i++){
-  const {keys,newArt}=harvestKeys(belt,i);
-  for(const k of keys)paths.add((belt&&(newArt.includes(k)||grains.some(c=>c===k))?pantry:k==='garden'?'art/latest/harvest/':directory)+k);
- }
- return [...paths];
 }
 function loadFrame(key:string,pantryAsset=false):Promise<SpriteFrame>{
     return new Promise((resolve,reject)=>resources.load((pantryAsset?pantry:key==='garden'?'art/latest/harvest/':directory)+key+'/spriteFrame',SpriteFrame,(e,f)=>e?reject(e):resolve(f)));
@@ -45,10 +39,12 @@ export function registerHarvest(ui:UIService){
     let selected=0,belt=true;
     ui.register('harvest',async()=>{
         const patterns=(await loadLevel(belt)).json as Pattern[];
-        return levelSelection('HarvestSelect','harvest',patterns.map((_,i)=>({number:i+1,current:i===selected,
-         run:()=>{selected=i;void ui.go('harvest-play');}})),()=>void ui.go('demo-select'),{tab:{title:belt?'传送带':'布袋',run:()=>{belt=!belt;selected=0;void ui.go('harvest');}}});
+        const prefix=belt?'belt:':'bag:',cleared=riverClears('grow');
+        return levelSelection('HarvestSelect','harvest',patterns.map((_,i)=>({number:i+1,current:i===selected,cleared:cleared.includes(prefix+(i+1)),
+         run:()=>{selected=i;void ui.go('harvest-play');}})),()=>void ui.go('town-garden'),{tab:{title:belt?'传送带':'布袋',run:()=>{belt=!belt;selected=0;void ui.go('harvest');}}});
     });
     registerCollectionRound(ui,'harvest-play','harvest',async()=>{
+        const levelKey=(belt?'belt:':'bag:')+(selected+1);
         const {keys,newArt}=harvestKeys(belt,selected);
         const [frames,data]=await Promise.all([Promise.all(keys.map(k=>loadFrame(k,belt&&(newArt.includes(k)||grains.some(c=>c===k))))),loadLevel(belt)]);
         const bagY=belt?-144:-278;
@@ -59,20 +55,18 @@ export function registerHarvest(ui:UIService){
         const transport=pixel?new Transport(game,pixel.capacity):undefined;
         const page=root('HarvestPage');
         const pic=(parent:Node,key:string,x:number,y:number,w:number,h:number,name=key)=>image(parent,name,art.get(key)!,x,y,w,h);
-        pic(page,belt?'scene':'garden',0,0,720,1280);
+        coverScreen(pic(page,belt?'scene':'garden',0,0,720,1280));
         const cols=pixel?.cols??1,rows=pixel?.rows??1;
         const sx=belt?685/(cols*level.pitch):.94,sy=belt?514/(rows*level.pitch):.94;
         const yc=belt?220:32+90*sy,Y=(v:number)=>yc+(v-90)*sy;
         let board=page;
+        const title=label(page,belt&&selected===4?'蝴蝶拼画':level.name,0,belt?512:549,292,52,38,'#603823');title.isBold=true;
         if(belt){
-            label(page,selected===4?'蝴蝶拼画':level.name,0,512,260,52,38,'#603823').isBold=true;
-            const back=pic(page,'plaque',-267,586,156,46,'BackToMaps');back.addComponent(Button);
-            label(back,'‹ 选关',0,0,114,38,23,'#683E2A');
-            back.on(Button.EventType.CLICK,()=>void ui.go('harvest'));
+            illustratedNav(page,'BackToMaps','选关',-263,581,()=>void ui.go('harvest'));
             board=stencil(page,'PictureFrameMask',art.get('board-mask')!,0,yc,685,514);
             pic(board,'base-'+selected,0,0,685,514);
         }else{
-            pageHeading(page,level.name,549);action(page,'选关',-281,548,134,60,()=>void ui.go('harvest'));
+            illustratedNav(page,'BackToMaps','选关',-263,548,()=>void ui.go('harvest'));
             rect(page,'FieldBorder',0,113,659,661,'#97724B',25);
             const soil=rect(page,'FieldMap',0,114,646,646,'#B58B62',20);
             const terrain=uiNode(soil,'TerrainTiles',0,0,640,640);terrain.addComponent(Mask);
@@ -125,10 +119,8 @@ export function registerHarvest(ui:UIService){
         let beltLabel:ReturnType<typeof label>|undefined,bin:Node|undefined;
         if(transport){
             // The same registered contour is shared by the interior and the painted front glass.
-            const cavity=stencil(page,'TroughSilhouetteMask',art.get('tube-mask')!,-8,-131,686,129);
-            bin=uiNode(cavity,'LooseIngredients',8,bagY+131,655,100);
-            pic(page,'tube-front',-8,-131,686,129);
-            beltLabel=label(page,'',0,-52,390,32,25,'#FFF6DB');beltLabel.isBold=true;
+            bin=makeTrough(page,pic,art.get('tube-mask')!,bagY);
+            beltLabel=label(page,'',0,-49,390,32,25,'#FFF6DB');beltLabel.isBold=true;
             const outline=beltLabel.node.getComponent(LabelOutline)??beltLabel.node.addComponent(LabelOutline);
             outline.width=3;outline.color=new Color(94,55,32);
         }
@@ -202,8 +194,8 @@ export function registerHarvest(ui:UIService){
             }else if(game.status==='playing')pose(!belt&&game.load>=4?'idle_full':'idle_empty');
         }
         function aim(e:EventTouch){
-            const p=e.getUILocation(),v=page.getComponent(UITransform)!.convertToNodeSpaceAR(new Vec3(p.x,p.y));
-            tx=Math.max(-308,Math.min(308,v.x/sx));ty=Math.max(-218,Math.min(398,90+(v.y-yc)/sy));follow();
+            const v=touchLocal(world,e);
+            tx=Math.max(-308,Math.min(308,v.x));ty=Math.max(-218,Math.min(398,v.y));follow();
         }
         touch.on(Node.EventType.TOUCH_START,(e:EventTouch)=>{if(finger===null&&game.status==='playing'){finger=e.getID()??0;aim(e);}});
         touch.on(Node.EventType.TOUCH_MOVE,(e:EventTouch)=>{if(finger===(e.getID()??0))aim(e);});
@@ -228,8 +220,17 @@ export function registerHarvest(ui:UIService){
             }
             plants.forEach((v,i)=>{if(v.n.active){const p=game.plants[i],dist=Math.hypot(p.x-x,p.y-y);if(!belt||dist<75||v.n.angle!==v.tilt)v.n.angle=v.tilt+(belt?0:Math.sin(time*2+i*.2)*2)+Math.max(0,58-dist)*(p.x>x?-.28:.28);}});
             shake=Math.max(0,shake-dt*9);board.setPosition(shake*2.8*Math.sin(time*105), (belt?yc:0)+shake*1.8*Math.cos(time*87));
-            if(!shown&&time>finish&&!inFlight&&!rack.busy){shown=true;settleCollectionRound(page,game.status==='won');sound.play(game.status==='won'?'win':'lose');choicePanel(page,game.status==='won'?'粮仓装满啦！':(belt?'输送槽满啦':'粮袋装满啦'),game.status==='won'?level.name+'已收完。':'先收当前粮罐需要的颜色。',[
-                {title:'再玩本关',run:()=>void ui.go('harvest-play')},{title:'选择粮田',run:()=>void ui.go('harvest')}],false);}
+            if(!shown&&time>finish&&!inFlight&&!rack.busy){
+                shown=true;
+                const won=game.status==='won';
+                settleCollectionRound(page,won);
+                sound.play(won?'win':'lose');
+                let message=won?level.name+'已收完。':'先收当前粮罐需要的颜色。';
+                if(won)try{const receipt=settleRiverGame('grow',levelKey);if(receipt)message+='\n'+receipt;}
+                catch(e){ui.notify('通关有效，但实践保存失败：'+String(e));}
+                choicePanel(page,won?'粮仓装满啦！':(belt?'输送槽满啦':'粮袋装满啦'),message,[
+                    {title:'再玩本关',run:()=>void ui.go('harvest-play')},{title:'选择粮田',run:()=>void ui.go('harvest')}],false);
+            }
         }
         player.schedule(tick,0);
         return {node:page,dispose:()=>{sound.dispose();rack.dispose();player.unschedule(tick);player.stop();page.once(Node.EventType.NODE_DESTROYED,()=>grainFrames.forEach(f=>f.destroy()));for(const n of active)Tween.stopAllByTarget(n);}};

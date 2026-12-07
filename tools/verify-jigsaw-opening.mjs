@@ -1,21 +1,19 @@
 import {chromium} from 'playwright';
 import {mkdir,writeFile} from 'node:fs/promises';
 import assert from 'node:assert/strict';
+import {enterRepair,repairContext} from './verify-jigsaw-entry.mjs';
 const out='docs/verification/jigsaw/opening';
 await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'msedge',args:['--use-angle=swiftshader','--enable-webgl']});
 try{
- const p=await browser.newPage({viewport:{width:500,height:880}});
- p.on('pageerror',e=>console.log('ERROR',e.message));await p.goto('http://127.0.0.1:7456',{waitUntil:'domcontentloaded'});
- for(const name of ['Banner-jigsaw','Level-7']){
-  let ok=false;
-  for(let i=0;i<250&&!ok;i++){
-   ok=await p.evaluate(async name=>{
-    if(!window.System)return false;
-    const c=await System.import('cc'),scene=c.director.getScene();
-    const button=scene?.getComponentsInChildren(c.Button).find(b=>b.node.activeInHierarchy&&b.node.name===name);
-    if(!button)return false;
-    if(name==='Level-7'){
+ const p=await browser.newPage(repairContext),errors=[];
+ p.on('pageerror',e=>errors.push(e.message));
+ await enterRepair(p,7,async()=>{
+  const heading=await p.evaluate(async()=>{const c=await System.import('cc'),node=c.director.getScene().getComponentsInChildren(c.UITransform).find(t=>t.node.name==='SelectTitle'&&t.node.activeInHierarchy).node;return node.getComponentInChildren(c.Label).string;});
+  assert.equal(heading,'旧物修补');
+  await p.locator('#GameCanvas').screenshot({path:'docs/verification/jigsaw/illustrated/selection.png'});
+  await p.evaluate(async()=>{
+    const c=await System.import('cc');
      window.captures={};window.bannerAlpha=[];
      c.director.on(c.Director.EVENT_AFTER_DRAW,()=>{
       const page=c.director.getScene()?.getComponentsInChildren(c.UITransform).find(t=>t.node.name==='JigsawPage')?.node;
@@ -32,18 +30,12 @@ try{
       if(ready&&alpha.every(a=>a===255))phase='4-ready';
       if(phase&&!window.captures[phase])window.captures[phase]=document.querySelector('#GameCanvas').toDataURL('image/png').split(',')[1];
      });
-    }
-    button.node.emit(c.Button.EventType.CLICK);return true;
-   },name);
-   if(!ok)await p.waitForTimeout(120);
-  }
-  assert.ok(ok,name);
- }
+ });});
  await p.waitForFunction(()=>window.captures&&Object.keys(window.captures).length===4,null,{timeout:25000});
  const alpha=await p.evaluate(()=>window.bannerAlpha), peak=alpha.findIndex(a=>a>=250);
  assert.ok(peak>0 && alpha.slice(0,peak+1).every((a,i)=>!i||a>=alpha[i-1]),'banner fades in monotonically: '+alpha.join(','));
  console.log('Banner fade',alpha.slice(0,peak+1));
  const shots=await p.evaluate(()=>window.captures);
  for(const [phase,encoded] of Object.entries(shots))await writeFile(out+'/'+phase+'.png',Buffer.from(encoded,'base64'));
- console.log(Object.keys(shots));
+ assert.deepEqual(errors,[]);console.log(Object.keys(shots));
 }finally{await browser.close();}

@@ -1,0 +1,2062 @@
+{
+  "assets": [
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_00.png",
+      "sha256": "36b903653bcf63792ee8851d6162c5d955a8327152a24b9e8098a604f49719be",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_01.png",
+      "sha256": "b9604c31a891a709a448142c537926c37739da0de67134e4aa5ce0974961174b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_02.png",
+      "sha256": "23fe8436f5d5a004a8f471206b1249c53b23768d8ceedef9a00f873154466937",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_03.png",
+      "sha256": "4193da0f62d119359714bc9d20b5afc15522527c0c15e163d237e2c42aac2b66",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_04.png",
+      "sha256": "128a2513a3c1f8385ebc6d80af59d354ba4882c5700be64575736b2984694033",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_05.png",
+      "sha256": "a3c7f54096a6a72292ba3726850beec00e411802951d48e090194e417bc782d6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_06.png",
+      "sha256": "0f0bfa5bf3080cd85201401d908f98a4332b82db6844ff1bf15799ae1fa6a302",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_07.png",
+      "sha256": "4e663ead716f8411d7a92238dfe1c7e447a7da718296795ce107475c5b9bd9da",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_08.png",
+      "sha256": "f5e20c55361feec735092074170509b941e6a682eeaa187a6f8687c14dfcabb6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_09.png",
+      "sha256": "cf90b901b5a4e58564ef78995c38764a33e7012bc306c36c8bbdc8f5103cc82a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_10.png",
+      "sha256": "c70ebc498c5982c1fefbd5c2411573ac8ae60cfe644fcaa144497904637f7a4a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_empty/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_empty/frame_11.png",
+      "sha256": "1ee15629e2d54293614fc5a8b3be9418df66d538697df2652d4023d69c1707a0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_00.png",
+      "sha256": "23d1559e240a97b56196e73c43d16cf596871803165ed786e506182f343d7b5f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_01.png",
+      "sha256": "abda28a1aa5e98be444cd606c18b16d969ed488298aa17995b6139569f2144d5",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_02.png",
+      "sha256": "cc26ba5037811e62e8de9af6caa459155ecf120a4271aec6e6381c8ba5f005b9",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_03.png",
+      "sha256": "5209fe3ef0fb96e80a26e5438c8de55a908eb07c0c815100ef9d21f510999fac",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_04.png",
+      "sha256": "435104fe09e418486c25d355698bd412b99d15062e6fdb6dad4fdef927893955",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_05.png",
+      "sha256": "478a0db365d901afb3bf839f80c95d8a62484eed82fce2e65710e1ba473d9db7",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_06.png",
+      "sha256": "3a7fec7240157127dafb016464ee53f6397a3466ce840744d1bbacc4715ae59f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_07.png",
+      "sha256": "ffc8da9f838efa961472fd8347da7e78d60b09cc04770a864923b4ee39fe1006",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_08.png",
+      "sha256": "f5fb6bc5c088126f76267829c8d86d5f5daa7dfe4aa8a39939d9c7a9ce3fce2b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_09.png",
+      "sha256": "7287a46284cc29365f018e347891541eeacb3490dff79399808bc7c654283894",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_10.png",
+      "sha256": "b354be07c2160f667910833d78097dfe4adab2a0d7366f93940ddb34250d0d3c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_small/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_small/frame_11.png",
+      "sha256": "c96b876cc4c5350b17b5971d56feaae2bd17da9016c025b881fcef47018bcddf",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_00.png",
+      "sha256": "8a2f62e55d1dee1813f85ef368a9cbf213e7c2034f0f224ad3894c3f6cc55b23",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_01.png",
+      "sha256": "b2a3334cd33774e1742ab11ec23dd80ab80ca940eb9f58d1b2357974719c04bf",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_02.png",
+      "sha256": "f657ceb7d099dc6d2f620db2e1a4a68046dcb49b1d5ee41690d487ffada9cff9",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_03.png",
+      "sha256": "ef8ce3a7fb4807fb3a8509db97339cf2b67883244eb106746c95091549dc70a2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_04.png",
+      "sha256": "606d428b0759b9fd068b097201d0fc352dec7166a7f4cd7329b54ae030e07f75",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_05.png",
+      "sha256": "0ffa46e33bd81f1605fa73eaba78210b1216e77ae05b3225af68e34f00e4d7a0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_06.png",
+      "sha256": "cb4249227f0eaca12bada7fd8a5041885331903dfb8a86da1d1893524e3bada5",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_07.png",
+      "sha256": "61a4708881f8d4734132ae93e2cf55d99fc3e077433b3e85d4247e50d600aa64",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_08.png",
+      "sha256": "0ab3dcbdcbf55ff40078175e0a13ec3213f4716c4f497ee4cc05677d6dff3317",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_09.png",
+      "sha256": "6be3543ebce4b3c193982a6a4e52f0be0c581ff2bb26abf808a5a5ab97157a1c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_10.png",
+      "sha256": "b949e3b627892629bada274984554a0f37ed00eabf2c4db3a7ec07810a37097d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/idle_full/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/idle_full/frame_11.png",
+      "sha256": "38943294a827fbf8f6d3fcc3c6b646c95099d4efd0a7efac137e26c0626cedfa",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_00.png",
+      "sha256": "847bc619bf892ec6fa9169074c58bea7b4be0a1ccb0d50fa1e87526b5362cd23",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_01.png",
+      "sha256": "58feb10774c83469270099ce059839eb9bed8829ce0841fde0e366a77c94d2f0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_02.png",
+      "sha256": "d0e7109bcaed951a2f1f069338a6ccd76e9c2fb86f156ca91c9a187905d0172e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_03.png",
+      "sha256": "e8959c4877a36cfc0f9953f2ceebd9b7993957adefbab85f2a45fc72054101f1",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_04.png",
+      "sha256": "e8ca9616435d7dd6d9d83f9da43586f74c76812451dbaaad22cf606d6ded15c2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_05.png",
+      "sha256": "4ea3ff2fc20b365a61492d554299f56cc544b2a9d6bd9aace8ab69849d73fca8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_06.png",
+      "sha256": "6a8d193a4c2ed1ba98902641f762ed77ef526fb8be840e717c45cb2be61a2f3f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_07.png",
+      "sha256": "96d46b87d07bc2ba047354c1a7344cfbf87d3d960b4085a6549738ff499aa3f4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_08.png",
+      "sha256": "ad56e74bafab66a4bfa7ee5a1c7665baa42fb36c5198f9054b7389b5f44187a0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_09.png",
+      "sha256": "7b481723679c2a38d365f3bbb52984763e1b4478b6f32e831673caf37c362b3b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_10.png",
+      "sha256": "5f37164e55379216934d64347b80d82ac77c197a16906c13ea6aded2d70ff40b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_up/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_up/frame_11.png",
+      "sha256": "ae376811c5311da21320770cddea12efeae2a1708a479c9f649adeeeb31ff3b6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_00.png",
+      "sha256": "4b112387dc7e6027efe09313088497934a042ec713c7a5d8858c85f69abd543e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_01.png",
+      "sha256": "25d5e0528b607972ac25d6c68947927ab66cef69d0e1f42f3e625087fca627de",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_02.png",
+      "sha256": "d9b156e5afa84ffeb485244c4b189690741c03277d8bef739dcdd5ee752a8d5d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_03.png",
+      "sha256": "555dea0a5a8b9d9b4b8ff8219b0260260402560b50f4460f6507df28f5f90c48",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_04.png",
+      "sha256": "bc670859c1da06df7c9ab9f552a82fb36a67c0fb7afe8de50aab19b9429b1e27",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_05.png",
+      "sha256": "c325be22c0691418c120275f803753902ab5a5a8351e73787bf31bb97ce1e051",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_06.png",
+      "sha256": "3897a7b26b2a4d5ddf92c335bfb3ea3e4b01808504dd76bc17f7339fdf3bb2e7",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_07.png",
+      "sha256": "ed36b4bb8ca7701ac56bc75b0f331144becc8e447c29e3990ecdd4d3c15d07b4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_08.png",
+      "sha256": "e7426b787bd3c228c576a65d3d689a770ebf8a5b886024c06132c33e72181f4a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_09.png",
+      "sha256": "04c29fcef150ca8128708b3f4d13576f47234a6720ccc682b1084041d9830c02",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_10.png",
+      "sha256": "726d1123c6392e5ba353a007c471a72bc5398dab2e8baa74f973a1393c2c3aaf",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_down/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_down/frame_11.png",
+      "sha256": "6994c24d15bd805edf475e35dae5c1d4b529180134320b0fd094826bed696dd3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_00.png",
+      "sha256": "04c5a95b2eb2ff1f5920d74ef38c058f4112f15057386da8fd866904f6da4158",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_01.png",
+      "sha256": "b9a35405b4a2b6afb7bf3754e4fea3b130132a90a22d9e1ec21d1bbc721052fd",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_02.png",
+      "sha256": "c27e53630625c73b336410547486bf88e7dca4508d54da2b205eb2cff806915d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_03.png",
+      "sha256": "c8b577dcc08e64f400aa828547b563f040489e346d700f6a8bc23bcd9024b808",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_04.png",
+      "sha256": "aa1957dd0bdc66526ffa29b8d27f70b89be8f48dc00a4e5ddefb5afdf96e8e9b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_05.png",
+      "sha256": "d1696561c698e33bd143cf30db3ee653394c80e71ec8f055b9dc9ea8c4dcd3b7",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_06.png",
+      "sha256": "abae53207a51bf74ee6ccf26a83a52c55e905dd6c379036ea1b6b60e9f08dad4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_07.png",
+      "sha256": "9583b398d82b3588bee3d42290a069854c8858f46e5f5c445fad86cfaae17ce1",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_08.png",
+      "sha256": "88a48e275479ba1a706f0897075888396fb3227a6ee13aae0c5fc8cbfb6290c8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_09.png",
+      "sha256": "5a4763e0a7c7fe5e39458703a5497ac5c27178fbd7deffc17c1e0433c05d0e8e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_10.png",
+      "sha256": "bdc21e4697147c82478c02cae6add9ddc0ec41e84552d3bde07b145ab7ed7511",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_right/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_right/frame_11.png",
+      "sha256": "2430c155c2f6c088869d25a09ab94b4fea463ea554de0f355ad2b820826dfdee",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_00.png",
+      "sha256": "0fc33cb57b56dc0e3bb4179f7cfae5d36de187749f6802251b930f163f859fcd",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_01.png",
+      "sha256": "e9d37658e8f475c0a91ba53bb6f805a9f76d5d15460e3554ec3e682b6fde3948",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_02.png",
+      "sha256": "56f194b4c25ae1ae5c020b6c8f4c28625d74434762ba4c134d0409449cb4a49b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_03.png",
+      "sha256": "e22119d63c5778b6c1148c3e6530db6970ee77112a04c4b348b694d7f316b422",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_04.png",
+      "sha256": "63ef90db06bd9fb9333e07d87a4b1db9cb5a807c6dbf7cbbcf883cc7f42d9276",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_05.png",
+      "sha256": "82bb20b6f15476a62e72d63193574e1d89cbaa52f48f10df58020c4fbc8d3719",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_06.png",
+      "sha256": "e4af069f9f580e73196506af22a42422db887eedd5bd12d392fa8a6473848b66",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_07.png",
+      "sha256": "5a265c04c6b4f6f2295f58da47c4ef2b4d66624e2bdde003198428d0c1462c76",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_08.png",
+      "sha256": "6b207767bf301883afda27c0d07443eeebcb43605e4b67b381fb0cdbe142f958",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_09.png",
+      "sha256": "571b0843e190efbcdcbdebf0dd662393db87f71549c2a9990b70af0cf1cc56e2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_10.png",
+      "sha256": "5bdd71b7ceb83283f43feb9c619e667fa159c1998f322c10ea414133ebc026fd",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/move_left/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/move_left/frame_11.png",
+      "sha256": "82af2d9743e43a483bb781c26775918ef1eb236c49cbd3565cafaf66aca95ca3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_00.png",
+      "sha256": "4afa0407f2e36c30d02343992d36d2a26b5c4e09390885127cfe64fb8688007f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_01.png",
+      "sha256": "b7981b76857175c20d0044dd307066d7373fc2401d21971cc73d887c1f8f102f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_02.png",
+      "sha256": "950b9f25623bd65774f0c862b83043021d069427a32a6264241b6e80c9777c1f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_03.png",
+      "sha256": "81e0ec3067c1f577229befa2e2ecfcc324b645afa1223e82fff7755c0208ac13",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_04.png",
+      "sha256": "bcc75dc00f79639c3d54376104bbf430b06c23aff27c3a88897f5d36cb30887e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_05.png",
+      "sha256": "a56b5bc4775a2a025cd4f42cbc4aedbcd75755afe9fb496860b5adab54a75037",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_06.png",
+      "sha256": "a2d513b50706ff4306fea92bfd69f342e623e7de329d0a56e66f47ac7e868080",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_07.png",
+      "sha256": "fab340a63123163b3bfedb5a9ef9072898b91103a85f4cac9073ec73bf63c5bf",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_08.png",
+      "sha256": "b41643e5ade74ea5aec721ffc82a2b9248bbfb1b2e09423723fc129da4972f95",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_09.png",
+      "sha256": "2373b9431af47ab788ae99bc705aaa1fb2ea58802decfd810cea39acc47663da",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_10.png",
+      "sha256": "0d31bf05fb3927579716b918b5f202f489942ad80e2dfa9ed3df212821f28c5d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_up/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_up/frame_11.png",
+      "sha256": "dad0eb67e01487f44aada4d3ba4c1949a688f85d4c512d074f6d799614c02c3c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_00.png",
+      "sha256": "9b4ce75292155fd234b2bca2b9eca04d56613a296de306c39db288754c14f82d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_01.png",
+      "sha256": "dd49ea1320706f9dc4e2c6f4eec7f82ffaef90f4df0df4ff6e90ba3c83471882",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_02.png",
+      "sha256": "db1c8c5a4bddc696f1d212277b8392c619076f16054ead3378647c8bf75be36f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_03.png",
+      "sha256": "1f063a4fe26731d0c10c7eabcc8cbe7ce2a24e58e793652a5f4ca1555e9e7ef5",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_04.png",
+      "sha256": "8e8fad5dab8d15c16de9e796fc55772b213774c3a31b6e95c61a53b583b52161",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_05.png",
+      "sha256": "67b20086a620cacef442d3e66f5e56ad9380beeeeaf54a1b8264a2badf7b9a58",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_06.png",
+      "sha256": "5d5d2cbb01483bd8fb75aa011e33a07e3b39b0c4eb7e12d4df959f6cbda3701c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_07.png",
+      "sha256": "327bde29e11b6e9a36118959e02b2bb824022f3e51593e925f9327b3b73b4dc3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_08.png",
+      "sha256": "c07c178b0167d7df948a2598bded01be62820913b7e042f7bc08c74eb78a3cf0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_09.png",
+      "sha256": "fb20200d23d2ce0a919296a1ffa009f0f3e3982f150f98c79ba58f17cd73bccb",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_10.png",
+      "sha256": "6b50776da55bbff117719b25003187aac46c4fbe6275350d92990149057a17ed",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_down/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_down/frame_11.png",
+      "sha256": "2e8328a77e3add11504324c9a97d0047ede8e3969a46b730d77a9dda6f478c4c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_00.png",
+      "sha256": "7d6be8cb0b00c58009aa52a9bd168a40d70ef4b201a17345b6ff3ffd49f6643d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_01.png",
+      "sha256": "d5f174480ce903bd9466c3ea2a9687e7a848cea0f9b920887b9a3ca5bae82b6a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_02.png",
+      "sha256": "fe3abd8fbcd5487bf79d57df644f6e5d373354c8b1a77a4e135d9344c33364b2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_03.png",
+      "sha256": "0a9b897e0f24eb7c20e9b5374475eb95f0dff17a28efcb415548fb59a2762293",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_04.png",
+      "sha256": "75120ca2cbf43f5361e8f992e0d09857dad0abb6622f8623f2d53aa24cc73f10",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_05.png",
+      "sha256": "755d2a0e20c25bef902385d807717f7e1b158ffd865f290f2b7c27f48cc1a20f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_06.png",
+      "sha256": "7fd1a0243b934b875f8133a498214c764824ba2b3d681b4b9ccd79d75ec33599",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_07.png",
+      "sha256": "2e58ab2d99af1073d31625d12a280847cd4f5ef71bdbc6ae8c6223dc832cd0fd",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_08.png",
+      "sha256": "92655351a44486b3887c2d0a6fc961879d5f7287d2b319a9e3f6a682d3d4a166",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_09.png",
+      "sha256": "a5e79243dc4f12dc9de58baa62248ff4deab337666dbf879cb0bea85eef13ed3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_10.png",
+      "sha256": "534bc4d0dbff65e16f84de46ae47519068a49dc6e42622dcdd12e8d059994ae9",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_left/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_left/frame_11.png",
+      "sha256": "5c15c6e89e3c3f46d79678406742787d6dacf728b82c62b9d8644eb520b6a72e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_00.png",
+      "sha256": "76f38163651bd60e3578fb937a1b94bfafd0fa7048c20c5c52abdf4fae7c8621",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_01.png",
+      "sha256": "13c00b39ae32620c9a9025715e5e54c9020235514c0379f4ad908e637a2d0981",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_02.png",
+      "sha256": "a787cba89c8efd6f979cdcdc008de5ec42c95eeb5f7a7ca860163fb25315f2ad",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_03.png",
+      "sha256": "687e893586dc7fe9a6d2c005bd7585fc2526e835d2dc5bd829782a904a377733",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_04.png",
+      "sha256": "6997771174459fee79f0827dc977508d33d7eee07ba82d37fdfb3393e57553ee",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_05.png",
+      "sha256": "bc5536aae2faa3d0431d1f039bdf53fb1cb682fd5919b23189146004a446c3e4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_06.png",
+      "sha256": "152de918f5b606a7f928c4ba859dc6005e651f834611406f7664223801d025c8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_07.png",
+      "sha256": "40fb12ce66bd8eae2141dbf013f33304baa136ac0e79f4e87f64f76d403d66d1",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_08.png",
+      "sha256": "612a0bf5f44c3dce5a3b5632e4a84719341f8c0a153e6c10aae472747ab2f011",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_09.png",
+      "sha256": "a713a21ed55ac111af9b9ac863c057ffb77fd24c516ac57d0658fad5f7da1fbe",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_10.png",
+      "sha256": "0ddb66ceb9d9b7faaafb7f62084a0dd738a0c90065ab394e59693f20596cb547",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/work_right/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/work_right/frame_11.png",
+      "sha256": "b78f89c197bd48ae3681fb2ade35a3e4cbb5b10ec20b8d980c80aa82d4a69fab",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_00.png",
+      "sha256": "fbc59f4cb7684489b3f1c486f176930b28a1470d173a1c104d89644397387d40",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_01.png",
+      "sha256": "47670523f0fc188edeef6e31276738f72549a593b2bf2f86084b9223da285e43",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_02.png",
+      "sha256": "35527a6547257ddab36e03a8557350a0d7de063ccb328c476732ef2531ac253f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_03.png",
+      "sha256": "34ffb25ca5578a6ec9c788e45fc4b8e52768d733a1d5f9a2403c2542f574c99d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_04.png",
+      "sha256": "09a9164dc32164064703b9e6505b846ef146181f70d9f8d876d2d34fe7b90190",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_05.png",
+      "sha256": "5624f864ad3b52442f460905a43abcdadefaa2fa84b3bc0058ec1d7015992fac",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_06.png",
+      "sha256": "f8b10b43f273ca5c5f711523fc3145b2a058ef829bc84c8dcd8bb07fa2fc56ef",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_07.png",
+      "sha256": "fd832a0d073ae141292b2e207712ae143ded9da2c787542b1b371e00dfba015f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_08.png",
+      "sha256": "855e1f51cd9945188a17d6c5be553097a2d9c55caa4e75b44bb369d40f3c9520",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_09.png",
+      "sha256": "7594f2a6cba7cc2d6732c9d243a4af7260b11064b484e0802986910f11947e38",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_10.png",
+      "sha256": "cbc54c8ab012b4dcd0cb16ebea7a93971e835a916468a651ba3e92ea6dbf9347",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/full/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/full/frame_11.png",
+      "sha256": "6c531e5f1dc32fd9e1380739bfdf9b7f5267059ba36a810fb44ffdc0f50debe6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_00.png",
+      "sha256": "a57c947d64a64b393ac3a58db3ad5f365a87de0ad244e5c6eefb36820dbb0822",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_01.png",
+      "sha256": "92bc95097940dd0e1e687e2e6e5b3a6e57043773e040b2ce0bfd78b1fa3ec7df",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_02.png",
+      "sha256": "bfb2a85aca26072b2886c2d4369d3836a44fa9977f78aca10593b4cd54bf9032",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_03.png",
+      "sha256": "c97d2722fd8a7f619e8e272c3bdeeedc37f25bf7901f173db93ceff553fc426e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_04.png",
+      "sha256": "a8ff79e395a4ee8e0e7758331bb1885fe189b282193d10e46a724c1aaa00c06d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_05.png",
+      "sha256": "78a775dfcf469543a179d700faf3a08844685d31a3f50267988ffffb68bc1420",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_06.png",
+      "sha256": "eee18491cc233c9e896dc1a7e7cec987e13dc1e7d221c2c767df7db7d211fcca",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_07.png",
+      "sha256": "048b9f2e3c775a766749fe292e45715c8fcb2f2d986711c0b1fe9ae2c317c4be",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_08.png",
+      "sha256": "f634238a7e0120957808336b1c31b442fe36b5ef8afb97a90bc294e0f7119cb2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_09.png",
+      "sha256": "8b696d23e1d762b7e53b6b6545059bbcc73db24026b69b2d0376b273d8c00677",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_10.png",
+      "sha256": "e5ed02ec6e5297a42f6b601e6b41c35048e69ce9288c4d37d4b9c9e41869d385",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/hamster/win/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/hamster/win/frame_11.png",
+      "sha256": "59ee48a968505eaf03e973c49b8eecb734617d7f88040b96a59a99f54e3ff3b2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_00.png",
+      "sha256": "9175f4be7aea7b48e7897a86d508b582920c466260cc6702c44a59bb32e1c62e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_01.png",
+      "sha256": "695769761048edd062d42cf57ae10994c191a60f23941497648078f7e4fb97a9",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_02.png",
+      "sha256": "68dec566a6c46cc4b95fcb487394b2cdb3fbac383d0e1c31ee505cffba5f1285",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_03.png",
+      "sha256": "15f7b8b077a68e9dda2caa624e6997f398f0d606aa5e61127df616075f7e5a13",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_04.png",
+      "sha256": "0364744fc20f6c442d66d408d861033dad0c46f38eaa5093d25b5b1da13e6630",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_05.png",
+      "sha256": "44a692f31eb9bc9fddd0c64b9bcf0c91481dceae4210ace226fc3f45f06e2972",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_06.png",
+      "sha256": "bc05fa7a3f873a7d2f393f890066c5ff43b34269f4e48871dd136d2b3ed87066",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_07.png",
+      "sha256": "7acbf2f2d7b43f2ceb68bdd3d61520581eda5bf3b548cbd517bf1d8ef6a1b44a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_08.png",
+      "sha256": "181e77948a1b2c115cdfc47ecd71360195c57806eb0d1f46eb3a486d783d3142",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_09.png",
+      "sha256": "3ab145ab8dd35e42982635c13f2ebcb9dbc6ac5b87e46ed9735b0762829f7121",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/appear/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/appear/frame_10.png",
+      "sha256": "2371e356ee845297e18b3bcc5816691286342c95d02a2229196db82410877366",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_00.png",
+      "sha256": "067b3d93bc63083a37c4ced837b03406946b720f5d7484231e18574494a70478",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_01.png",
+      "sha256": "4aa53e6c2b8b334c6b7c9087085bf9f4f95e1f8732d0c791b03948f4f0056cd1",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_02.png",
+      "sha256": "69a3f2c0385a0a46e50906abf7ade0f042ef4908c0f2f20bd7ea813d410b5f6a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_03.png",
+      "sha256": "727508df52917d6f34990e5f3ac344ae6a0fc23e038e5b6a8fae4cd5b2baf4c3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_04.png",
+      "sha256": "e92b6c6ec5057e9a74f8c49bf8aeedceb954775daa4943e70b2c5d8278f03dcb",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_05.png",
+      "sha256": "e03e7074020a9964a460ef4a6e296258cb86ab38af778df845940f0b46021c73",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_06.png",
+      "sha256": "cc988288b5b37b8b4a71bc040bde9ddccc4916e2b20940a59eeef7355024ff32",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_07.png",
+      "sha256": "2b2b35d93a84eeaae1a241a8c3b0bdc2ebe882a81af78bab72fde808e98dfdc0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_08.png",
+      "sha256": "2378c6c1bb599b64ed6ef3278bdd1b777d027a13fdbcef4025a4573edea8f315",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_09.png",
+      "sha256": "19a8f52a7a337bf09ce656bca3db0c53adb1609b1767f18de8cf1e4ffa0bc697",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_10.png",
+      "sha256": "ec9944a0b07bbb79aa959ab146d68d88521ed49633db94d137c71d7cbcb8699e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/idle/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/idle/frame_11.png",
+      "sha256": "b3d1ced8913e03cf4299719725225d947f29095a8ad2699ab421f10f754fa52d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_00.png",
+      "sha256": "19a95ee81315b0ecd05bd240f04c617594f15b1ee53121e4b046e51becbe7f94",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_01.png",
+      "sha256": "5999dfc9e902c1b36e2c1159a5ed77317e422c2a6add3d7c9c232b332b5a60fb",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_02.png",
+      "sha256": "c8dc7dbee3afa84fc56981261190ef4cae0f76dbbe53ec3cb058ab68c3f66b3e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_03.png",
+      "sha256": "461e28c8ab1784f14e500519bc00359f0d8639c862244a428189072b6f57f592",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_04.png",
+      "sha256": "9bff1b2992ca44274151fd63830ea3a4f810d3244dcc0fcbce16bf0109c98334",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_05.png",
+      "sha256": "c7a2f0b3072cadc4d4011f684368761139c3873935e24b971077c53388cb2562",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_06.png",
+      "sha256": "2327badfc69ec0fd6ed510393a3390b528567fd6d4c9d17bb0337ed5f33eda83",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_07.png",
+      "sha256": "20310e55a532b143b1312c73b2f2c05c9c3bd94ae6f223bc0037ba66882b4d9e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_08.png",
+      "sha256": "33c058d3686fe8934d4b897bf202ecce120852a3d3ad7d2d0db76c7cd9527f4a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_09.png",
+      "sha256": "9b663c96786609d13cb9cd1bf00b6cd5a269ad1ea20f231a885bd7ca8a9b7cd8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_10.png",
+      "sha256": "b2ca7e2ff46866b8d21d9141e8aac6210bd286487bc0cc3a8eeac2988f89e0f3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/celebrate/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/celebrate/frame_11.png",
+      "sha256": "3ce61e5320c585e8ba00d9c94b3bb2a30e6a21cafc1d0d7a7aae676bf96a5a3b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_01.png",
+      "sha256": "4a84f9a829c5a2eb748cac766f43687216edcf60ede025077fe5d5e211b49e1c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_02.png",
+      "sha256": "b65718dabec70dfa8a82cb6710adfcb33585c64e3ca386f2a5f46c6ad39494e8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_03.png",
+      "sha256": "b100ae710b97f1e06bad8d73032966a43628bc947c0daef084ca0961878406b2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_04.png",
+      "sha256": "1542df35c48debd5b6758fc07d323af7daa2736c1be8c862646c66dbda28d274",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_05.png",
+      "sha256": "6933a2434543cad1967069787a22e6c5d9d906f76511fc2ef2994c1575756e72",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_06.png",
+      "sha256": "544dcc52b65339f65c1073595155f632ba15a3fca73d9aa3d329010b244cc9b5",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_07.png",
+      "sha256": "8a94eeae5af265a00971f776880abb3e5b045891bd73658a74ff39c20a9876a7",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_08.png",
+      "sha256": "ee97e27db731d31b26505843eafab10f7eae2d4dd626627299609344c87bc357",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_09.png",
+      "sha256": "e347c0d34908d415a50c265c79f4a4addd48be79ddd602b18ba6747f3ff872f4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_10.png",
+      "sha256": "4ecba0e89423d876a3ad855eb33c8f66ba3fc7d1ae368b47961d0bad0691f3ec",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/dog/disappear/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/dog/disappear/frame_11.png",
+      "sha256": "473c386a9b8f33a8105816b69587dcecb1d5afab90758a7264e9fd4aca626599",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_00.png",
+      "sha256": "6ac1cd02925d89f9f03ad13639eba0f60d42cc7dfa87a31117fbb4dd72d33cb6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_01.png",
+      "sha256": "c57bbedcd38cbec02349cba0a0d9a68f61229f59f37cad5a429224c4f612760d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_02.png",
+      "sha256": "568bd064d70ff791ead15d0443c988b2d2d14be05f5a54e8eabda1d368a4c69e",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_03.png",
+      "sha256": "24f790f5dcfd8eab4e41e9c82c92eb7efdefeac5595d00b442d4dbc0f4ae4ddd",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_04.png",
+      "sha256": "1c9a774b0ec5101e780bcab6dca92c4813eb8a7d185178df33ad8c1e54969824",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_05.png",
+      "sha256": "a72fd4ce063a4ed015ec34d4a07cc1ae11d16b1e2424a933a0aadb43d7f8156d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_06.png",
+      "sha256": "57d0c42ecb657aec65162f91c9e9f8c80d45eb5b1eed8767514a6802c492c75d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_07.png",
+      "sha256": "f58617fc0e14ed8bcb4d6cbca4d44c3b4fe1f285fd022edcdd47a68c6b493297",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_08.png",
+      "sha256": "e547d60db65f79c7f61619dc33cc128996d808cf4674f1f1c1503003c7614a26",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_09.png",
+      "sha256": "d22345e96a7067810b6f2635626d10ac556578dcb3049f988bd0ed71f8e9e491",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/appear/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/appear/frame_10.png",
+      "sha256": "7e39151455f230631b66a29a16a54f9926244ee3a3d9cb6a2735015a92107311",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_00.png",
+      "sha256": "a2cced0449cfeee492448297b276d8c26c626cdeaa798547367c697b0928b405",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_01.png",
+      "sha256": "d680fa605a33789da38e1fc37751f0e0209cbc10c9a6389f6946f3e6edf97729",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_02.png",
+      "sha256": "795be99454c79dced96102245e3c09c2aea701475ed1b3781f5703443ab153f4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_03.png",
+      "sha256": "336789247a5cba7706f2d7d07782edf6ac4987051dbee7b5349b294c920ee056",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_04.png",
+      "sha256": "ce762b12a9564d70836dccef4273da5ef66f9c24329ecf878678a6fe29266c79",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_05.png",
+      "sha256": "fbee7002a1bf948860bdad7ff2d8091b2f0bed23e9d71bbd201a3e67816c64a3",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_06.png",
+      "sha256": "f7073ab2771e3043bf1bc58dc69914626d477c479fe50941e5a1317cdf6042f6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_07.png",
+      "sha256": "a976d712574bcaf773eaac51e049b78d4309aceaa9cafbf67da2eec84d70438d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_08.png",
+      "sha256": "26a51663ed673d9a2d92efa4867b6d695fa7637731781bc5ac1fd35df7ef5279",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_09.png",
+      "sha256": "242c9201937f5810fb57dbb57d4977955e0b4174e192bdf58f0f79eea449f1b4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_10.png",
+      "sha256": "982e5e7f681ca3b23a55235fb5ea3e565731a13d383becf4b5131486d194cdf5",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/idle/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/idle/frame_11.png",
+      "sha256": "1bd3bdc9014fc9d2de7da765c46b61d58a08c6f11c67e523541e8781e6490526",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_00.png",
+      "sha256": "23381829afa9129fa042ba14141be8626a88bf18dbff1adf1aa2d7a01d76660a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_01.png",
+      "sha256": "14a0e145d8bc10c234f93538a7564adeeeca07795dba163cbebe7d516f881808",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_02.png",
+      "sha256": "ae78f4153c494357ec679e22800c96806ba3339b98c2e2b63820ce0d59e8eb10",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_03.png",
+      "sha256": "7b8c9af89523a05202defd8854624a3ee411f727800787a246547ee4f490aa10",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_04.png",
+      "sha256": "40a95837bc56ffe1b2e42e528bdc006570e43330e55831a2d5eeee7ee6555d08",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_05.png",
+      "sha256": "55e32ae244c21a570388d968f2e97f1e14217d623ac5278dca38f2824938cffa",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_06.png",
+      "sha256": "182950a627ba443d65c378000c6d8c5edd9fea9da70c4062603277a52e7b2508",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_07.png",
+      "sha256": "55ceefe701f865064ce8971df1ee9599922294f3bb217ecc2f1fbca810791b0c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_08.png",
+      "sha256": "5bdac31b2bf74fd997343cc66c6eae88ea7d4b702b4c5bb4252f24f9343a9878",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_09.png",
+      "sha256": "71a06f900b3040fae06a532e905da3d750873733b9389d9467b5c8e3075e0300",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_10.png",
+      "sha256": "4c31810fe278179819427edca227b086ca65ff70995e03387426fde2d4262814",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/celebrate/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/celebrate/frame_11.png",
+      "sha256": "5c7ddeccf61acc8745b554fee25330374a44f34d6d1beda05473ad04e59512a8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_01.png",
+      "sha256": "1b00654ba3313d388dd78534707b6847d48ac94fe0533a018c063d0ae27de18a",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_02.png",
+      "sha256": "1257c42f50c053db0ecc94135d79e16d2a8cb7f6a05e9e1337045f1fcea1ae36",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_03.png",
+      "sha256": "22d19f9fc365036ea530576fb8e20367503b0a5b4ecbfd3efbeafab1ab24ad8c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_04.png",
+      "sha256": "48ad6d0ecb7ad6eb774d0d4a465b1860376bb0bdfe51a6c623fc3177585f50d7",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_05.png",
+      "sha256": "39c1351ecfba32476b99126d0541c6b7baa244c697bf4bfdcb1026634864d5f6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_06.png",
+      "sha256": "7c589de6d22916645c81be92318fc478d8f136ea05a1c1d74da06ad48932a104",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_07.png",
+      "sha256": "21155214f60ba19be8dc9f80d926e6f97a9f0a13f2779f7f89a01f506d52d288",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_08.png",
+      "sha256": "f14ea5267ae8fa84fe0db69dc3395abfeb1b32ec955fc455434fbd494f05d419",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_09.png",
+      "sha256": "47a76a8df2edae0c8c941d4777a81353fe1e677327e7a36c455e5c99c2ea37b2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_10.png",
+      "sha256": "0237c364eff6e9d989055d6c693e6b6ba2e7b4aa5f32edb8de464d10702e6665",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/rabbit/disappear/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/rabbit/disappear/frame_11.png",
+      "sha256": "82871e681e76a8609ad4d0f3a7a9a94b560e0a17c7a76ad7b202564fc211915b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_00.png",
+      "sha256": "67a3740e58904be611e6f52f4682915663b4c0e9708f9d30b91ebb89419fa631",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_01.png",
+      "sha256": "819fe6b593889cf851870031ef0f811413b5f9dc50606101d7eec3358e8bbb86",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_02.png",
+      "sha256": "bfbc818d4268dbdee027a43e3b9d292ce75d37e710c29bcf7a3dcbefff13e66b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_03.png",
+      "sha256": "efbb5ef7a427105edb4f3ac12f78ed82f983ab55465fc0e1e96854ebf81b31c6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_04.png",
+      "sha256": "4efea2f9502f6536101cc203107931275c2b4c0dd515a9996138919609ac6c95",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_05.png",
+      "sha256": "8893edf568487d68d2c7683ffc80d70dfdb45e38e4d420ba25be91bb7fe77696",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_06.png",
+      "sha256": "ca5e0e1c70914070be58d2f0b5d62af02a1c7f2056e5d34396be73cc6d0c9012",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_07.png",
+      "sha256": "f925207fee7a0f3a063e1a67b339ae4994de92840ae1d63feb585f8d98830b7f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_08.png",
+      "sha256": "7c11d1d959ff250e74002bc9ef4ce4df44429b5863567e537bf30c0e6c7b77b6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_09.png",
+      "sha256": "f6358d631ef892bef84423ede0d775f3492af1ac45ed9b0fea413c3af0af9c72",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/appear/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/appear/frame_10.png",
+      "sha256": "5b83e4a83f5b14be0eda54c25033efb63f7f855ceb42ceefa807a3940dee24be",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_00.png",
+      "sha256": "2645e755810b2d66cbac1c792d9dfdccfdaba393c428a6255b6f4e653ccdf983",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_01.png",
+      "sha256": "af7219b2e0480ddf06a3f755f51629c8b7ccb72515763e77eca578486e89d098",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_02.png",
+      "sha256": "e9c73e41f7e7f6dbbf90582d805ac8ec8802631ef83c4d8b9a95c694a48b281d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_03.png",
+      "sha256": "c7a2598288d77f286b783c297738981d9d3efcf16c68909f0945779aa098b393",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_04.png",
+      "sha256": "4f1e8010d720ec0bb9d2dc7076560e63c6311726aa8e21c5a65e1734d74a9ca2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_05.png",
+      "sha256": "e9ab6f32f09f45fb6808bea37214d40c11c813649dfa3fa292608474d120e35f",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_06.png",
+      "sha256": "35a8e741b287c96c420452cfa734a16bcabf940791bce9181c0d4a429d4357ec",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_07.png",
+      "sha256": "d423ac8eb8e21d4665f742c6bc6f41852a849c4cb402c5b93edaf274af62d087",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_08.png",
+      "sha256": "6ba84f7ff1124319c7ef181c585d495edde8475a7c1dcfb0e70a0324c174e5d8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_09.png",
+      "sha256": "82b4c365cd8c6fbcdb666bc5a87c2bb5975d33d152c7ef6ac97d5dd2b5db8bc5",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_10.png",
+      "sha256": "6bbd5f770155b2fc532d4450a61e64350a6f480b967693030831c2642d7fae22",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/idle/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/idle/frame_11.png",
+      "sha256": "49fd21cea18bde3c24f7b909a4f6597bbd82fed484bf0742873e1a31b67a07fa",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_00.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_00.png",
+      "sha256": "58ab45efb71e90ae4ec60cbbc25b5bc1a513d09e33c1d470443705b209685517",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_01.png",
+      "sha256": "1523891c96f242aa3f872e4a241a321ed1d6c4b40b3ddccd91d70e99be10b8ac",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_02.png",
+      "sha256": "0c2c08a4f3ca8fa23639bc55a84fe8c849ba5b7407696fcff4666ff95c1da961",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_03.png",
+      "sha256": "bc5e50448058c24d900d9def05b90f7e399c41432f8becd4acbf3110b995d1e6",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_04.png",
+      "sha256": "08df3641be605eaaa03ce386c070a585f86017b9d0385bc82cd912d156d46af2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_05.png",
+      "sha256": "b1bd7539a8aba9f69f09ef911f7fd05ebf5bbff2fafe61f14eae0b7e130b60c0",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_06.png",
+      "sha256": "f2976a169818d844133bf606e0ab72be82ec57f6dd2ad904a5db454914a1293d",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_07.png",
+      "sha256": "0d58d2c061dc0ac6255d459f103ec42af42e876d6278bb3e50f8ae188fe5751c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_08.png",
+      "sha256": "ed6e72078ce42b0178a8d0d4b17a790809d2b1ecd7aaec02dc75eb2befc1d3ed",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_09.png",
+      "sha256": "c0b82ee8332b9bc27dc191e0f8708e1b179ca7f474134796c1f5881549354905",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_10.png",
+      "sha256": "eae96807a7d2c7d9be475021dac5bdb4b093e0eceb66229170cf0c72308039a9",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/celebrate/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/celebrate/frame_11.png",
+      "sha256": "2b5768ec982029236635a35f220d3aecc5d8ac6786ee3d910a2648df6b403636",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_01.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_01.png",
+      "sha256": "3d9979162e966c7e7b0df2d251023a23f00be4b3d9e9dcbc3921f71fd27ae1b8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_02.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_02.png",
+      "sha256": "ee4f0fbed98d36782171594e8c5b20fd0c115c56078eec9af8f32513657774a8",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_03.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_03.png",
+      "sha256": "88416df18a26208c9e76ce04c6e9448e4f38347def5d03339263ff8e83ef415b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_04.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_04.png",
+      "sha256": "e73d75bdef3efe00e38deb98902c5ebae1f92771f51db1a88c8f3aabcd58b0cf",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_05.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_05.png",
+      "sha256": "b2985985215fb2498c1c28cd7b617474c8b6313b8b0478f0459aa5c5b5268d8c",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_06.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_06.png",
+      "sha256": "04833fa261b30bec1bbfb36f541f0d1ecf4a33b89e91f49da15fee9e4302e0a2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_07.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_07.png",
+      "sha256": "e65570dddc81c4d215409d18980c173a57748ef51f074c7420571bdc1aadee91",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_08.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_08.png",
+      "sha256": "4103e1e72eba3e30e55f2f3a5121724f0596a827c7a4ecd3936dcf4ea65cf27b",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_09.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_09.png",
+      "sha256": "8d0ee8d37423991984f5a9d8ca1e94f27e85930799fade40b4dd79ac7748e010",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_10.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_10.png",
+      "sha256": "d3786f43ffb01514ed66312261f8982c2e71b85a52d780fb98f78bd5cb1ad7fb",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "runtime": "assets/resources/art/latest/characters/customers/bear/disappear/frame_11.png",
+      "backup": "art/illustrated-ui/exports/actors/customers/bear/disappear/frame_11.png",
+      "sha256": "d97fe182c35f91dc9eadf537ea75ab8a693b4d77b68ac78baa8e4398818268d5",
+      "width": 256,
+      "height": 256
+    }
+  ]
+}

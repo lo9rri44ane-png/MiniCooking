@@ -1,5 +1,5 @@
 import {prefabAssetPath} from './PrefabPaths';
-import {_decorator,Component,instantiate,Node,Prefab,resources,Sprite,UITransform} from 'cc';
+import {_decorator,Canvas,Component,instantiate,Node,Prefab,resources,Sprite,UITransform,Vec3,view} from 'cc';
 
 const {ccclass,property}=_decorator;
 export const PRINT_BACKGROUND_PATH=prefabAssetPath('PrintBackground');
@@ -12,6 +12,8 @@ export class PrintBackground extends Component {
     private phase=0;
     private tileWidth=0;
     private tileHeight=0;
+    private canvas:Node|null=null;
+    private center=new Vec3();
 
     onEnable(){
         this.resize();
@@ -35,6 +37,17 @@ export class PrintBackground extends Component {
         this.print?.node.setPosition((.5-this.phase)*this.tileWidth,(this.phase-.5)*this.tileHeight);
     }
     update(dt:number){
+        const parent=this.node.parent;
+        if(parent){
+            if(!this.canvas?.isValid)this.canvas=this.node.scene?.getComponentInChildren(Canvas)?.node??null;
+            if(this.canvas){
+                const size=view.getVisibleSize(),scale=parent.worldScale,viewScale=this.canvas.worldScale;
+                const w=size.width*viewScale.x/scale.x,h=size.height*viewScale.y/scale.y,t=this.node.getComponent(UITransform)!;
+                if(Math.abs(t.width-w)>.01||Math.abs(t.height-h)>.01)t.setContentSize(w,h);
+                parent.getComponent(UITransform)!.convertToNodeSpaceAR(this.canvas.worldPosition,this.center);
+                if(Math.abs(this.node.position.x-this.center.x)>.01||Math.abs(this.node.position.y-this.center.y)>.01)this.node.setPosition(this.center.x,this.center.y,0);
+            }
+        }
         this.phase=(this.phase+dt/Math.max(1,this.loopSeconds))%1;
         this.positionPrint();
     }

@@ -1,0 +1,611 @@
+{
+  "fixture": "docs/verification/first-week/career-save.json",
+  "routes": [
+    {
+      "work": "bubble",
+      "title": "河面打捞",
+      "place": "fishing",
+      "enteredBoard": true,
+      "returned": true
+    }
+  ],
+  "results": [
+    {
+      "name": "select-bubble-independent",
+      "canvas": [
+        720,
+        1280
+      ],
+      "buttons": [
+        {
+          "id": "ChestnutEnergy",
+          "box": [
+            28.5,
+            1177.8,
+            179.5,
+            1224.2
+          ]
+        },
+        {
+          "id": "SelectBack",
+          "box": [
+            551,
+            1169,
+            697,
+            1233
+          ],
+          "face": [
+            551,
+            1169.6,
+            697,
+            1232.4
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Level-1",
+          "box": [
+            62,
+            646.3,
+            244,
+            743.7
+          ]
+        },
+        {
+          "id": "Level-2",
+          "box": [
+            269,
+            645.6,
+            451,
+            744.4
+          ]
+        },
+        {
+          "id": "Level-3",
+          "box": [
+            476,
+            645.6,
+            658,
+            744.4
+          ]
+        },
+        {
+          "id": "Level-4",
+          "box": [
+            62,
+            511.6,
+            244,
+            610.4
+          ]
+        },
+        {
+          "id": "Level-5",
+          "box": [
+            269,
+            511.6,
+            451,
+            610.4
+          ]
+        },
+        {
+          "id": "Level-6",
+          "box": [
+            476,
+            511.6,
+            658,
+            610.4
+          ]
+        },
+        {
+          "id": "Level-7",
+          "box": [
+            62,
+            377.6,
+            244,
+            476.4
+          ]
+        },
+        {
+          "id": "Level-8",
+          "box": [
+            269,
+            377.6,
+            451,
+            476.4
+          ]
+        }
+      ],
+      "frames": [
+        {
+          "id": "SelectTitle",
+          "box": [
+            229.9,
+            1161,
+            490.1,
+            1241
+          ],
+          "captions": [
+            {
+              "text": "泡泡囤粮",
+              "box": [
+                235,
+                1173,
+                485,
+                1229
+              ],
+              "ink": [
+                288,
+                1183.7,
+                432,
+                1218.3
+              ]
+            }
+          ]
+        },
+        {
+          "id": "LevelSection",
+          "box": [
+            229.9,
+            757,
+            490.1,
+            837
+          ],
+          "captions": [
+            {
+              "text": "选择关卡",
+              "box": [
+                253.3,
+                772.2,
+                466.7,
+                821.8
+              ],
+              "ink": [
+                306,
+                784,
+                414,
+                810
+              ]
+            }
+          ]
+        }
+      ],
+      "text": [
+        "10/10",
+        "返回",
+        "泡泡囤粮",
+        "选择关卡",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8"
+      ],
+      "textOverFace": [],
+      "optionSizes": {},
+      "aspectCandidates": []
+    },
+    {
+      "name": "bubble-board-independent",
+      "canvas": [
+        720,
+        1280
+      ],
+      "buttons": [
+        {
+          "id": "SwapFood",
+          "box": [
+            429,
+            320,
+            585,
+            378
+          ]
+        },
+        {
+          "id": "BubbleBack",
+          "box": [
+            16,
+            1195,
+            162,
+            1259
+          ],
+          "face": [
+            16,
+            1195.6,
+            162,
+            1258.4
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Pause",
+          "box": [
+            620.3,
+            1196,
+            683.7,
+            1260
+          ]
+        }
+      ],
+      "frames": [],
+      "text": [
+        "点击换珠",
+        "8",
+        "7",
+        "第1关 · 河面双穗",
+        "瞄准同色的两颗，松手发射",
+        "选关"
+      ],
+      "textOverFace": [],
+      "optionSizes": {},
+      "aspectCandidates": []
+    },
+    {
+      "name": "bubble-board-long-independent",
+      "canvas": [
+        393,
+        852
+      ],
+      "buttons": [
+        {
+          "id": "SwapFood",
+          "box": [
+            234.2,
+            251.3,
+            319.3,
+            283
+          ]
+        },
+        {
+          "id": "BubbleBack",
+          "box": [
+            8.7,
+            728.9,
+            88.4,
+            763.9
+          ],
+          "face": [
+            8.7,
+            729.3,
+            88.4,
+            763.5
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Pause",
+          "box": [
+            338.6,
+            729.5,
+            373.2,
+            764.4
+          ]
+        }
+      ],
+      "frames": [],
+      "text": [
+        "点击换珠",
+        "8",
+        "7",
+        "第1关 · 河面双穗",
+        "瞄准同色的两颗，松手发射",
+        "选关"
+      ],
+      "textOverFace": [],
+      "optionSizes": {},
+      "aspectCandidates": []
+    },
+    {
+      "name": "bubble-board-tablet-independent",
+      "canvas": [
+        820,
+        1050
+      ],
+      "buttons": [
+        {
+          "id": "SwapFood",
+          "box": [
+            466.6,
+            262.5,
+            594.6,
+            310.1
+          ]
+        },
+        {
+          "id": "BubbleBack",
+          "box": [
+            127.8,
+            980.3,
+            247.6,
+            1032.8
+          ],
+          "face": [
+            127.8,
+            980.8,
+            247.6,
+            1032.3
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Pause",
+          "box": [
+            623.5,
+            981.1,
+            675.5,
+            1033.6
+          ]
+        }
+      ],
+      "frames": [],
+      "text": [
+        "点击换珠",
+        "8",
+        "7",
+        "第1关 · 河面双穗",
+        "瞄准同色的两颗，松手发射",
+        "选关"
+      ],
+      "textOverFace": [],
+      "optionSizes": {},
+      "aspectCandidates": []
+    },
+    {
+      "name": "bubble-pause-independent",
+      "canvas": [
+        720,
+        1280
+      ],
+      "buttons": [
+        {
+          "id": "Action-继续开工",
+          "box": [
+            248,
+            621.5,
+            472,
+            691.5
+          ],
+          "face": [
+            266.4,
+            621.5,
+            453.6,
+            691.5
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Action-重试本关",
+          "box": [
+            248,
+            539.5,
+            472,
+            609.5
+          ],
+          "face": [
+            266.4,
+            539.5,
+            453.6,
+            609.5
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Action-选关",
+          "box": [
+            248,
+            457.5,
+            472,
+            527.5
+          ],
+          "face": [
+            266.4,
+            457.5,
+            453.6,
+            527.5
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Action-回到钓场",
+          "box": [
+            248,
+            375.5,
+            472,
+            445.5
+          ],
+          "face": [
+            266.4,
+            375.5,
+            453.6,
+            445.5
+          ],
+          "captionVisible": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "ChoiceArt",
+          "box": [
+            68,
+            338.5,
+            652,
+            941.5
+          ],
+          "captions": [
+            {
+              "text": "休息一下",
+              "box": [
+                107.5,
+                832,
+                612.5,
+                905
+              ],
+              "ink": [
+                286,
+                850.7,
+                434,
+                886.3
+              ]
+            },
+            {
+              "text": "准备好了继续收集",
+              "box": [
+                112,
+                740,
+                608,
+                837
+              ],
+              "ink": [
+                260,
+                776.5,
+                460,
+                800.5
+              ]
+            }
+          ]
+        }
+      ],
+      "text": [
+        "休息一下",
+        "准备好了继续收集",
+        "继续开工",
+        "重试本关",
+        "选关",
+        "回到钓场"
+      ],
+      "textOverFace": [],
+      "optionSizes": {},
+      "aspectCandidates": []
+    },
+    {
+      "name": "bubble-pause-long-independent",
+      "canvas": [
+        393,
+        852
+      ],
+      "buttons": [
+        {
+          "id": "Action-继续开工",
+          "box": [
+            135.4,
+            415.9,
+            257.6,
+            454.1
+          ],
+          "face": [
+            145.4,
+            415.9,
+            247.6,
+            454.1
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Action-重试本关",
+          "box": [
+            135.4,
+            371.1,
+            257.6,
+            409.4
+          ],
+          "face": [
+            145.4,
+            371.1,
+            247.6,
+            409.4
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Action-选关",
+          "box": [
+            135.4,
+            326.4,
+            257.6,
+            364.6
+          ],
+          "face": [
+            145.4,
+            326.4,
+            247.6,
+            364.6
+          ],
+          "captionVisible": true
+        },
+        {
+          "id": "Action-回到钓场",
+          "box": [
+            135.4,
+            281.6,
+            257.6,
+            319.8
+          ],
+          "face": [
+            145.4,
+            281.6,
+            247.6,
+            319.8
+          ],
+          "captionVisible": true
+        }
+      ],
+      "frames": [
+        {
+          "id": "ChoiceArt",
+          "box": [
+            37.1,
+            261.4,
+            355.9,
+            590.6
+          ],
+          "captions": [
+            {
+              "text": "休息一下",
+              "box": [
+                58.7,
+                530.8,
+                334.3,
+                570.6
+              ],
+              "ink": [
+                156.1,
+                541,
+                236.9,
+                560.4
+              ]
+            },
+            {
+              "text": "准备好了继续收集",
+              "box": [
+                61.1,
+                480.6,
+                331.9,
+                533.5
+              ],
+              "ink": [
+                141.9,
+                500.5,
+                251.1,
+                513.6
+              ]
+            }
+          ]
+        }
+      ],
+      "text": [
+        "休息一下",
+        "准备好了继续收集",
+        "继续开工",
+        "重试本关",
+        "选关",
+        "回到钓场"
+      ],
+      "textOverFace": [],
+      "optionSizes": {},
+      "aspectCandidates": []
+    }
+  ],
+  "errors": []
+}

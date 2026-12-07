@@ -31,26 +31,9 @@ draw.polygon([(45,32),(85,48),(175,54),(246,40),(262,30),(262,55),(235,73),(169,
 draw.polygon([(176,84),(198,74),(239,82),(264,158),(186,181),(166,110)],fill=255)
 front=np.minimum(np.array(front),np.array(outer))
 layer(jar,Image.fromarray(front),'jar-front')
-blank=stage.crop((7,1077,120,1120)).resize(jar.size).filter(ImageFilter.GaussianBlur(12))
-for x in [30,354,682]:
-    stage.paste(blank,(x,1119),outer.filter(ImageFilter.MaxFilter(13)))
-# Replace the baked-in preview plaques with tabletop sampled beside each plaque.
-for left_edge,right_edge in [(99,265),(426,592),(753,923)]:
-    y=1455
-    left=stage.crop((left_edge-4,y,left_edge,1536)).resize((1,1536-y))
-    right=stage.crop((right_edge,y,right_edge+4,1536)).resize((1,1536-y))
-    span=right_edge-left_edge
-    blend=np.linspace(0,1,span)[None,:,None]
-    patch=Image.fromarray(np.uint8(np.asarray(left)*(1-blend)+np.asarray(right)*blend))
-    stage.paste(patch,(left_edge,y))
-# Retain outlets, tray, shadows and title as a registered background.
-canvas=Image.new('RGB',(1024,1820))
-canvas.paste(ImageOps.flip(stage.crop((0,0,1024,4))).resize((1024,142)).filter(ImageFilter.GaussianBlur(9)),(0,0))
-canvas.paste(stage.crop((0,1533,1024,1536)).resize((1024,142)).filter(ImageFilter.GaussianBlur(12)),(0,1678))
-canvas.paste(stage,(0,142));canvas.save(dst/'scene.jpg',quality=94)
+# The live pantry backdrop is exported from art/illustrated-ui/export-round-scenes.mjs.
 fm=Image.new('L',(974,731));ImageDraw.Draw(fm).rounded_rectangle((0,0,973,730),radius=14,fill=255)
 layer(Image.new('RGB',fm.size,'white'),fm,'board-mask')
-stage.crop((320,5,703,76)).save(dst/'plaque.png')
 tube=stage.crop((12,863,988,1046))
 tm=Image.new('L',tube.size);ImageDraw.Draw(tm).rounded_rectangle((20,15,944,151),radius=29,fill=255)
 layer(Image.new('RGB',tube.size,'white'),tm,'tube-mask')

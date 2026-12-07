@@ -1,0 +1,322 @@
+{
+  "captures": 63,
+  "canvasSizes": [
+    [
+      393,
+      852
+    ],
+    [
+      720,
+      1280
+    ],
+    [
+      820,
+      1050
+    ]
+  ],
+  "runs": {
+    "games": {
+      "screens": 40,
+      "fixture": "docs/verification/first-week/career-save.json",
+      "routes": [
+        {
+          "work": "jigsaw",
+          "title": "旧物修补",
+          "place": "market",
+          "enteredBoard": true,
+          "returned": true
+        },
+        {
+          "work": "jigsaw",
+          "title": "旧物修补",
+          "place": "market",
+          "enteredBoard": true,
+          "returned": true
+        },
+        {
+          "work": "bubble",
+          "title": "河面打捞",
+          "place": "fishing",
+          "enteredBoard": true,
+          "returned": true
+        },
+        {
+          "work": "packing",
+          "title": "餐盒分装",
+          "place": "market",
+          "enteredBoard": true,
+          "returned": true
+        },
+        {
+          "work": "harvest",
+          "title": "谷仓清点",
+          "place": "garden",
+          "enteredBoard": true,
+          "returned": true
+        },
+        {
+          "work": "restaurant",
+          "title": "早餐档帮厨",
+          "place": "night",
+          "enteredBoard": true,
+          "returned": true
+        }
+      ]
+    },
+    "town": {
+      "screens": 17,
+      "fixture": "docs/verification/first-week/legacy-week-v1.json",
+      "routes": []
+    },
+    "bubble": {
+      "screens": 6,
+      "fixture": "docs/verification/first-week/career-save.json",
+      "routes": [
+        {
+          "work": "bubble",
+          "title": "河面打捞",
+          "place": "fishing",
+          "enteredBoard": true,
+          "returned": true
+        }
+      ]
+    }
+  },
+  "menuJobs": [
+    "harvest",
+    "restaurant",
+    "bubble",
+    "packing",
+    "jigsaw"
+  ],
+  "perfectBreakfast": true,
+  "aspectCandidates": {},
+  "captionOutsidePaper": {},
+  "optionSizes": {
+    "town-garden": {
+      "Seed": [
+        {
+          "id": "Seed-0",
+          "width": 185,
+          "height": 69.2,
+          "selected": true,
+          "mark": [
+            215,
+            236.6,
+            237,
+            255.4
+          ]
+        },
+        {
+          "id": "Seed-1",
+          "width": 185,
+          "height": 69.2,
+          "selected": false
+        },
+        {
+          "id": "Seed-2",
+          "width": 185,
+          "height": 69.2,
+          "selected": false
+        }
+      ]
+    },
+    "town-garden-long": {
+      "Seed": [
+        {
+          "id": "Seed-0",
+          "width": 101,
+          "height": 37.7,
+          "selected": true,
+          "mark": [
+            117.4,
+            205.8,
+            129.4,
+            216.1
+          ]
+        },
+        {
+          "id": "Seed-1",
+          "width": 101,
+          "height": 37.7,
+          "selected": false
+        },
+        {
+          "id": "Seed-2",
+          "width": 101,
+          "height": 37.7,
+          "selected": false
+        }
+      ]
+    },
+    "town-garden-corn": {
+      "Seed": [
+        {
+          "id": "Seed-0",
+          "width": 185,
+          "height": 69.2,
+          "selected": false
+        },
+        {
+          "id": "Seed-1",
+          "width": 185,
+          "height": 69.2,
+          "selected": true,
+          "mark": [
+            415,
+            236.6,
+            437,
+            255.4
+          ]
+        },
+        {
+          "id": "Seed-2",
+          "width": 185,
+          "height": 69.2,
+          "selected": false
+        }
+      ]
+    },
+    "town-garden-berry": {
+      "Seed": [
+        {
+          "id": "Seed-0",
+          "width": 185,
+          "height": 69.2,
+          "selected": false
+        },
+        {
+          "id": "Seed-1",
+          "width": 185,
+          "height": 69.2,
+          "selected": false
+        },
+        {
+          "id": "Seed-2",
+          "width": 185,
+          "height": 69.2,
+          "selected": true,
+          "mark": [
+            615,
+            236.6,
+            637,
+            255.4
+          ]
+        }
+      ]
+    },
+    "town-night": {
+      "Dish": [
+        {
+          "id": "Dish-0",
+          "width": 147.4,
+          "height": 139,
+          "selected": true,
+          "mark": [
+            204.5,
+            332.3,
+            229.5,
+            353.7
+          ]
+        },
+        {
+          "id": "Dish-1",
+          "width": 147.4,
+          "height": 139,
+          "selected": false
+        },
+        {
+          "id": "Dish-2",
+          "width": 147.4,
+          "height": 139,
+          "selected": false
+        }
+      ]
+    },
+    "town-night-long": {
+      "Dish": [
+        {
+          "id": "Dish-0",
+          "width": 80.4,
+          "height": 75.9,
+          "selected": true,
+          "mark": [
+            111.6,
+            258,
+            125.3,
+            269.7
+          ]
+        },
+        {
+          "id": "Dish-1",
+          "width": 80.4,
+          "height": 75.9,
+          "selected": false
+        },
+        {
+          "id": "Dish-2",
+          "width": 80.4,
+          "height": 75.9,
+          "selected": false
+        }
+      ]
+    },
+    "town-night-rice": {
+      "Dish": [
+        {
+          "id": "Dish-0",
+          "width": 147.4,
+          "height": 139,
+          "selected": false
+        },
+        {
+          "id": "Dish-1",
+          "width": 147.4,
+          "height": 139,
+          "selected": true,
+          "mark": [
+            394.5,
+            332.3,
+            419.5,
+            353.7
+          ]
+        },
+        {
+          "id": "Dish-2",
+          "width": 147.4,
+          "height": 139,
+          "selected": false
+        }
+      ]
+    },
+    "town-night-fish": {
+      "Dish": [
+        {
+          "id": "Dish-0",
+          "width": 147.4,
+          "height": 139,
+          "selected": false
+        },
+        {
+          "id": "Dish-1",
+          "width": 147.4,
+          "height": 139,
+          "selected": false
+        },
+        {
+          "id": "Dish-2",
+          "width": 147.4,
+          "height": 139,
+          "selected": true,
+          "mark": [
+            584.5,
+            332.3,
+            609.5,
+            353.7
+          ]
+        }
+      ]
+    }
+  },
+  "uncaughtErrors": []
+}

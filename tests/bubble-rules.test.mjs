@@ -1,5 +1,23 @@
-import test from 'node:test';import assert from 'node:assert/strict';import {BubbleBoard,makeBubbleLevel} from '../assets/scripts/features/bubble/BubbleRules.ts';
-test('hex neighbors are symmetric and deterministic levels have unique cells',()=>{const b=new BubbleBoard(makeBubbleLevel());for(const q of b.bubbles)for(const n of b.neighbors(q.row,q.col))assert.ok(b.neighbors(n.row,n.col).some(p=>p.row===q.row&&p.col===q.col));assert.ok(b.bubbles.length>80);});
+import test from 'node:test';import assert from 'node:assert/strict';import {BubbleBoard,bubbleStages,bubbleAmmo,makeBubbleLevel} from '../assets/scripts/features/bubble/BubbleRules.ts';
+test('八张手工编排的六角棋盘从两色短串进入双层支点，每颗初始气泡均连接顶边',()=>{
+ const counts=[];
+ for(const [i,stage] of bubbleStages.entries()){
+  const board=new BubbleBoard(makeBubbleLevel(i));counts.push(board.bubbles.length);
+  const byCell=new Map(board.bubbles.map(b=>[[b.row,b.col].join(','),b]));
+  const top=board.bubbles.filter(b=>!b.row),connected=new Set(top.map(b=>b.id));
+  for(let j=0;j<top.length;j++)for(const p of board.neighbors(top[j].row,top[j].col)){
+   assert.ok(board.neighbors(p.row,p.col).some(q=>q.row===top[j].row&&q.col===top[j].col));
+   const next=byCell.get([p.row,p.col].join(','));
+   if(next&&!connected.has(next.id)){connected.add(next.id);top.push(next);}
+  }
+  assert.equal(connected.size,board.bubbles.length,stage.name);
+  assert.ok(board.bubbles.every(b=>b.color<3));
+  const last=board.bubbles.slice(-1);
+  for(let turn=0;turn<9;turn++)assert.equal(bubbleAmmo(i,turn,last),last[0].color);
+ }
+ assert.equal(counts.length,8);assert.ok(counts[0]<25);assert.ok(counts.at(-1)>95);
+ assert.equal(new Set(makeBubbleLevel(0).map(v=>v.color)).size,2);
+});
 test('same-color shot removes connected group and drops disconnected child',()=>{const b=new BubbleBoard([{id:1,row:0,col:3,color:0},{id:2,row:1,col:3,color:0},{id:3,row:2,col:4,color:1}]);const p=b.center(1,3);const r=b.shoot({x:p.x-40,y:-250},{x:0,y:1},0);assert.equal(r.valid,true);assert.equal(r.removed.length,3);assert.equal(r.dropped.length,1);assert.equal(b.bubbles.length,0);});
 test('unmatched shot stays; invalid direction does not mutate',()=>{const b=new BubbleBoard([]);assert.equal(b.shoot({x:0,y:-250},{x:0,y:-1},0).valid,false);assert.equal(b.bubbles.length,0);const r=b.shoot({x:0,y:-250},{x:0,y:1},2);assert.equal(r.valid,true);assert.equal(r.removed.length,0);assert.equal(b.bubbles.length,1);});
 test('sidewall bounce traces continuous segments before ceiling attachment',()=>{const b=new BubbleBoard([]);const r=b.trace({x:0,y:-250},{x:1,y:1});assert.ok(r.points.length>=3);assert.ok(r.cell);for(const p of r.points)assert.ok(p.x>=-298.001&&p.x<=298.001);});

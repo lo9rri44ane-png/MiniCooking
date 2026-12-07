@@ -1,15 +1,16 @@
-> 试玩入口：Creator预览首页 →「选择玩法」。包含餐厅闯关、[Demo2装盘收纳](docs/DEMO2.md)、仓鼠囤粮及[Demo4泡泡囤粮](docs/bubble/IMPLEMENTATION.md)；本地迭代不代表微信包已更新。
-
 # 小小厨房下班啦！
 
-Cocos Creator **3.8.8** · 2D滑动收集与烹饪益智游戏。当前标准为用户确认的 **第一版 Demo 1.0.1**：两家店、160关、仓鼠厨师与狗/兔/熊客人，完整美术、序列帧、音效、本地存档及微信分包。
+一款 Cocos Creator **3.8.8** 制作的二维仓鼠生活经营游戏。开场后回到渡口小屋，在料理台合成食物、接订单赚花生。七天里，邻居的拜访、天气和玩家的选择会改变小屋陈列、来电内容和夜厨房的开业方式。
+
+从主页「外出」进入河岸地图。菜园有粮仓，钓场有泡泡打捞，集市有装盘和旧物修补，早餐档可以掌勺。差事随日期和剧情开放，完成后回到原地点。[首周生活与人物](docs/HOME-FIRST-WEEK.md) · [二合料理台](docs/MERGE-KITCHEN-DESIGN.md)
 
 ## 从这里继续
 
-- [Demo1基准与包](docs/DEMO1.md)
+- [已确认的微信餐厅 Demo 1.0.1 与历史包](docs/DEMO1.md)
 - [当前架构与资源位置](docs/ARCHITECTURE.md)
 - [待制作事项](docs/BACKLOG.md)
 - [美术与动画规范](docs/standards/ART.md)
+- [本版十个界面实拍](art/illustrated-ui/verification/gameplay-overview.jpg) · [三种屏幕尺寸的对照与测量](art/illustrated-ui/verification/cross-pages/README.md)
 - [换机与技能用法](docs/换机与环境配置.md)
 - [历史档案及恢复](docs/HISTORY.md)
 

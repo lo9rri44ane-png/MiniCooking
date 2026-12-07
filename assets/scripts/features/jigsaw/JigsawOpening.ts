@@ -27,7 +27,7 @@ export async function prepareJigsawOpening(page:Node,board:Node,pieces:Node,touc
   alpha.opacity=0;n.setPosition(rest.x+side,rest.y+height,rest.z);
   return {n,alpha,rest,delay,height,side,tilt};
  });
- const controls=['undo','wand','restart'].map(k=>page.getChildByName(k)).filter((n):n is Node=>!!n);
+ const controls=['undo','wand','restart'].map(k=>page.getChildByName('Tool-'+k)).filter((n):n is Node=>!!n);
  touch.active=false;touch.name='OpeningInput';
  controls.forEach(n=>n.active=false);
  const intro=uiNode(page,'JigsawOpening',0,0,720,1280),banner=new EndBanner(intro);

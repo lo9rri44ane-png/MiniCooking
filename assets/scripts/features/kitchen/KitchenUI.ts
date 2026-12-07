@@ -1,5 +1,7 @@
 import {inBattleUI,battleButtonKey,markFormalControls,usesFormalControls} from './BattleUI';
 import {gmAccess} from './GMAccess';
+import {illustratedButton} from '../../framework/cocos/IllustratedControls';
+import {coverShade} from '../../framework/cocos/ScreenBackdrop';
 import {breakfastImage,breakfastSurface,hasBreakfastArt,breakfastAspect} from './BreakfastArt';
 import {PrefabSlot} from '../../framework/cocos/PrefabSlot';
 import {prefabNode} from '../../framework/cocos/PrefabFactory';
@@ -21,9 +23,11 @@ export function root(name:string):Node{const n=prefabNode(name);n.layer=Layers.E
 export function clear(n:Node):void{for(const c of [...n.children]){n.removeChild(c);c.destroy();}}
 interface Choice {title:string;run:()=>void;}
 function gmSurface(parent:Node,name:string,key:'primary'|'sheet',y:number,w:number,h:number):Node{
- const n=uiNode(parent,'DeveloperSurface',0,y,w,h);n.name=name;
- const face=new Node('ButtonArtwork');face.layer=n.layer;n.addChild(face);face.addComponent(UITransform).setContentSize(w,h);
- const sprite=face.addComponent(Sprite);
+ const n=parent.getChildByName(name)??uiNode(parent,name,0,y,w,h);
+ n.setPosition(0,y,0);n.getComponent(UITransform)!.setContentSize(w,h);
+ const face=n.getChildByName('ArtVisual')??uiNode(n,'ButtonArtwork',0,0,w,h);
+ face.setPosition(0,0,0);face.getComponent(UITransform)!.setContentSize(w,h);
+ const sprite=face.getComponent(Sprite)??face.addComponent(Sprite);
  const path='art/latest/round-hud/'+key+'/spriteFrame';
  const apply=(frame:SpriteFrame)=>{
   if(!isValid(n,true))return;
@@ -34,14 +38,9 @@ function gmSurface(parent:Node,name:string,key:'primary'|'sheet',y:number,w:numb
  if(cached)apply(cached);else resources.load(path,SpriteFrame,(err,frame)=>{if(!err)apply(frame);});
  return n;
 }
-export function gmButton(parent:Node,name:string,title:string,y:number,run:()=>void,w=226){
- const node=gmSurface(parent,name,'primary',y,w,68);
- const caption=label(node,title,0,1,w-24,59,30,'#FFFFFF');
- caption.isBold=true;caption.enableWrapText=false;
- const edge=caption.getComponent(LabelOutline)||caption.addComponent(LabelOutline);
- edge.width=1.5;edge.color=color('#14264E');
- node.addComponent(Button);node.on(Button.EventType.CLICK,()=>{playUIFeedback();run();});
- return caption;
+export function gmButton(parent:Node,name:string,title:string,y:number,run:()=>void,_width=226){
+ const node=illustratedButton(parent,name,title,0,y,'secondary',run);
+ return node.getChildByName('Label')!.getComponent(Label)!;
 }
 export function gmPanel(parent:Node,title:string,body:string,options:Choice[]):Node {
  gmAccess.require();
@@ -49,6 +48,7 @@ export function gmPanel(parent:Node,title:string,body:string,options:Choice[]):N
  const n=uiNode(parent,'DeveloperPanel',0,0,720,1280);n.addComponent(BlockInputEvents);
  const shade=n.getComponent(Graphics)||n.addComponent(Graphics);
  shade.fillColor=new Color(15,23,48,178);shade.rect(-360,-640,720,1280);shade.fill();
+ coverShade(n);
  if(previous&&isValid(previous,true)){previous.active=false;n.once(Node.EventType.NODE_DESTROYED,()=>{if(isValid(previous,true))previous.active=true;});}
  const panelHeight=240+84*(options.length+1);
  const panel=gmSurface(n,'DeveloperHeading','sheet',0,598,panelHeight);
@@ -61,16 +61,32 @@ export function gmPanel(parent:Node,title:string,body:string,options:Choice[]):N
  return n;
 }
 export function choicePanel(parent:Node,title:string,body:string,options:Choice[],close=true,visual?:{energyValue?:string;formal?:boolean}):Node{
- const panel=rect(parent,'ChoicePanel',0,0,720,1280,'#000000',0),g=panel.getComponent(Graphics)!;g.clear();g.fillColor=new Color(35,25,15,165);g.rect(-360,-640,720,1280);g.fill();panel.getComponent(BlockInputEvents)||panel.addComponent(BlockInputEvents);
- const formal=inBattleUI(parent)||!!visual?.formal;if(formal)markFormalControls(panel);const energy=formal&&title==='体力恢复',energyWide=energy&&options.length===1,dense=formal&&!energy&&options.length>=4;
- breakfastImage(panel,'ChoiceArt',formal?'v13/ui/dialog_panel':'v9/ui/panel',0,0,600,768);
- const heading=label(panel,title,0,290,450,60,title.length>10?29:34,'#FFF9E8');heading.isBold=true;const outline=heading.node.getComponent(LabelOutline)||heading.node.addComponent(LabelOutline);outline.color=color('#75431E');outline.width=3;
- label(panel,body,0,energy?(energyWide?-60:0):dense?200:185,490,energyWide?120:dense?60:110,22,'#704421');
- if(energy&&hasBreakfastArt('v13/ui/energy_illustration')){breakfastImage(panel,'EnergyIllustration','v13/ui/energy_illustration',0,energyWide?130:155,energyWide?450:350,energyWide?210:160);if(visual?.energyValue){const value=label(panel,visual.energyValue,energyWide?-100:-78,energyWide?140:160,135,45,32,'#FFF9E8');value.isBold=true;const stroke=value.getComponent(LabelOutline)||value.addComponent(LabelOutline);stroke.color=color('#8A4D22');stroke.width=2;}}
- const count=options.length+(close&&!formal?1:0),gap=energy?(energyWide?120:68):dense?Math.min(94,440/(count-1)):count>6?52:count>4?60:74,top=energy?(energyWide?-255:-90):dense?110:50;
- options.forEach((o,i)=>action(panel,o.title,0,top-i*gap,400,gap-10,()=>{panel.destroy();o.run();}));
- if(close&&formal){const x=action(panel,'',248,294,60,60,()=>panel.destroy(),'#827B68','ChoiceClose');breakfastSurface(x,'v13/ui/close_button');}
- else if(close)action(panel,'关闭',0,top-options.length*gap,350,gap-10,()=>panel.destroy(),'#827B68');
+ const panel=uiNode(parent,'ChoicePanel',0,0,720,1280);
+ panel.addComponent(BlockInputEvents);
+ const shade=panel.getComponent(Graphics)??panel.addComponent(Graphics);
+ shade.clear();shade.fillColor=new Color(43,33,24,166);shade.rect(-360,-640,720,1280);shade.fill();coverShade(panel);
+ const cols=options.length===2||options.length>4?2:1,rows=Math.ceil(options.length/cols);
+ const height=Math.max(335,190+(body?85:0)+(visual?.energyValue?65:0)+rows*82);
+ const sheet=gmSurface(panel,'ChoiceArt','sheet',0,584,height),top=height/2;
+ const heading=label(sheet,title,0,top-73,close?425:505,73,title.length>10?30:36,'#533C29');heading.isBold=true;
+ if(close){
+  const button=uiNode(sheet,'ChoiceClose',242,top-52,55,55);
+  const path='art/latest/round-hud/close/spriteFrame',sprite=button.getComponent(Sprite)??button.addComponent(Sprite);
+  const apply=(frame:SpriteFrame)=>{if(!isValid(button,true))return;const z=frame.originalSize,k=Math.min(53/z.width,53/z.height);sprite.spriteFrame=frame;sprite.type=Sprite.Type.SIMPLE;sprite.sizeMode=Sprite.SizeMode.CUSTOM;button.getComponent(UITransform)!.setContentSize(z.width*k,z.height*k);};
+  const frame=resources.get(path,SpriteFrame);if(frame)apply(frame);else resources.load(path,SpriteFrame,(err,f)=>{if(!err)apply(f);});
+  if(!button.getComponent(Button))button.addComponent(Button);button.on(Button.EventType.CLICK,()=>{playUIFeedback();panel.destroy();});
+ }
+ if(body)label(sheet,body,0,top-153,496,97,24,'#684C37');
+ if(visual?.energyValue)label(sheet,visual.energyValue,0,top-(body?223:142),330,55,30,'#714A2B').isBold=true;
+ let claimed=false;
+ options.forEach((option,i)=>{
+  const row=Math.floor(i/cols),inRow=Math.min(cols,options.length-row*cols);
+  const x=(i%cols-(inRow-1)/2)*243,y=-height/2+72+(rows-1-row)*82;
+  const secondary=/返回|暂不|退出|选关|关闭|选择粮田/.test(option.title);
+  illustratedButton(sheet,'Action-'+option.title,option.title,x,y,secondary?'secondary':'primary',()=>{
+   if(claimed)return;claimed=true;panel.removeFromParent();panel.destroy();option.run();
+  });
+ });
  return panel;
 }
 

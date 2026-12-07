@@ -1,0 +1,73 @@
+{
+  "source": "tools/demo2-verify-expansion.mjs",
+  "input": "real mouse drags, 420 ms holds for lifting packed food",
+  "townStationCheck": {
+    "path": ["HomeOuting", "TownSign-market", "Station-packing"],
+    "fixture": "docs/verification/first-week/career-save.json",
+    "selectionOrder": [1, 1],
+    "pointerActions": 16,
+    "pauseSixtySeconds": true,
+    "backgroundPause": true,
+    "resumeConsumesTime": true,
+    "expirySingleModal": true,
+    "retryResetsTime": true,
+    "errors": []
+  },
+  "selectionOrder": [
+    1,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19
+  ],
+  "pointerActions": 794,
+  "pageErrors": [],
+  "pointerActionsByLevel": {
+    "1": 16,
+    "2": 24,
+    "3": 32,
+    "4": 40,
+    "5": 48,
+    "6": 44,
+    "7": 51,
+    "8": 54,
+    "9": 86,
+    "10": 107,
+    "11": 129,
+    "12": 13,
+    "13": 16,
+    "14": 17,
+    "15": 17,
+    "16": 18,
+    "17": 20,
+    "18": 30,
+    "19": 32
+  },
+  "phone": {
+    "canvas": [
+      390,
+      844
+    ],
+    "levels": [
+      1,
+      17
+    ],
+    "pointerActions": 28,
+    "pageErrors": []
+  }
+}

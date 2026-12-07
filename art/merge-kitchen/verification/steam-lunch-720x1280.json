@@ -1,0 +1,48 @@
+{
+  "canvas": [
+    720,
+    1280
+  ],
+  "input": "独立新档完成首章，真实指针领取、产出、合成、装包和交单",
+  "first": {
+    "order": {
+      "day": 1,
+      "guest": 3,
+      "rice": 2,
+      "side": "berry",
+      "sideTier": 1
+    },
+    "produceEnergy": 2,
+    "packed": 1,
+    "delivered": 1,
+    "wallet": [
+      6,
+      12
+    ],
+    "bond": [
+      0,
+      1
+    ],
+    "cookDays": 1,
+    "parcelAfterDelivery": 0,
+    "giftTier": 2
+  },
+  "chapterSix": {
+    "fixture": "保留实际棋盘与双层蒸笼，设为已完成第五章、进入第六天并满足晚餐与试灯条件",
+    "steamings": 4,
+    "merges": 3,
+    "openingProvisions": 1,
+    "spent": 0,
+    "chapter": "谁来关最后一扇窗",
+    "titleFit": {
+      "title": "竹叶饭包 · Lv.3",
+      "faceWidth": 234.24884792626727,
+      "faceHeight": 72,
+      "textWidth": 187.39907834101382,
+      "textHeight": 50.4,
+      "wrap": false
+    }
+  },
+  "pageErrors": [],
+  "engineErrors": []
+}

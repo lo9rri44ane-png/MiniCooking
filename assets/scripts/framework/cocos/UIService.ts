@@ -53,18 +53,24 @@ export class UIService {
         if(this.toast&&isValid(this.toast,true))this.toast.destroy();
         const size=this.safe.getComponent(UITransform)!.contentSize;
         const scale=Math.min(size.width/720,size.height/1280);
-        const w=Math.min(750,size.width/scale),wide=message.length>16,h=62;
+        const wide=message.length>16,h=62;
+        const w=Math.min(size.width/scale-28,Math.max(270,chestnutChange?410:message.length*31+106));
         const toast=uiNode(this.overlays,'FeedbackNotice',0,0,w,h);
         this.toast=toast;
-        const image=(node:Node,key:string)=>{
+        const image=(node:Node,key:string,width:number,height?:number)=>{
             const sprite=node.getComponent(Sprite)||node.addComponent(Sprite);
-            sprite.sizeMode=Sprite.SizeMode.CUSTOM;
             const path='art/latest/'+(['nut','reward-icon'].includes(key)?'ui/shared/':'round-hud/')+key+'/spriteFrame';
+            const apply=(frame:SpriteFrame)=>{
+                if(!isValid(node,true))return;
+                const size=frame.originalSize,factor=Math.min(width/size.width,height===undefined?Infinity:height/size.height);
+                sprite.type=Sprite.Type.SIMPLE;sprite.spriteFrame=frame;sprite.sizeMode=Sprite.SizeMode.CUSTOM;sprite.trim=false;
+                node.getComponent(UITransform)!.setContentSize(size.width*factor,size.height*factor);
+            };
             const frame=resources.get(path,SpriteFrame);
-            if(frame)sprite.spriteFrame=frame;
-            else resources.load(path,SpriteFrame,(error,loaded)=>{if(!error&&isValid(node,true))sprite.spriteFrame=loaded;});
+            if(frame)apply(frame);
+            else resources.load(path,SpriteFrame,(error,loaded)=>{if(!error)apply(loaded);});
         };
-        image(toast,'notice');
+        image(uiNode(toast,'NoticeWash',0,0,w,h),'notice',w);
         const caption=(value:string,x:number,width:number)=>{
             const lbl=text(toast,value,x,0,width,h-4,29);
             lbl.overflow=Label.Overflow.RESIZE_HEIGHT;lbl.enableWrapText=true;lbl.isBold=true;lbl.color=new Color(83,48,24);
@@ -73,8 +79,8 @@ export class UIService {
             toast.getComponent(UITransform)!.setContentSize(w,height);
         };
         if(chestnutChange){
-            caption(message,-46,167);image(uiNode(toast,'Chestnut',37,0,42,42),'nut');caption(chestnutChange,83,64);
-        }else caption(message,0,w-32);
+            caption(message,-46,167);image(uiNode(toast,'Chestnut',37,0,42,42),'nut',42,42);caption(chestnutChange,83,64);
+        }else caption(message,0,w-75);
         toast.setScale(scale,scale,1);toast.setPosition(0,145*scale);
         const opacity=toast.addComponent(UIOpacity);opacity.opacity=0;
         const hold=wide?1.6:.65;

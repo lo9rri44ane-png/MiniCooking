@@ -1,0 +1,65 @@
+{
+  "mode": "street",
+  "viewport": {
+    "width": 768,
+    "height": 1024
+  },
+  "beforePeanuts": 12,
+  "afterPeanuts": 12,
+  "practice": null,
+  "controls": [
+    {
+      "node": "SelectBack",
+      "frame": "select-back",
+      "fitted": [
+        81.34054054054054,
+        76
+      ],
+      "source": [
+        198,
+        185
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "Level-81",
+      "frame": "key-current",
+      "fitted": [
+        182,
+        97.47169811320755
+      ],
+      "source": [
+        689,
+        369
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "PerfectTrophy",
+      "frame": "perfect-trophy",
+      "fitted": [
+        25.373737373737377,
+        32
+      ],
+      "source": [
+        157,
+        198
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "Action-菜单",
+      "frame": "pause",
+      "fitted": [
+        75.23232323232322,
+        76
+      ],
+      "source": [
+        196,
+        198
+      ],
+      "relativeAspect": 1
+    }
+  ],
+  "pageErrors": []
+}

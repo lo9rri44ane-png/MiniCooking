@@ -1,0 +1,212 @@
+{
+  "sourceAssets": 829,
+  "sourceBytes": 88944902,
+  "groups": {
+    "wardrobe-dependencies": {
+      "files": 26,
+      "sourceBytes": 709503,
+      "measuredMediaBytes": 60827
+    },
+    "animations": {
+      "files": 1,
+      "sourceBytes": 22885
+    },
+    "backgrounds": {
+      "files": 7,
+      "sourceBytes": 9161862,
+      "measuredMediaBytes": 2394263
+    },
+    "board": {
+      "files": 18,
+      "sourceBytes": 2682219,
+      "measuredMediaBytes": 489060
+    },
+    "bubble": {
+      "files": 5,
+      "sourceBytes": 2386782,
+      "measuredMediaBytes": 432662
+    },
+    "campaign": {
+      "files": 2,
+      "sourceBytes": 1705099,
+      "measuredMediaBytes": 447662
+    },
+    "characters": {
+      "files": 294,
+      "sourceBytes": 16979551,
+      "measuredMediaBytes": 4501848
+    },
+    "demo2": {
+      "files": 29,
+      "sourceBytes": 2117437,
+      "measuredMediaBytes": 558056
+    },
+    "devices": {
+      "files": 3,
+      "sourceBytes": 186481,
+      "measuredMediaBytes": 41613
+    },
+    "dishes": {
+      "files": 10,
+      "sourceBytes": 639081,
+      "measuredMediaBytes": 212867
+    },
+    "effects": {
+      "files": 12,
+      "sourceBytes": 1342262,
+      "measuredMediaBytes": 152219
+    },
+    "harvest": {
+      "files": 62,
+      "sourceBytes": 3100432,
+      "measuredMediaBytes": 1864360
+    },
+    "home": {
+      "files": 94,
+      "sourceBytes": 13916001,
+      "measuredMediaBytes": 5334238
+    },
+    "illustrated": {
+      "files": 9,
+      "sourceBytes": 861383,
+      "measuredMediaBytes": 145141
+    },
+    "ingredients": {
+      "files": 12,
+      "sourceBytes": 607593,
+      "measuredMediaBytes": 125701
+    },
+    "jigsaw": {
+      "files": 81,
+      "sourceBytes": 4648570,
+      "measuredMediaBytes": 1212715
+    },
+    "merge": {
+      "files": 30,
+      "sourceBytes": 2288971,
+      "measuredMediaBytes": 638332
+    },
+    "restaurant": {
+      "files": 1,
+      "sourceBytes": 83604,
+      "measuredMediaBytes": 16082
+    },
+    "round-hud": {
+      "files": 14,
+      "sourceBytes": 2252983,
+      "measuredMediaBytes": 495340
+    },
+    "select": {
+      "files": 24,
+      "sourceBytes": 5204410,
+      "measuredMediaBytes": 1209172
+    },
+    "ui": {
+      "files": 13,
+      "sourceBytes": 8345293,
+      "measuredMediaBytes": 1251055
+    },
+    "audio": {
+      "files": 27,
+      "sourceBytes": 9069824,
+      "measuredMediaBytes": 4539040
+    },
+    "other": {
+      "files": 4,
+      "sourceBytes": 126720
+    },
+    "prefabs": {
+      "files": 51,
+      "sourceBytes": 505956
+    }
+  },
+  "mediaProjection": {
+    "files": 768,
+    "bytes": 26122253,
+    "packages": {
+      "startup": {
+        "files": 124,
+        "bytes": 4735117
+      },
+      "media-restaurant": {
+        "files": 72,
+        "bytes": 4516474
+      },
+      "media-bubble": {
+        "files": 5,
+        "bytes": 432662
+      },
+      "media-actors": {
+        "files": 294,
+        "bytes": 4501848
+      },
+      "media-packing": {
+        "files": 29,
+        "bytes": 558056
+      },
+      "media-harvest": {
+        "files": 59,
+        "bytes": 1864360
+      },
+      "media-cabin": {
+        "files": 4,
+        "bytes": 991986
+      },
+      "media-sea": {
+        "files": 4,
+        "bytes": 1127806
+      },
+      "media-fishing": {
+        "files": 4,
+        "bytes": 274230
+      },
+      "media-garden": {
+        "files": 2,
+        "bytes": 332242
+      },
+      "media-market": {
+        "files": 1,
+        "bytes": 263175
+      },
+      "media-night": {
+        "files": 1,
+        "bytes": 335718
+      },
+      "media-town": {
+        "files": 6,
+        "bytes": 561441
+      },
+      "media-week": {
+        "files": 23,
+        "bytes": 528832
+      },
+      "media-wardrobe": {
+        "files": 10,
+        "bytes": 75093
+      },
+      "media-jigsaw": {
+        "files": 81,
+        "bytes": 1212715
+      },
+      "media-merge": {
+        "files": 24,
+        "bytes": 555750
+      },
+      "media-effects": {
+        "files": 23,
+        "bytes": 799004
+      },
+      "media-battle-music": {
+        "files": 2,
+        "bytes": 2455744
+      }
+    },
+    "jpegAssumption": "Standalone import descriptor for each fully opaque PNG",
+    "excludes": [
+      "engine",
+      "scripts",
+      "Creator metadata",
+      "non-media assets"
+    ]
+  }
+}

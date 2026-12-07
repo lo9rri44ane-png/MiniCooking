@@ -17,12 +17,18 @@ export function rememberRequest(s:Social,day:number):Social{
 export function neighbor(day:number):Neighbor{return Math.floor((day-1)/2)%2?'bear':'rabbit';}
 export function appointment(day:number){return day%2===1;}
 export function postDay(day:number){return day===1||day%2===0;}
+export function openMailboxSchedule(s:Social,day:number,minute:number,now:number){
+ const fresh=s.postDay===0&&s.visitDay===0&&!s.letters.length&&!s.visit;
+ const afterVisit=(minute-600)*500>=visitWindow;
+ const sinceOpening=fresh?{...s,postDay:day-1,visitDay:afterVisit?day:day-1}:s;
+ return socialSchedule(sinceOpening,day,minute,now);
+}
 export function socialSchedule(s:Social,day:number,minute:number,now:number):Social{
  let next=s;
  function mail(d:number,kind:Letter['kind'],npc:Neighbor){
   next={...next,letters:[{day:d,kind,npc,read:false},...next.letters]};
  }
- if(next.visit?.line===-1&&now>=next.visit.until){
+ if(next.visit?.line===-1&&(now>=next.visit.until||day>next.visit.day)){
   mail(next.visit.day,'missed',next.visit.npc);next={...next,visit:null};
  }
  // Reconcile elapsed world days even when the player spends them at the kitchen.

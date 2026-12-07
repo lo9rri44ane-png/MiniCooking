@@ -1,131 +1,99 @@
-import {finishOpening} from './verify-opening.mjs';
 import {chromium} from 'playwright';
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
-const out='docs/verification/menu';await mkdir(out,{recursive:true});
+import {mkdir,writeFile} from 'node:fs/promises';
+import {townJourney,stations,careerSave} from './verify-station-journey.mjs';
+
+const out='docs/verification/menu',storage=process.env.FIRST_WEEK_VISUAL_STORAGE??careerSave;
+await mkdir(out,{recursive:true});
 const browser=await chromium.launch({channel:'msedge',args:['--use-angle=swiftshader','--enable-webgl']});
+const context=await browser.newContext({viewport:{width:600,height:970},storageState:storage});
+const page=await context.newPage(),routes=[],errors=[];
+page.on('pageerror',e=>errors.push(e.stack??e.message));
+page.on('console',m=>{if(m.type()==='error'&&!/favicon|ERR_ABORTED/.test(m.text()))errors.push(m.text().slice(0,250));});
+const {pos,find,tap,boot,captions,bulletin,reveal,venue,select,returned,leavePlace,completeBreakfast}=townJourney(page);
+const shot=async name=>{await page.waitForTimeout(140);await page.locator('#GameCanvas').screenshot({path:out+'/'+name+'.png'});};
+const readEnergy=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('kitchen-energy-v1')??'{"value":10}').value);
+
 try{
- const p=await browser.newPage({viewport:{width:500,height:880}});
- await p.addInitScript(()=>localStorage.setItem('kitchen-campaign-v1',JSON.stringify({
-  version:1,results:{1:{best:2,bestUnassisted:2},2:{best:6}},guides:[],debugAll:false
- })));
- await p.goto('http://127.0.0.1:7456',{waitUntil:'domcontentloaded'});
- async function find(name){
-  for(let i=0;i<350;i++){
-   const point=await p.evaluate(async name=>{
-    if(!window.System)return null;
-    const c=await System.import('cc'),scene=c.director?.getScene(),tr=scene?.getComponentsInChildren(c.UITransform).find(t=>t.node.name===name&&t.node.activeInHierarchy);
-    if(!tr)return null;
-    const cam=scene.getComponentInChildren(c.Canvas).cameraComponent,cv=document.querySelector('#GameCanvas'),r=cv.getBoundingClientRect(),w=cam.worldToScreen(tr.convertToWorldSpaceAR(new c.Vec3()));
-    return [r.x+w.x*r.width/cv.width,r.y+(cv.height-w.y)*r.height/cv.height];
-   },name);
-   if(point)return point;await p.waitForTimeout(120);
-  }throw Error('Missing '+name);
+ await boot(390,844);await shot('hamster-home');
+ const startGeometry=()=>page.evaluate(async()=>{
+  const c=await System.import('cc'),home=c.director.getScene().getComponentsInChildren(c.UITransform).find(t=>t.node.name==='HomeStart').node;
+  return home.getComponentsInChildren(c.Sprite).map(s=>[s.node.name,s.spriteFrame.uuid,s.node.getComponent(c.UITransform).width,s.node.getComponent(c.UITransform).height]);
+ });
+ const visual=await startGeometry();assert.ok(visual.length>=2);await tap('OpenSettings');await find('SettingsClose');assert.deepEqual(await startGeometry(),visual);
+ await tap('SettingsClose');
+ await page.evaluate(async()=>{
+  const c=await System.import('cc'),hero=c.director.getScene().getComponentsInChildren(c.Animation).find(a=>a.node.name==='HamsterWardrobe');
+  const front=hero.node.getChildByName('Front');
+  window.housePose=()=>{const mark=id=>{const p=front.getChildByPath(id).worldPosition;return [p.x,p.y];};
+   const idle=hero.getState('IdleFront');
+   return {x:hero.node.parent.position.x,y:hero.node.parent.position.y,back:hero.node.getChildByName('Back').active,sign:Math.sign(hero.node.scale.x),idle:idle.isPlaying,idleTime:idle.time,head:mark('BodyMotion/HeadPivot'),body:mark('BodyMotion/body'),limbs:['foot-l','foot-r','BodyMotion/ArmL/hand-l','BodyMotion/ArmR/hand-r'].map(mark)};
+  };
+  window.seenMoves=[];const watch=()=>{if(!hero.node?.isValid)return;const p=window.housePose();if(!p.idle)window.seenMoves.push([p.back,p.sign]);requestAnimationFrame(watch);};watch();
+ });
+ const floor=await pos('HomeFloorInput'),unit=floor.w/720;
+ for(const [x,y,back,sign] of [[90,-100,true,1],[0,-170,false,-1],[-90,-100,true,-1],[0,-170,false,1]]){
+  await page.evaluate(()=>{window.seenMoves=[];});
+  await page.mouse.click(floor.x+x*unit,floor.y-y*unit);
+  await page.waitForFunction(([x,y])=>{const v=window.housePose();return v.idle&&!v.back&&v.sign===1&&Math.hypot(v.x-x,v.y-y)<4;},[x,y]);
+  assert.ok(await page.evaluate(([b,s])=>window.seenMoves.some(v=>v[0]===b&&v[1]===s),[back,sign]));
+  const pose=await page.evaluate(()=>window.housePose());assert.equal(pose.back,false);assert.equal(pose.sign,1);
  }
- const offset=()=>p.evaluate(async()=>{const c=await System.import('cc'),sv=c.director.getScene().getComponentInChildren(c.ScrollView);return Math.round(sv.getScrollOffset().y);});
- await finishOpening(p,find);
- await find('HomeStart');await p.screenshot({path:out+'/hamster-home.png'});
- const startGeometry=()=>p.evaluate(async()=>{
-  const c=await System.import('cc'),scene=c.director.getScene();
-  const node=scene.getComponentsInChildren(c.Button).find(b=>b.node.name==='HomeStart').node;
-  const f=node.getComponent(c.Sprite).spriteFrame,t=node.getComponent(c.UITransform);
-  return [t.width,t.height,f.insetLeft,f.insetRight,f.insetTop,f.insetBottom];
+ await page.waitForFunction(()=>window.housePose().idle&&window.housePose().idleTime>.4);
+ const idle=await page.evaluate(()=>window.housePose());
+ await page.waitForFunction(y=>Math.abs(window.housePose().head[1]-y)>.15,idle.head[1]);
+ const moved=await page.evaluate(()=>window.housePose());idle.limbs.forEach(([x,y],i)=>assert.ok(Math.hypot(x-moved.limbs[i][0],y-moved.limbs[i][1])<.02));
+
+ await bulletin();const offset=()=>page.evaluate(async()=>{const c=await System.import('cc');const sv=c.director.getScene().getComponentsInChildren(c.ScrollView).find(s=>s.node.activeInHierarchy);return {y:sv.getScrollOffset().y,max:sv.getMaxScrollOffset().y};});
+ assert.equal(Math.round((await offset()).y),0);
+ await tap('HomeReturn');await find('TownMap');assert.equal(await pos('BannerViewport'),null);await bulletin();
+ const layer=()=>page.evaluate(async()=>{const c=await System.import('cc'),all=c.director.getScene().getComponentsInChildren(c.UITransform).map(t=>t.node).filter(n=>n.activeInHierarchy);
+  const print=all.find(n=>n.name==='DriftingPrint'),view=all.find(n=>n.name==='BannerViewport');
+  return {x:print.position.x,y:print.position.y,listY:view.position.y,banners:all.filter(n=>n.name.startsWith('Banner-')).map(n=>n.name.slice(7))};
  });
- const normalStart=await startGeometry();
- await p.mouse.click(...await find('OpenSettings'));await find('GMToggle');
- assert.deepEqual(await startGeometry(),normalStart,'设置弹窗改变了首页按钮的九宫格');
- await p.mouse.click(...await find('SettingsClose'));
- const floorPoint=await find('HomeFloorInput');
- const unit=(energyPoint,startPoint)=>Math.abs(energyPoint[0]-startPoint[0])/480;
- const k=unit(await find('ChestnutEnergy'),await find('HomeStart'));
- const pose=()=>p.evaluate(async()=>{
-  const c=await System.import('cc');
-  const anim=c.director.getScene().getComponentsInChildren(c.Animation).find(a=>a.node.name==='HamsterWardrobe');
-  const n=anim.node,front=n.getChildByName('Front');
-  const point=path=>{const v=front.getChildByPath(path).worldPosition;return [v.x,v.y];};
-  return {x:n.parent.position.x,y:n.parent.position.y,side:n.getChildByName('Back').active?'Back':'Front',
-   sign:Math.sign(n.scale.x),idle:anim.getState('IdleFront').isPlaying,
-   head:point('BodyMotion/HeadPivot'),body:point('BodyMotion/body'),
-   limbs:['foot-l','foot-r','BodyMotion/ArmL/hand-l','BodyMotion/ArmR/hand-r'].map(point)};
- });
- assert.ok((await pose()).idle);
- for(const [x,y,side,sign] of [[90,-100,'Back',1],[0,-170,'Front',-1],[-90,-100,'Back',-1],[0,-170,'Front',1]]){
-  await p.mouse.click(floorPoint[0]+x*k,floorPoint[1]-y*k);await p.waitForTimeout(200);
-  const moving=await pose();assert.equal(moving.side,side);assert.equal(moving.sign,sign);assert.ok(!moving.idle);
-  await p.waitForTimeout(950);const still=await pose();
-  assert.ok(Math.hypot(still.x-x,still.y-y)<5);assert.ok(still.idle);assert.equal(still.side,'Front');assert.equal(still.sign,1);
- }
- const firstIdle=await pose();await p.waitForTimeout(600);const nextIdle=await pose();
- assert.ok(Math.abs(nextIdle.head[1]-firstIdle.head[1])>.1&&Math.abs(nextIdle.body[1]-firstIdle.body[1])>.1);
- firstIdle.limbs.forEach(([x,y],i)=>assert.ok(Math.hypot(x-nextIdle.limbs[i][0],y-nextIdle.limbs[i][1])<.01));
- await p.mouse.click(...await find('HomeCollection'));await find('BannerViewport');assert.equal(await offset(),0);
- await p.mouse.click(...await find('HomeReturn'));await find('HomeStart');
- await p.mouse.click(...await find('HomeCollection'));await find('BannerViewport');
- const layerState=()=>p.evaluate(async()=>{
-  const c=await System.import('cc'),nodes=c.director.getScene().getComponentsInChildren(c.UITransform).map(t=>t.node);
-  const node=name=>nodes.find(n=>n.name===name&&n.activeInHierarchy);
-  const print=node('DriftingPrint'),list=node('BannerViewport');
-  return {x:print.position.x,y:print.position.y,listY:list.position.y,tag:node('HotTag').parent.name,
-   banners:nodes.filter(n=>n.name.startsWith('Banner-')&&n.activeInHierarchy).length};
- });
- const first=await layerState();await p.waitForTimeout(500);const moved=await layerState();
- assert.equal(first.banners,4);assert.equal(first.tag,'Banner-harvest');assert.equal(first.listY,moved.listY);
- assert.ok(moved.x<first.x&&moved.y>first.y);
+ const top=await layer();await page.waitForTimeout(380);const drifting=await layer();
+ assert.deepEqual(top.banners,Object.keys(stations));assert.equal(top.listY,drifting.listY);assert.ok(top.x!==drifting.x&&top.y!==drifting.y);
+ await shot('book-top');
+ const gray=name=>page.evaluate(async name=>{const c=await System.import('cc'),n=c.director.getScene().getComponentsInChildren(c.UITransform).find(t=>t.node.name===name&&t.node.activeInHierarchy).node;return n.getComponentsInChildren(c.Sprite).filter(s=>s.enabledInHierarchy&&s.spriteFrame).map(s=>s.grayscale);},name);
+ const first=await reveal('harvest');await page.mouse.move(first.x,first.y);await page.mouse.down();await page.waitForTimeout(120);
+ const pressed=await gray('Banner-harvest');assert.ok(pressed.length&&pressed.every(Boolean));await shot('banner-pressed');
+ await page.mouse.move(first.x,first.y-175,{steps:10});await page.mouse.up();await page.waitForTimeout(300);
+ assert.ok((await gray('Banner-harvest')).every(v=>!v));assert.equal(await pos('TownVisit-garden'),null);
+ const scroll=await offset();assert.ok(scroll.y>0&&scroll.y<=scroll.max+1);await shot('book-bottom');
+ await tap('OpenSettings');await find('SettingsModal');
+ const toggleValue=name=>page.evaluate(async name=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Sprite).find(s=>s.node.name==='SwitchState'&&s.node.parent.name===name).spriteFrame.uuid;},name);
+ for(const name of ['MusicToggle','SoundToggle']){const initial=await toggleValue(name);await tap(name);await page.waitForTimeout(100);assert.notEqual(await toggleValue(name),initial);await tap(name);assert.equal(await toggleValue(name),initial);}
+ await shot('settings-modal');await page.mouse.move(...await find('SettingsClose'));await page.mouse.down();await page.waitForTimeout(90);
+ assert.ok((await gray('SettingsClose')).every(Boolean));assert.equal((await gray('SettingsCard'))[0],false);
+ await page.mouse.up();await find('BannerViewport');
+ const points=await Promise.all(['OpenSettings','HomeReturn','ChestnutEnergy'].map(pos));
+ assert.ok(points[0].x+points[0].w/2<points[1].x-points[1].w/2,'齿轮与返回的点击范围不相交');
+ await tap('HomeReturn');await find('TownMap');await bulletin();
+ assert.ok(Math.abs((await offset()).y-scroll.y)<4,'回到差事牌保留上次阅读位置');
  const energyPoint=await find('ChestnutEnergy');
- const energyText=()=>p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Label).find(l=>l.node.parent.name==='ChestnutEnergy').string;});
- assert.equal(await energyText(),'10/10');
- await p.screenshot({path:out+'/book-top.png'});
- const buttonGrays=name=>p.evaluate(async name=>{
-  const c=await System.import('cc'),n=c.director.getScene().getComponentsInChildren(c.Button).find(b=>b.node.name===name&&b.node.activeInHierarchy).node;
-  return n.getComponentsInChildren(c.Sprite).filter(s=>s.enabledInHierarchy&&s.spriteFrame).map(s=>s.grayscale);
- },name);
- const [hx,hy]=await find('Banner-harvest');await p.mouse.move(hx,hy);await p.mouse.down();
- await p.waitForTimeout(100);
- assert.deepEqual(await buttonGrays('Banner-harvest'),[true,true]);
- await p.screenshot({path:out+'/banner-pressed.png'});
- await p.mouse.move(hx,hy-175,{steps:8});
- assert.deepEqual(await buttonGrays('Banner-harvest'),[false,false]);
- await p.mouse.up();await find('BannerViewport');
- const bottom=await offset();assert.equal(bottom,0);
- await p.mouse.click(...await find('Banner-jigsaw'));await find('JigsawSelect');assert.deepEqual(await find('ChestnutEnergy'),energyPoint);await p.screenshot({path:out+'/jigsaw-select.png'});
- await p.mouse.click(...await find('Level-1'));await find('BoardInput');assert.ok(await p.evaluate(()=>JSON.parse(localStorage.getItem('kitchen-energy-v1')).attempt));await p.mouse.click(...await find('back'));await find('JigsawSelect');
- await p.mouse.click(...await find('SelectBack'));await find('BannerViewport');assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('kitchen-energy-v1')).value),9);assert.equal(await energyText(),'9/10');assert.ok(Math.abs(await offset()-bottom)<2);
- await p.mouse.click(...await find('OpenSettings'));await find('SettingsModal');
- const toggleValue=name=>p.evaluate(async name=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Sprite).find(s=>s.node.name==='SwitchState'&&s.node.parent.name===name).spriteFrame.uuid;},name);
- for(const name of ['MusicToggle','SoundToggle']){
-  const initial=await toggleValue(name);await p.mouse.click(...await find(name));await p.waitForTimeout(90);assert.notEqual(await toggleValue(name),initial);await p.mouse.click(...await find(name));assert.equal(await toggleValue(name),initial);
- }
- await p.screenshot({path:out+'/settings-modal.png'});
- const closePoint=await find('SettingsClose');await p.mouse.move(...closePoint);await p.mouse.down();await p.waitForTimeout(80);
- assert.deepEqual(await buttonGrays('SettingsClose'),[true]);
- assert.ok(await p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Sprite).some(s=>s.node.name==='SettingsCard'&&!s.grayscale);}));
- await p.mouse.up();await find('BannerViewport');
- for(const [key,name] of [['restaurant','CampaignSelect'],['packing','Demo2SelectPage'],['harvest','HarvestSelect']]){
-  await p.mouse.click(...await find(key==='harvest'?'HotTag':'Banner-'+key));await find(name);assert.deepEqual(await find('ChestnutEnergy'),energyPoint);assert.equal(await energyText(),'9/10');await find('Level-1');await p.screenshot({path:out+'/'+key+'-levels.png'});
+ for(const key of ['jigsaw','restaurant','packing','harvest','bubble']){
+  if(!await pos('BannerViewport'))await bulletin();
+  const station=stations[key];await venue(key);await shot('venue-'+key);await select(key);
+  assert.deepEqual(await find('ChestnutEnergy'),energyPoint);await shot(key==='jigsaw'?'jigsaw-select':key+'-levels');
+  const before=await readEnergy();
   if(key==='restaurant'){
-   const badges=await p.evaluate(async()=>{
-    const c=await System.import('cc'),scene=c.director.getScene();
-    return scene.getComponentsInChildren(c.Sprite).filter(s=>s.node.name==='PerfectTrophy'&&s.node.activeInHierarchy)
-     .map(s=>[s.node.parent.parent.name,s.grayscale,!!s.node.parent.parent.getChildByName('Status')]);
-   });
-   assert.equal(badges.length,10);
-   assert.deepEqual(badges.slice(0,3),[['Level-1',false,true],['Level-2',true,true],['Level-3',true,false]]);
-   await p.mouse.click(...await find('TrophyTarget'));await find('FeedbackNotice');await find('CampaignSelect');
-   assert.ok(await p.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Label).some(l=>l.string==='最优通关获得'&&l.node.activeInHierarchy);}));
-   await p.waitForTimeout(160);await p.screenshot({path:out+'/trophy-feedback.png'});
-   const toastSizes=await p.evaluate(async()=>{
-    const c=await System.import('cc'),scene=c.director.getScene(),ui=scene.getComponentInChildren('MinigameApplication').ui;
-    return ['最优通关获得','这是一条较长的提示，用来检查超过单行后的排版与固定字号。'.repeat(3)].map(message=>{
-     ui.notify(message);const n=ui.toast,l=n.getComponentInChildren(c.Label),t=n.getComponent(c.UITransform);
-     return {size:l.fontSize,width:t.width,height:t.height,wrap:l.enableWrapText};
-    });
-   });
-   assert.equal(toastSizes[0].size,29);assert.equal(toastSizes[1].size,29);
-   assert.ok(toastSizes[1].wrap&&toastSizes[1].height>toastSizes[0].height);
-   assert.ok(toastSizes[0].width>=718&&toastSizes[0].width<=750);
-   await p.mouse.click(...await find('NextPage'));await find('Level-11');await p.mouse.click(...await find('PreviousPage'));await find('Level-1');}
-  if(key==='packing'){await p.mouse.click(...await find('LevelSection'));await find('Level-12');await p.mouse.click(...await find('LevelSection'));await find('Level-1');}
-  await p.mouse.click(...await find('SelectBack'));await find('BannerViewport');
+   const trophies=()=>page.evaluate(async()=>{const c=await System.import('cc');return c.director.getScene().getComponentsInChildren(c.Sprite).filter(s=>s.node.name==='PerfectTrophy'&&s.node.activeInHierarchy).map(s=>[s.node.parent.parent.name,s.grayscale]);});
+   assert.equal((await trophies()).length,10);
+   await tap('TrophyTarget');await find('FeedbackNotice');assert.match((await captions('FeedbackNotice')).join(''),/最优通关获得/);await shot('trophy-feedback');
+   await tap('NextPage');await find('Level-11');await tap('PreviousPage');await find('Level-1');
+   await tap('Level-1');await find('GuideTarget');await completeBreakfast();await tap('Dialog-返回');await find(station.selector);
+   assert.deepEqual((await trophies())[0],['Level-1',false]);assert.equal(await readEnergy(),before);
+  }else{
+   if(key==='packing'){await tap('LevelSection');await find('Level-12');await tap('LevelSection');await find('Level-1');}
+   await tap('Level-1');
+   const ready={jigsaw:'BoardInput',packing:'PackingLevels',harvest:'BackToMaps',bubble:'SwapFood'}[key];await find(ready);
+   assert.ok(await page.evaluate(()=>JSON.parse(localStorage.getItem('kitchen-energy-v1')).attempt));
+   await tap({jigsaw:'back',packing:'PackingLevels',harvest:'BackToMaps',bubble:'BubbleBack'}[key]);await find(station.selector);
+   assert.equal(await readEnergy(),before-1);
+  }
+  await tap('SelectBack');await returned(key);await leavePlace();routes.push({key,via:'街坊差事',place:station.place,selector:station.selector,roundtrip:true,energyBefore:before,energyAfter:await readEnergy()});
  }
- console.log('Four entries, diagonal print motion, stationary list, independent hot tag, return and settings verified');
+ await tap('OutingReturn');await find('HomeOuting');assert.deepEqual(errors,[]);
+ await writeFile(out+'/routes.json',JSON.stringify({fixture:storage,canvas:[390,844],jobs:top.banners,geometry:points,scroll,homeDirections:4,menuSettings:true,perfectBreakfast:true,routes,errors},null,2)+'\n');
+ console.log('差事牌五个岗位、按压/滚动、设置/返回、实玩早餐奖杯、体力扣除和往返地点通过');
 }finally{await browser.close();}

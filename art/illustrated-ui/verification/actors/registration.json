@@ -1,0 +1,152 @@
+{
+  "hamster/idle_empty": {
+    "source": "hamster-idle_empty.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/idle_small": {
+    "source": "hamster-idle_small.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/idle_full": {
+    "source": "hamster-idle_full.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/move_up": {
+    "source": "hamster-move_up.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/move_down": {
+    "source": "hamster-move_down.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/move_right": {
+    "source": "hamster-move_right.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/move_left": {
+    "source": "hamster-move_right.png",
+    "mirrored": true,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/work_up": {
+    "source": "hamster-work_up.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/work_down": {
+    "source": "hamster-work_down.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/work_left": {
+    "source": "hamster-work_right.png",
+    "mirrored": true,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/work_right": {
+    "source": "hamster-work_right.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/full": {
+    "source": "hamster-full.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "hamster/win": {
+    "source": "hamster-win.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/dog/appear": {
+    "source": "dog-appear.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/dog/idle": {
+    "source": "dog-idle.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/dog/celebrate": {
+    "source": "dog-celebrate.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/dog/disappear": {
+    "source": "dog-disappear.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/rabbit/appear": {
+    "source": "rabbit-appear.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/rabbit/idle": {
+    "source": "rabbit-idle.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/rabbit/celebrate": {
+    "source": "rabbit-celebrate.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/rabbit/disappear": {
+    "source": "rabbit-disappear.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/bear/appear": {
+    "source": "bear-appear.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/bear/idle": {
+    "source": "bear-idle.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/bear/celebrate": {
+    "source": "bear-celebrate.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  },
+  "customers/bear/disappear": {
+    "source": "bear-disappear.png",
+    "mirrored": false,
+    "baseline": 238,
+    "uniqueFrames": 12
+  }
+}

@@ -1,0 +1,208 @@
+{
+  "restaurant": {
+    "levels": 160,
+    "restaurants": [
+      {
+        "name": "暖心早餐店",
+        "levels": 80
+      },
+      {
+        "name": "街角简餐店",
+        "levels": 80
+      }
+    ],
+    "phases": [
+      {
+        "first": 1,
+        "last": 40,
+        "min": 2,
+        "max": 17,
+        "mean": 10.78,
+        "budgetSlack": [
+          1,
+          4
+        ],
+        "visitedRange": [
+          4,
+          1696
+        ]
+      },
+      {
+        "first": 41,
+        "last": 80,
+        "min": 5,
+        "max": 36,
+        "mean": 20.15,
+        "budgetSlack": [
+          1,
+          5
+        ],
+        "visitedRange": [
+          20,
+          7676
+        ]
+      },
+      {
+        "first": 81,
+        "last": 120,
+        "min": 5,
+        "max": 27,
+        "mean": 17.18,
+        "budgetSlack": [
+          1,
+          5
+        ],
+        "visitedRange": [
+          23,
+          3780
+        ]
+      },
+      {
+        "first": 121,
+        "last": 160,
+        "min": 3,
+        "max": 36,
+        "mean": 19.9,
+        "budgetSlack": [
+          1,
+          5
+        ],
+        "visitedRange": [
+          8,
+          4367
+        ]
+      }
+    ]
+  },
+  "belt": [
+    {
+      "name": "嫩芽",
+      "plants": 638,
+      "jars": 18,
+      "jarMax": 40,
+      "beltCapacity": 180,
+      "peakBelt": 134,
+      "seconds": 141,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    },
+    {
+      "name": "爱心果园",
+      "plants": 713,
+      "jars": 17,
+      "jarMax": 48,
+      "beltCapacity": 192,
+      "peakBelt": 82,
+      "seconds": 145,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    },
+    {
+      "name": "郁金香",
+      "plants": 825,
+      "jars": 15,
+      "jarMax": 64,
+      "beltCapacity": 256,
+      "peakBelt": 131,
+      "seconds": 151,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    },
+    {
+      "name": "小鱼",
+      "plants": 1036,
+      "jars": 16,
+      "jarMax": 76,
+      "beltCapacity": 304,
+      "peakBelt": 112,
+      "seconds": 171,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    },
+    {
+      "name": "蝴蝶花田",
+      "plants": 1530,
+      "jars": 19,
+      "jarMax": 90,
+      "beltCapacity": 360,
+      "peakBelt": 233,
+      "seconds": 200,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    },
+    {
+      "name": "海上日出",
+      "plants": 1036,
+      "jars": 13,
+      "jarMax": 90,
+      "beltCapacity": 360,
+      "peakBelt": 155,
+      "seconds": 171,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    },
+    {
+      "name": "雨后彩虹",
+      "plants": 1036,
+      "jars": 15,
+      "jarMax": 96,
+      "beltCapacity": 384,
+      "peakBelt": 126,
+      "seconds": 171,
+      "speed": 64,
+      "jarSealSeconds": 1.4
+    }
+  ],
+  "bag": [
+    {
+      "name": "嫩芽",
+      "plants": 84,
+      "jars": 5,
+      "jarMax": 20,
+      "bagCapacity": 8,
+      "peakBag": 0,
+      "pathUnits": 8013,
+      "segments": 336
+    },
+    {
+      "name": "爱心果园",
+      "plants": 184,
+      "jars": 9,
+      "jarMax": 24,
+      "bagCapacity": 8,
+      "peakBag": 0,
+      "pathUnits": 16611,
+      "segments": 736
+    },
+    {
+      "name": "郁金香",
+      "plants": 208,
+      "jars": 8,
+      "jarMax": 28,
+      "bagCapacity": 8,
+      "peakBag": 0,
+      "pathUnits": 17640,
+      "segments": 832
+    },
+    {
+      "name": "小鱼",
+      "plants": 268,
+      "jars": 9,
+      "jarMax": 32,
+      "bagCapacity": 8,
+      "peakBag": 0,
+      "pathUnits": 16811,
+      "segments": 1072
+    },
+    {
+      "name": "蝴蝶花田",
+      "plants": 480,
+      "jars": 12,
+      "jarMax": 43,
+      "bagCapacity": 8,
+      "peakBag": 0,
+      "pathUnits": 29973,
+      "segments": 1920
+    }
+  ]
+}

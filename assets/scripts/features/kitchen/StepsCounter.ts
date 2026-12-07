@@ -4,11 +4,12 @@ import {label} from './KitchenUI';
 export class StepsCounter{
  private readonly digits:Label;
  constructor(parent:Node){
-  roundImage(parent,'counter',278,568,148,86,'StepsCounter');
-  label(parent,'剩余步数',278,589,134,31,21,'#56351F').isBold=true;
-  roundImage(parent,'paw',251,552,26,25,'StepsPaw');
-  this.digits=label(parent,'',292,552,67,42,33,'#56351F');
-  this.digits.isBold=true;
+  const card=roundImage(parent,'counter',256,562,172,90,'StepsCounter');
+  const title=label(card,'剩余步数',0,13,118,26,19,'#56351F');
+  title.node.name='StepsTitle';title.isBold=true;
+  roundImage(card,'paw',-19,-13,24,23,'StepsPaw');
+  this.digits=label(card,'',17,-13,48,30,25,'#56351F');
+  this.digits.node.name='StepsRemaining';this.digits.isBold=true;
  }
  setValue(value:number){this.digits.string=String(Math.max(0,Math.floor(value)));}
 }

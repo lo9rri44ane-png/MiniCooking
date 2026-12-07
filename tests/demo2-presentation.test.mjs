@@ -1,4 +1,21 @@
 import {test}from'node:test';import assert from'node:assert/strict';import{exitRect,gridPoint,footprintBounds,boardMetrics}from'../assets/scripts/features/demo2/Presentation.ts';
+import * as presentation from '../assets/scripts/features/demo2/Presentation.ts';
+import {LEVELS} from '../assets/scripts/features/demo2/Levels.ts';
+import {actDrag,initialState} from '../assets/scripts/features/demo2/Rules.ts';
+test('opening hint follows available customer orders and reaches a first serving in two legal drags',()=>{
+ const level=LEVELS[0];let state=initialState(level);
+ state.activeOrderIds=[];
+ assert.equal(presentation.openingStep(level,state),null);
+ state.activeOrderIds=level.orders.map(o=>o.id);
+ const pack=presentation.openingStep(level,state);
+ assert.equal(pack.stage,'pack');assert.equal(pack.kind,'bread');assert.equal(pack.color,'green');
+ state=actDrag(level,state,pack.action);
+ const serve=presentation.openingStep(level,state);
+ assert.equal(serve.stage,'serve');assert.equal(serve.side,'bottom');
+ state=actDrag(level,state,serve.action);
+ assert.equal(state.delivered.length,1);assert.equal(presentation.openingStep(level,state),null);
+ assert.equal(presentation.openingStep(LEVELS[1],initialState(LEVELS[1])),null);
+});
 test('Demo2 exits align exactly to 6x6 cell boundaries with independent widths',()=>{const r=exitRect({side:'right',start:0,width:2,color:'red'});assert.equal(r.x-r.w/2,264);assert.equal(r.y+r.h/2,264);assert.equal(r.h,176);const b=exitRect({side:'bottom',start:3,width:3,color:'green'});assert.equal(b.x-b.w/2,0);assert.equal(b.x+b.w/2,264);assert.equal(b.y+b.h/2,-264);});
 test('Demo2 direct coordinate mapping is orthographic for complete nonrectangle food shapes',()=>{assert.deepEqual(gridPoint(0,0),{x:-220,y:220});assert.deepEqual(gridPoint(5,5),{x:220,y:-220});assert.deepEqual(footprintBounds([{x:0,y:0},{x:0,y:1},{x:1,y:1}]),{w:2,h:2});});
 

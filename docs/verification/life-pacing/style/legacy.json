@@ -1,0 +1,165 @@
+{
+  "mode": "legacy",
+  "history": [
+    {
+      "event": "original-ownership",
+      "peanuts": 182,
+      "owned": [
+        "sea-room",
+        "sea-bed",
+        "sea-table",
+        "sea-shelf",
+        "sea-sofa",
+        "sea-rug",
+        "sea-picture",
+        "sea-plant"
+      ],
+      "worn": {
+        "hat": -1,
+        "clothes": 0,
+        "held": -1
+      },
+      "decor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "event": "wheat-hat",
+      "peanuts": 140,
+      "owned": [
+        "sea-room",
+        "sea-bed",
+        "sea-table",
+        "sea-shelf",
+        "sea-sofa",
+        "sea-rug",
+        "sea-picture",
+        "sea-plant",
+        "wheat-hat"
+      ],
+      "worn": {
+        "hat": 2,
+        "clothes": 0,
+        "held": -1
+      },
+      "decor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "event": "night-apron",
+      "peanuts": 92,
+      "owned": [
+        "sea-room",
+        "sea-bed",
+        "sea-table",
+        "sea-shelf",
+        "sea-sofa",
+        "sea-rug",
+        "sea-picture",
+        "sea-plant",
+        "wheat-hat",
+        "night-apron"
+      ],
+      "worn": {
+        "hat": 2,
+        "clothes": 1,
+        "held": -1
+      },
+      "decor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "event": "market-stamp",
+      "peanuts": 50,
+      "owned": [
+        "sea-room",
+        "sea-bed",
+        "sea-table",
+        "sea-shelf",
+        "sea-sofa",
+        "sea-rug",
+        "sea-picture",
+        "sea-plant",
+        "wheat-hat",
+        "night-apron",
+        "market-stamp"
+      ],
+      "worn": {
+        "hat": 2,
+        "clothes": 1,
+        "held": 2
+      },
+      "decor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "event": "river-net",
+      "peanuts": 2,
+      "owned": [
+        "sea-room",
+        "sea-bed",
+        "sea-table",
+        "sea-shelf",
+        "sea-sofa",
+        "sea-rug",
+        "sea-picture",
+        "sea-plant",
+        "wheat-hat",
+        "night-apron",
+        "market-stamp",
+        "river-net"
+      ],
+      "worn": {
+        "hat": 2,
+        "clothes": 1,
+        "held": 1
+      },
+      "decor": [
+        1,
+        0,
+        0,
+        1,
+        0,
+        1,
+        0,
+        0
+      ]
+    }
+  ],
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "pageErrors": []
+}

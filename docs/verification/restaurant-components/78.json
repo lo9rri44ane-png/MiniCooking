@@ -1,0 +1,460 @@
+{
+  "mode": "cook",
+  "stage": 78,
+  "budget": 35,
+  "viewport": {
+    "width": 720,
+    "height": 1280
+  },
+  "beforePeanuts": 12,
+  "afterPeanuts": 14,
+  "practice": {
+    "practice": {
+      "cook": {
+        "count": 1,
+        "day": 1
+      }
+    },
+    "shifts": 0,
+    "lastShift": 0,
+    "bountyDay": 1,
+    "games": {
+      "cook": [
+        "78"
+      ]
+    }
+  },
+  "controls": [
+    {
+      "node": "ButtonFace",
+      "frame": "nav",
+      "fitted": [
+        146,
+        62.76959619952494
+      ],
+      "source": [
+        421,
+        181
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ReturnArrow",
+      "frame": "select-back",
+      "fitted": [
+        22,
+        20.555555555555554
+      ],
+      "source": [
+        198,
+        185
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "Level-78",
+      "frame": "key-current",
+      "fitted": [
+        182,
+        97.47169811320755
+      ],
+      "source": [
+        689,
+        369
+      ],
+      "relativeAspect": 0.9999999999999999
+    },
+    {
+      "node": "PerfectTrophy",
+      "frame": "perfect-trophy",
+      "fitted": [
+        25.373737373737377,
+        32
+      ],
+      "source": [
+        157,
+        198
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "Action-菜单",
+      "frame": "pause",
+      "fitted": [
+        75.23232323232322,
+        76
+      ],
+      "source": [
+        196,
+        198
+      ],
+      "relativeAspect": 0.9999999999999999
+    },
+    {
+      "node": "StepsCounter",
+      "frame": "steps-badge",
+      "fitted": [
+        172,
+        86
+      ],
+      "source": [
+        348,
+        174
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "StepsPaw",
+      "frame": "settings-paw",
+      "fitted": [
+        24,
+        20.283870967741937
+      ],
+      "source": [
+        310,
+        262
+      ],
+      "relativeAspect": 0.9999999999999998
+    },
+    {
+      "node": "ArtSurface",
+      "frame": "order_bubble",
+      "fitted": [
+        212,
+        135.945
+      ],
+      "source": [
+        800,
+        513
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "ArtVisual",
+      "frame": "salad",
+      "fitted": [
+        49.5616,
+        42.592
+      ],
+      "source": [
+        256,
+        220
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ArtVisual",
+      "frame": "leaf",
+      "fitted": [
+        39.17913043478261,
+        37.036521739130436
+      ],
+      "source": [
+        256,
+        242
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ArtVisual",
+      "frame": "tomato",
+      "fitted": [
+        40.74074074074074,
+        39.11111111111111
+      ],
+      "source": [
+        250,
+        240
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ArtVisual",
+      "frame": "table",
+      "fitted": [
+        36,
+        33.609375
+      ],
+      "source": [
+        256,
+        239
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ArtSurface",
+      "frame": "bag_slot",
+      "fitted": [
+        64,
+        63.75
+      ],
+      "source": [
+        256,
+        255
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "PropPlate",
+      "frame": "secondary",
+      "fitted": [
+        168.46408839779005,
+        63
+      ],
+      "source": [
+        484,
+        181
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "RewardVideoIcon",
+      "frame": "reward-icon",
+      "fitted": [
+        29.121212121212125,
+        31
+      ],
+      "source": [
+        186,
+        198
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "UndoArrow",
+      "frame": "select-back",
+      "fitted": [
+        36.38918918918919,
+        34
+      ],
+      "source": [
+        198,
+        185
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "PropPlate",
+      "frame": "secondary",
+      "fitted": [
+        168.46408839779005,
+        63
+      ],
+      "source": [
+        484,
+        181
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "RewardVideoIcon",
+      "frame": "reward-icon",
+      "fitted": [
+        29.121212121212125,
+        31
+      ],
+      "source": [
+        186,
+        198
+      ],
+      "relativeAspect": 1.0000000000000002
+    },
+    {
+      "node": "SettingsPaw",
+      "frame": "settings-paw",
+      "fitted": [
+        29,
+        24.50967741935484
+      ],
+      "source": [
+        310,
+        262
+      ],
+      "relativeAspect": 0.9999999999999998
+    }
+  ],
+  "surfaces": {
+    "PrintBackground": {
+      "left": 0,
+      "bottom": 0,
+      "right": 720,
+      "top": 1280,
+      "canvas": [
+        720,
+        1280
+      ]
+    },
+    "RestaurantSurround": {
+      "left": -167.00000000000006,
+      "bottom": -150.49999999999997,
+      "right": 887,
+      "top": 1430.5,
+      "canvas": [
+        720,
+        1280
+      ]
+    }
+  },
+  "renderedActors": [
+    {
+      "node": "ChefBody",
+      "frame": "hamster/idle_empty/frame_02",
+      "uuid": "4cdcd1dc-ea9e-40cd-ae7d-804266c35dca@f9941",
+      "sha256": "23fe8436f5d5a004a8f471206b1249c53b23768d8ceedef9a00f873154466937"
+    },
+    {
+      "node": "CustomerActor-0",
+      "frame": "customers/dog/idle/frame_08",
+      "uuid": "ca2f5d96-3003-4ba1-803d-7a322dbcbf7e@f9941",
+      "sha256": "2378c6c1bb599b64ed6ef3278bdd1b777d027a13fdbcef4025a4573edea8f315"
+    },
+    {
+      "node": "CustomerActor-1",
+      "frame": "customers/rabbit/idle/frame_08",
+      "uuid": "73b9c816-f9e2-40bb-8027-648992605c16@f9941",
+      "sha256": "26a51663ed673d9a2d92efa4867b6d695fa7637731781bc5ac1fd35df7ef5279"
+    },
+    {
+      "node": "CustomerActor-2",
+      "frame": "customers/bear/idle/frame_08",
+      "uuid": "78156595-2c88-4f43-aef5-206e2bcf41fe@f9941",
+      "sha256": "6ba84f7ff1124319c7ef181c585d495edde8475a7c1dcfb0e70a0324c174e5d8"
+    }
+  ],
+  "counter": {
+    "width": 172,
+    "height": 86,
+    "children": [
+      {
+        "name": "StepsTitle",
+        "x": 0,
+        "y": 13,
+        "w": 118,
+        "h": 26
+      },
+      {
+        "name": "StepsPaw",
+        "x": -19,
+        "y": -13,
+        "w": 24,
+        "h": 20.283870967741937
+      },
+      {
+        "name": "StepsRemaining",
+        "x": 17,
+        "y": -13,
+        "w": 48,
+        "h": 30
+      }
+    ]
+  },
+  "foodInk": [
+    {
+      "frame": "leaf",
+      "ratio": 0.88
+    },
+    {
+      "frame": "leaf",
+      "ratio": 0.88
+    },
+    {
+      "frame": "leaf",
+      "ratio": 0.88
+    },
+    {
+      "frame": "tomato",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "tomato",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "bread",
+      "ratio": 0.8799999999999999
+    },
+    {
+      "frame": "bread",
+      "ratio": 0.8799999999999999
+    },
+    {
+      "frame": "cheese",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "water",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "berry",
+      "ratio": 0.8799999999999999
+    },
+    {
+      "frame": "meat",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "leaf",
+      "ratio": 0.8799999999999999
+    },
+    {
+      "frame": "tomato",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "bread",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "cheese",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "water",
+      "ratio": 0.8800000000000001
+    },
+    {
+      "frame": "berry",
+      "ratio": 0.8799999999999999
+    }
+  ],
+  "processing": {
+    "track": {
+      "node": "ArtVisual",
+      "frame": "loading-track",
+      "fitted": [
+        152,
+        17.647058823529413
+      ],
+      "source": [
+        646,
+        75
+      ],
+      "relativeAspect": 1
+    },
+    "fill": {
+      "node": "ArtVisual",
+      "frame": "loading-fill",
+      "fitted": [
+        152,
+        17.647058823529413
+      ],
+      "source": [
+        646,
+        75
+      ],
+      "relativeAspect": 1
+    }
+  },
+  "score": {
+    "best": 34,
+    "bestUnassisted": 34,
+    "versions": {
+      "mechanics-v18": {
+        "best": 34,
+        "bestUnassisted": 34
+      }
+    }
+  },
+  "pageErrors": []
+}

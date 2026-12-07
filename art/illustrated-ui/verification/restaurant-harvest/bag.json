@@ -1,0 +1,80 @@
+{
+  "mode": "bag",
+  "viewport": {
+    "width": 390,
+    "height": 844
+  },
+  "beforePeanuts": 12,
+  "afterPeanuts": 14,
+  "practice": {
+    "practice": {
+      "grow": {
+        "count": 1,
+        "day": 1
+      }
+    },
+    "shifts": 0,
+    "lastShift": 0,
+    "bountyDay": 1,
+    "games": {
+      "grow": [
+        "bag:1"
+      ]
+    }
+  },
+  "controls": [
+    {
+      "node": "SelectBack",
+      "frame": "select-back",
+      "fitted": [
+        81.34054054054054,
+        76
+      ],
+      "source": [
+        198,
+        185
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "Level-1",
+      "frame": "key-current",
+      "fitted": [
+        182,
+        97.47169811320755
+      ],
+      "source": [
+        689,
+        369
+      ],
+      "relativeAspect": 0.9999999999999999
+    },
+    {
+      "node": "ButtonFace",
+      "frame": "nav",
+      "fitted": [
+        146,
+        62.76959619952494
+      ],
+      "source": [
+        421,
+        181
+      ],
+      "relativeAspect": 1
+    },
+    {
+      "node": "ReturnArrow",
+      "frame": "select-back",
+      "fitted": [
+        22,
+        20.555555555555554
+      ],
+      "source": [
+        198,
+        185
+      ],
+      "relativeAspect": 1.0000000000000002
+    }
+  ],
+  "pageErrors": []
+}
