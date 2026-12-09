@@ -26,14 +26,14 @@ const mechanismArt={
  gate:['rail-locked','rail-open-lock','rail-open-left','rail-open-right','rail-star']
 };
 function pathFor(k:string){return 'art/latest/jigsaw/'+k;}
-export const jigsawPaths=[...new Set([...common,...Object.values(mechanismArt).flat(),...levels.flatMap(l=>l.puzzles.flatMap(p=>pictureKeys(p.key,p.cols*p.rows)))])].map(pathFor);
+export const jigsawPaths=Array.from(new Set([...common,...Object.values(mechanismArt).flat(),...levels.flatMap(l=>l.puzzles.flatMap(p=>pictureKeys(p.key,p.cols*p.rows)))]),pathFor);
 function load(k:string):Promise<SpriteFrame>{
  return new Promise((res,rej)=>resources.load(pathFor(k)+'/spriteFrame',SpriteFrame,(e,a)=>e?rej(e):res(a)));
 }
 export function registerJigsaw(ui:UIService){
  let selected=0,listPage=0;
  const perPage=12;
- function startLevel(index:number){selected=index;listPage=Math.floor(index/perPage);void ui.go('jigsaw-play');}
+ function startLevel(index:number){selected=index;listPage=Math.floor(index/perPage);void ui.go('jigsaw-play').catch(error=>{console.error(error);ui.notify('修补关卡加载失败，请再点一次');});}
  ui.register('jigsaw-select',()=>{
   const cleared=new Set(riverClears('trade'));
   const tiles=levels.map((_,index)=>({number:index+1,current:index===selected,cleared:cleared.has('repair-'+(index+1)),run:()=>startLevel(index)}));
@@ -45,7 +45,7 @@ export function registerJigsaw(ui:UIService){
   const level=selected,skin=await selectFrames(['header']);
   const {grid,puzzles,barriers}=levels[level],animals=puzzles.map(p=>p.key);
   const groupOf=(id:number)=>familyOf(level,id),part=(id:number)=>pieceIndex(level,id);
-  const keys=[...new Set([...common,...barriers.flatMap(b=>mechanismArt[b.kind]),...puzzles.flatMap(p=>pictureKeys(p.key,p.cols*p.rows))])];
+  const keys=Array.from(new Set([...common,...barriers.flatMap(b=>mechanismArt[b.kind]),...puzzles.flatMap(p=>pictureKeys(p.key,p.cols*p.rows))]));
   const stands=animals.map((_,i)=>(i-(animals.length-1)/2)*Math.min(114,582/animals.length));
   function shape(f:number){
    const {target,cols,rows}=puzzles[f],p=pos(target),w=cols*step,h=rows*step;
@@ -224,7 +224,7 @@ export function registerJigsaw(ui:UIService){
   // Compare their animated positions, including the footprint of an L-shaped group.
   const footprints=new Map<Node,Vec3[]>();
   function orderPieces(){
-   const pending=[...footprints.keys()];
+   const pending=Array.from(footprints.keys());
    const above=(a:Node,b:Node)=>footprints.get(a)!.some(pa=>footprints.get(b)!.some(pb=>{
     const dx=a.position.x+pa.x-b.position.x-pb.x,dy=a.position.y+pa.y-b.position.y-pb.y;
     return Math.abs(dx)<step-1&&dy>step*.45&&dy<step+14;
@@ -251,7 +251,7 @@ export function registerJigsaw(ui:UIService){
    for(const [id,cell] of state.cells.entries()){
     if(cell<0||nodes.has(id))continue;
     const ids=linked(state,id),name='Group-'+ids.join('-'),anchor=pos(cell);
-    const existing=[...old].find(n=>n.name===name);
+    const existing=Array.from(old).find(n=>n.name===name);
     const n=existing??visual(pieces,ids,state,name);
     if(existing){
      old.delete(n);

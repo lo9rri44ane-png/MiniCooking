@@ -59,6 +59,7 @@ export async function openActivity(parent:Node,place:Exclude<Place,'night'>,skin
  const dayBadge=artwork(page,'LocalDay',skin.get('header')!,-252,550,172,62);
  const date=label(dayBadge,'',0,0,136,48,23);
  illustratedNav(page,'LeavePlace','地图',255,550,close);
+ const workArea=uiNode(page,'ActivityWorkArea',0,0,720,1280);
  function close(){
   cleanup();
   page.removeFromParent();page.destroy();onClose();
@@ -68,6 +69,7 @@ export async function openActivity(parent:Node,place:Exclude<Place,'night'>,skin
    if(action.kind==='serve'&&watchingTip.has(platform)){notify('上一篮的小费正在结算');return;}
    const account=read(),result=work(account.week??newWeek(),account.peanuts,readHomeTime().day,action);
    sys.localStorage.setItem(mergeSaveKey,JSON.stringify({...account,week:result.week,peanuts:result.peanuts}));
+   if(action.kind==='serve'){order=null;packed=0;}
    if(!page.isValid||!page.parent){
     if(action.kind==='tip')notify('集市小费 +'+result.rewards['花生']+' 花生');
     return;
@@ -119,7 +121,7 @@ export async function openActivity(parent:Node,place:Exclude<Place,'night'>,skin
  function escapeFish(){phase='idle';updateRod();notify('鱼游走了，可以再抛一次');}
  function render(){
   if(content){content.removeFromParent();content.destroy();}
-  content=uiNode(page,'ActivityControls',0,0,720,1280);
+  content=uiNode(workArea,'ActivityControls',0,0,720,1280);
   const account=read(),w=account.week??newWeek();
   if(!order)showWorkstations(content,stationArt,skin.get('header')!,()=>({day:readHomeTime().day,week:read().week??newWeek()}),launch,notify);
   date.string='第 '+day+' 天';
@@ -209,7 +211,7 @@ export async function openActivity(parent:Node,place:Exclude<Place,'night'>,skin
      });
     });
     if(!current)control(panel,'ServeOrder','交付 · 小费 +'+orderTip(w,order.length),0,-210,310,()=>{
-     const items=order!;order=null;packed=0;commit({kind:'serve',items});render();
+     commit({kind:'serve',items:order!});
     });
     control(panel,'CancelOrder','收摊',0,-282,156,()=>{order=null;packed=0;render();},false);
     return;

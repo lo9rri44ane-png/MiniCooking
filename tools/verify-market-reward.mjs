@@ -72,7 +72,11 @@ try{
    await page.evaluate(()=>{window.oldClose({isEnded:true});window.oldClose({isEnded:true});});
    await active('StartStall');
    assert.equal(await page.evaluate(()=>window.marketSdk.requests),1);
-  }else await active('ReceiptDone');
+  }else{
+   await click('ReceiptDone');
+   await page.waitForFunction(()=>!window.C.director.getScene().getComponentsInChildren(window.C.Button).some(b=>b.node.name==='ReceiptDone'&&b.node.activeInHierarchy));
+   await click('MarketGrade');
+  }
   let state=await read();assert.equal(state.peanuts,sale.peanuts+sale.week.stall.tip);assert.equal(state.week.stall.claimed,true);
   await page.reload({waitUntil:'domcontentloaded'});await ready();await click('TownSign-market');await active('MarketGrade');
   state=await read();assert.equal(state.peanuts,sale.peanuts+sale.week.stall.tip);

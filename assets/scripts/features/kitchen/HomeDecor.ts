@@ -37,7 +37,7 @@ export async function homeDecor(page:Node,floor:Node,ui:Node[],art:Map<string,Sp
   }).catch(e=>{sets.delete(set);throw e;});
   sets.set(set,task);return task;
  }
- await Promise.all([...new Set(selected)].map(loadSet));
+ await Promise.all(Array.from(new Set(selected),loadSet));
  const room=floor.getComponent(Sprite)!;room.spriteFrame=sources[selected[0]];
  // The original room and its seven anchors occupy the central 941 × 1672 pixels.
  // The painting continues on all four sides for phone and tablet aspect ratios.

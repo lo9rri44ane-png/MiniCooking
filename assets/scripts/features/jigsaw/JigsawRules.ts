@@ -140,7 +140,7 @@ export function linked(s:State,id:number):number[]{
    if(x<0||x>=p.cols||y<0||y>=p.rows||found.has(b)||s.cells[b]<0)continue;
    if(cx(s.cells[b])-cx(s.cells[a])===dx&&cy(s.cells[b])-cy(s.cells[a])===dy){found.add(b);pending.push(b);}
   }
- }return [...found].sort((a,b)=>a-b);
+ }return Array.from(found).sort((a,b)=>a-b);
 }
 function blocked(s:State,from:number,to:number){
  return levels[s.level].barriers.findIndex((b,i)=>{
@@ -177,6 +177,6 @@ export function slide(s:State,ids:number[],dx:number,dy:number){
   else if(wall>=0){contacts.push({id,other:-1,barrier:wall});if(distance&&levels[s.level].barriers[wall].kind==='cookie')broken.add(wall);}
   else if(other>=0&&!ids.includes(other))contacts.push({id,other});
  }
- if(broken.size!==s.broken.length)landing={...landing,broken:[...broken]};
+ if(broken.size!==s.broken.length)landing={...landing,broken:Array.from(broken)};
  return {landing,distance,contacts};
 }
